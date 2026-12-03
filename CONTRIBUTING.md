@@ -70,3 +70,5 @@ In your pull request, tell us:
 ## Code of conduct
 
 Be kind. Nobody's question is "too basic" here. This project exists for beginners.
+
+Stuck or unsure? Ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a).

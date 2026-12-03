@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/Potatohh/everyday-claude/discussions/categories/q-a
+    about: Stuck, or not sure how something works? Ask here. No question is too basic.
+  - name: Share how you use Claude
+    url: https://github.com/Potatohh/everyday-claude/discussions/categories/show-and-tell
+    about: Show a skill, a tip or something Claude helped you with.

@@ -61,6 +61,8 @@ Bu proje topluluğun katkısıyla büyüyor. **Kod bilmen gerekmiyor.** Bir yaz�
 - Nasıl katkı yapılır: [KATKI.md](KATKI.md)
 - Başlamak için kolay görevler: [TASKS.md](../../TASKS.md)
 
+**Sorun mu var?** [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a) bölümünde sor. Türkçe sorabilirsin; hiçbir soru "basit" değil.
+
 ## Lisans
 
 [MIT](../../LICENSE). İstediğin gibi kullan, paylaş, değiştir.

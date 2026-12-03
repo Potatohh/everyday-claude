@@ -55,3 +55,5 @@ Pull request'te şunları yaz:
 ## Davranış kuralları
 
 Herkese saygılı ol. Yeni başlayanların sorusu "basit" diye küçümsenmez. Bu proje tam olarak onlar için var.
+
+Takıldığın bir şey mi var? [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a) bölümünde sor.

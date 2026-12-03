@@ -103,6 +103,8 @@ This project grows through its community, and **you don't need to know how to co
 - Easy tasks to start with: [TASKS.md](TASKS.md)
 - Share one way you use Claude (5 minutes): [USE-CASES.md](USE-CASES.md)
 
+**Have a question?** Ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a). No question is too basic, and you don't need to know Git.
+
 ## License
 
 [MIT](LICENSE). Use it, share it, change it.
