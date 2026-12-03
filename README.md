@@ -19,8 +19,11 @@ Most Claude Code resources are written by developers, for developers. This one i
 
 ## Guides
 
+New to all this? Begin with **[Start here](guides/00-start-here.md)**.
+
 | # | Guide | What you'll learn |
 | --- | --- | --- |
+| 0 | **[Start here: your first 15 minutes](guides/00-start-here.md)** | Do you need Claude Code? Install, a practice folder, three safe first tasks |
 | 1 | [What is Claude Code?](guides/01-what-is-claude-code.md) | Claude vs. Claude Code, and what non-coders can do with it |
 | 2 | [Installing plugins](guides/02-installing-plugins.md) | Finding, installing and removing plugins safely |
 | 3 | [What is MCP? Cleaning up unused servers](guides/03-what-is-mcp.md) | Listing and removing MCP servers |

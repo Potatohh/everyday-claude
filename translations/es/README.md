@@ -23,6 +23,7 @@ La mayoría de los recursos de Claude Code están escritos por desarrolladores, 
 
 | # | Guía | Qué aprenderás |
 |---|---|---|
+| 0 | [Empieza aquí (en inglés)](../../guides/00-start-here.md) | ¿Necesitas Claude Code? Instalación y tres primeras tareas seguras |
 | 1 | [¿Qué es Claude Code?](../../guides/01-what-is-claude-code.md) | Claude frente a Claude Code y qué pueden hacer con él quienes no programan |
 | 2 | [Instalar plugins](../../guides/02-installing-plugins.md) | Buscar, instalar y quitar plugins de forma segura |
 | 3 | [¿Qué es MCP? Limpiar los servidores que no se usan](../../guides/03-what-is-mcp.md) | Listar y eliminar servidores MCP |

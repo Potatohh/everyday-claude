@@ -19,8 +19,11 @@ Yazılımcı değil misin? Sorun değil. Bu repo, Claude'u günlük işlerinde k
 
 ## Rehberler
 
+Hepsine yeni misin? **[Buradan başla](rehberler/00-buradan-basla.md)** rehberiyle başla.
+
 | # | Rehber | Ne öğreneceksin |
 | --- | --- | --- |
+| 0 | **[Buradan başla: ilk 15 dakikan](rehberler/00-buradan-basla.md)** | Claude Code'a ihtiyacın var mı? Kurulum, deneme klasörü, üç güvenli ilk görev |
 | 1 | [Claude Code nedir, ne işe yarar?](rehberler/01-claude-code-nedir.md) | Claude ile Claude Code farkı, kimler için uygun |
 | 2 | [Eklenti (plugin) kurma](rehberler/02-eklenti-kurma.md) | Hazır eklentileri bulma, kurma, kaldırma |
 | 3 | [MCP nedir? Gereksizleri nasıl temizlerim?](rehberler/03-mcp-nedir.md) | MCP sunucularını listeleme ve kaldırma |
