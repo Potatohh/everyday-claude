@@ -2,18 +2,20 @@
 
 Pick a task to make your first contribution. None of them require coding. To claim one, comment "I'm on it" on the matching GitHub issue.
 
+**Open issues:** [good first issues](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all help-wanted issues](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Tasks below that don't have an issue yet are welcome too: open one, or go straight to a pull request.
+
 ## Very easy (great first contribution)
 
-- [ ] Add 5 glossary terms (e.g. "fine-tuning", "embedding", "rate limit", "system prompt", "artifact")
-- [ ] Proofread a guide and fix typos or unclear sentences
+- [ ] Add 5 glossary terms (e.g. "fine-tuning", "embedding", "rate limit", "system prompt", "artifact") ([#6](https://github.com/Potatohh/everyday-claude/issues/6))
+- [ ] Proofread a guide and fix typos or unclear sentences ([#6](https://github.com/Potatohh/everyday-claude/issues/6))
 - [ ] Check that menu names in the guides still match the current Claude apps
 
 ## Translations
 
-- [ ] Spanish (`translations/es/`)
-- [ ] Portuguese — Brazil (`translations/pt-br/`)
-- [ ] German (`translations/de/`)
-- [ ] French (`translations/fr/`)
+- [ ] Spanish (`translations/es/`) ([#1](https://github.com/Potatohh/everyday-claude/issues/1))
+- [ ] Portuguese — Brazil (`translations/pt-br/`) ([#2](https://github.com/Potatohh/everyday-claude/issues/2))
+- [ ] German (`translations/de/`) ([#3](https://github.com/Potatohh/everyday-claude/issues/3))
+- [ ] French (`translations/fr/`) ([#4](https://github.com/Potatohh/everyday-claude/issues/4))
 - [ ] Hindi (`translations/hi/`)
 - [ ] Indonesian (`translations/id/`)
 - [ ] Japanese (`translations/ja/`)
@@ -24,17 +26,17 @@ Pick a task to make your first contribution. None of them require coding. To cla
 
 Official paperwork differs everywhere. Write the skill for the country you know.
 
-- [ ] UK — letter to a council (housing repairs, council tax, parking appeal)
+- [ ] UK — letter to a council (housing repairs, council tax, parking appeal) ([#7](https://github.com/Potatohh/everyday-claude/issues/7))
 - [ ] US — small claims demand letter (state-specific notes welcome)
-- [ ] Germany — *Kündigung* (cancelling a contract: phone, gym, internet)
-- [ ] India — RTI (Right to Information) application
+- [ ] Germany — *Kündigung* (cancelling a contract: phone, gym, internet) ([#8](https://github.com/Potatohh/everyday-claude/issues/8))
+- [ ] India — RTI (Right to Information) application ([#9](https://github.com/Potatohh/everyday-claude/issues/9))
 - [ ] Brazil — *reclamação* to a company / Procon
 - [ ] Spain — *hoja de reclamaciones* follow-up letter
 
 ## New guides
 
 - [ ] Getting started with the Claude mobile app
-- [ ] 10 rules for asking Claude good questions (prompting for beginners)
+- [ ] 10 rules for asking Claude good questions (prompting for beginners) ([#10](https://github.com/Potatohh/everyday-claude/issues/10))
 - [ ] Editing a spreadsheet or CSV with Claude
 - [ ] What are Claude Projects?
 - [ ] Building a simple web page with Claude Code, without coding
