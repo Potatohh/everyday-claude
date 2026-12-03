@@ -1,0 +1,76 @@
+# Everyday Claude en español
+
+> Esta es la traducción al español de [Everyday Claude](../../README.md). Las skills están escritas en inglés, pero si escribes en español, Claude responde en español.
+
+**Guía de Claude y Claude Code en español sencillo para quienes no programan, con skills listas para el trabajo diario.**
+
+La mayoría de los recursos de Claude Code están escritos por desarrolladores, para desarrolladores. Este no. Si quieres que Claude te ayude con cartas, correos, trámites, documentos y pequeñas automatizaciones — sin aprender a programar — empieza aquí.
+
+> English: A Spanish-language guide to Claude and Claude Code for non-programmers, plus a collection of ready-to-use skills for everyday tasks. Contributions welcome — see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+---
+
+## Índice
+
+- [Guías](#guías)
+- [Skills listas para usar](#skills-listas-para-usar)
+- [Instala todas las skills en un paso](#instala-todas-las-skills-en-un-paso)
+- [Cómo contribuir](#cómo-contribuir)
+
+## Guías
+
+> Las guías todavía están en inglés; los enlaces de abajo apuntan a las guías en inglés y se reemplazarán cuando se traduzcan.
+
+| # | Guía | Qué aprenderás |
+|---|---|---|
+| 1 | [¿Qué es Claude Code?](../../guides/01-what-is-claude-code.md) | Claude frente a Claude Code y qué pueden hacer con él quienes no programan |
+| 2 | [Instalar plugins](../../guides/02-installing-plugins.md) | Buscar, instalar y quitar plugins de forma segura |
+| 3 | [¿Qué es MCP? Limpiar los servidores que no se usan](../../guides/03-what-is-mcp.md) | Listar y eliminar servidores MCP |
+| 4 | [Ahorrar tokens](../../guides/04-saving-tokens.md) | Niveles de esfuerzo, UltraCode y cómo hacer que te dure el límite de uso |
+| 5 | [Seguridad: ¡revisa tu configuración!](../../guides/05-security.md) | El riesgo de las configuraciones proxy de «Claude gratis» |
+| 6 | [¿Qué es una skill y cómo escribo una?](../../guides/06-writing-skills.md) | Escribir tu propia skill sin código |
+| 7 | [Glosario](../../guides/07-glossary.md) | Token, MCP, prompt, repo… en español sencillo |
+
+## Skills listas para usar
+
+Una skill es un archivo de instrucciones en texto plano que le enseña a Claude cómo hacer un trabajo concreto. Una vez instalada, Claude la usa automáticamente cuando llega una petición que coincide. **Cada skill responde en el idioma en el que escribas.**
+
+| Skill | Qué hace |
+|---|---|
+| [formal-letter](../../skills/formal-letter/SKILL.md) | Cartas de queja, solicitud y apelación a empresas, caseros, escuelas y oficinas de gobierno |
+| [professional-email](../../skills/professional-email/SKILL.md) | Convierte notas sueltas en un correo de trabajo corto, cortés y claro |
+| [resume-builder](../../skills/resume-builder/SKILL.md) | Crea o mejora un currículum y una carta de presentación para un puesto concreto |
+| [plain-language](../../skills/plain-language/SKILL.md) | Explica contratos, cartas legales, textos médicos o técnicos con palabras sencillas |
+| [meeting-notes](../../skills/meeting-notes/SKILL.md) | Convierte notas o transcripciones desordenadas en decisiones, tareas y preguntas abiertas |
+
+### Skills por país
+
+El papeleo oficial es distinto en cada país. Estas skills siguen el formato de un país concreto. **¡Añade la tuya!**
+
+| Skill | País |
+|---|---|
+| [turkey-official-petition](../../skills/turkey-official-petition/SKILL.md) | 🇹🇷 Turquía — *dilekçe* a instituciones públicas |
+
+## Instala todas las skills en un paso
+
+Dentro de Claude Code, escribe:
+
+```
+/plugin marketplace add Potatohh/everyday-claude
+/plugin install everyday-skills@everyday-skills
+```
+
+¿Solo usas la app de Claude (claude.ai)? También puedes subir skills ahí; consulta [la guía de skills](../../guides/06-writing-skills.md).
+
+## Cómo contribuir
+
+Este proyecto crece gracias a su comunidad, y **no necesitas saber programar.** Corrige una errata, añade un término al glosario, comparte una skill que te funcione, añade la plantilla de papeleo de tu país o traduce las guías a tu idioma.
+
+- Cómo contribuir (incluso desde el navegador): [CONTRIBUTING.md](../../CONTRIBUTING.md)
+- Tareas fáciles para empezar: [TASKS.md](../../TASKS.md)
+
+## Licencia
+
+[MIT](../../LICENSE). Úsalo, compártelo, modifícalo.
+
+Este es un proyecto comunitario independiente y no está afiliado a Anthropic.
