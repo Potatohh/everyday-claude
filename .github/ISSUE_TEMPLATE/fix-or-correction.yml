@@ -1,0 +1,18 @@
+name: Fix or correction
+description: Found something wrong, outdated or unclear?
+labels: ["correction"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Which file?
+      placeholder: "e.g. guides/03-what-is-mcp.md"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong, and what should it say?
+      description: If it's a fact (a deadline, a law), please include a source.
+    validations:
+      required: true

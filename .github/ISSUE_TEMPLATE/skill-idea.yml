@@ -1,0 +1,32 @@
+name: Skill idea
+description: Suggest a skill you'd like to see
+labels: ["skill-idea"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Skill name
+      placeholder: "e.g. lease-checker"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What would it do, and for whom?
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country (if country-specific)
+  - type: textarea
+    id: example
+    attributes:
+      label: Example request
+      description: What would someone type to Claude, and what should come back?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to write this skill myself

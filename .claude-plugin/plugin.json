@@ -1,0 +1,18 @@
+{
+  "name": "everyday-skills",
+  "description": "Ready-to-use Claude skills for people who don't code: formal letters, professional emails, resumes, plain-language explanations, meeting notes",
+  "version": "0.6.3",
+  "author": {
+    "name": "everyday-claude contributors"
+  },
+  "license": "MIT",
+  "keywords": ["non-coders", "beginners", "productivity", "writing", "letters", "resume", "plain-language"],
+  "skills": [
+    "./skills/formal-letter",
+    "./skills/professional-email",
+    "./skills/resume-builder",
+    "./skills/plain-language",
+    "./skills/meeting-notes",
+    "./skills/turkey-official-petition"
+  ]
+}

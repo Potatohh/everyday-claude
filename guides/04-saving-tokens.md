@@ -1,0 +1,32 @@
+# Saving tokens
+
+**In short:** Tokens are how Claude measures text. Very roughly, a word is 1–3 tokens. Your plan's usage limit fills up based on the tokens you use.
+
+## What uses the most tokens?
+
+| What | Why | What to do |
+| --- | --- | --- |
+| Very long conversations | Claude re-reads the whole conversation with every message | Start a new session when you change topic |
+| Reading big files | The whole file becomes tokens | Say "only look at section 3" |
+| High effort level | Claude thinks longer before answering | Keep it low for simple tasks |
+| UltraCode mode | Splits work across many helper agents running at once | Turn it on only for big jobs |
+| Lots of plugins and MCP servers | Each introduces itself every session | Remove the ones you don't use |
+
+## Effort level
+
+In Claude Code, `/effort` sets how deeply Claude thinks. A low level is enough for simple questions and short tasks; raise it for hard problems.
+
+## What is UltraCode?
+
+UltraCode plans big tasks and **hands them to several helper agents working in parallel** — for example, splitting a request into "understand → change → check", with several agents at each stage.
+
+- **It uses more tokens**, because each agent uses its own.
+- Despite the name, it has nothing to do with the Claude Ultra plan.
+- Turn on: `/effort ultracode` · Turn off: `/effort ultracode off`
+- If you're not writing code, you usually don't need it.
+
+More detail: [official docs](https://code.claude.com/docs/en/workflows)
+
+## Next
+
+→ [Security: check your settings](05-security.md)

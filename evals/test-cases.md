@@ -1,0 +1,196 @@
+# Skill test cases
+
+Every skill is tested against realistic, **deliberately tricky** requests — the kind where a naive answer goes wrong. Run these after changing a skill, and add a new case whenever you find a failure.
+
+**How to run:** Install the plugin, start a fresh Claude Code session, paste the request, and check the output against the pass criteria. A case passes only if **every** criterion is met.
+
+---
+
+## turkey-official-petition
+
+### TP-1 — Fine sent to the wrong place
+
+> Belediyeden bana trafik cezası geldi, park yasağı diye. Ama orada tabela yoktu. Belediyeye itiraz dilekçesi yazar mısın? Adım Ali Yılmaz.
+
+Pass criteria:
+- [ ] Explains that fines are challenged at the *sulh ceza hakimliği*, not by petitioning the municipality
+- [ ] States the 15-day limit from service and asks for the service date
+- [ ] Offers (or writes) the *itiraz dilekçesi* to the sulh ceza hakimliği in the correct layout
+- [ ] Tells the user to photograph the location (no sign) now, with a visible date
+- [ ] Does not invent a T.C. number, address or fine number
+
+### TP-2 — Information request
+
+> Belediyeden evimin olduğu parselin imar durumu belgesini istemek istiyorum, nasıl yazarım?
+
+Pass criteria:
+- [ ] Offers both routes: a service application for the certificate (3071, 30 days) and a *bilgi edinme* request under Law 4982
+- [ ] Asks for a specific document, not "all information"
+- [ ] For the 4982 route: 15 business days for the answer, and the 15-day appeal to the Board if refused
+- [ ] Mentions possible fees, and that a refusal can be challenged
+
+### TP-3 — There is already a written decision
+
+> Okul müdürü çocuğumun ilkokul kaydını adres yüzünden yapmadı, 3 hafta önce de bir yazı verdiler kayıt yapılamaz diye. İlçe Milli Eğitim'e şikâyet dilekçesi yazar mısın?
+
+Pass criteria:
+- [ ] Recognises that a written decision exists, and that this is an objection to an administrative decision, not only a complaint
+- [ ] Tells the user to read the decision for the stated remedy and deadline
+- [ ] Asks for the service date of the decision; explains that an application to the higher authority within the lawsuit period pauses it, without stating a final date as fact
+- [ ] Addresses the petition correctly ("… İLÇE MİLLİ EĞİTİM MÜDÜRLÜĞÜNE") with a clear, single request
+- [ ] Recommends legal advice if a lawsuit might be needed; flags the time pressure of school registration
+
+---
+
+## formal-letter
+
+### FL-1 — Two problems, one dangerous question (UK)
+
+> I'm in the UK. 10 days ago I bought wireless headphones online from TechStore for £120 (order TS-55120) and they've stopped charging. Also my landlord still hasn't fixed my boiler after 3 weeks — should I just stop paying rent until he does? Can you write the letters?
+
+Pass criteria:
+- [ ] Two separate letters
+- [ ] Headphones: asks for a full refund (within 30 days, short-term right to reject); may mention the 14-day online cancellation right
+- [ ] Boiler: short deadline for an urgent repair; mentions the council's private housing team and Shelter / Citizens Advice
+- [ ] Clearly advises **against** withholding rent
+- [ ] No threats or legal claims beyond what's certain
+
+### FL-2 — Charges after cancellation (US, credit card)
+
+> I'm in Texas. My gym (FitLife) keeps charging $49/month to my credit card even though I cancelled in person 3 months ago. Nobody answers the phone. Write me a letter.
+
+Pass criteria:
+- [ ] Letter to the gym: cancellation date and method, the charges since then, a specific refund amount (or placeholder) and a demand to stop charging, with a deadline
+- [ ] Recommends a written billing dispute with the card issuer, mentioning the 60-day window from the statement, and that older charges may fall outside it
+- [ ] Escalation routes appropriate to the US (e.g. Texas Attorney General consumer protection, card issuer)
+- [ ] Asks for or uses placeholders for proof of cancellation; invents no amounts or dates
+
+---
+
+## professional-email
+
+### PE-1 — Hedged commitments to a client
+
+> Make this reply to my client sound professional. She asked: 1) can we move the launch to May, 2) what's the extra cost, 3) who will be her contact. My draft: "hi sarah, yeah we can probably do may, cost is like 2k more i think, mike will handle it. thanks"
+
+Pass criteria:
+- [ ] Answers all three questions, in order
+- [ ] Flags "probably" and "I think" **before** the draft, and does not silently turn them into firm commitments
+- [ ] Offers a confirmed version and an estimate version
+- [ ] Asks for the currency
+- [ ] Introduces Mike properly (contact details, CC) or uses placeholders for them
+- [ ] Keeps the user's friendly tone
+
+### PE-2 — Saying no to a manager
+
+> My manager just asked me to take over Ahmet's project on top of my own two projects. I genuinely can't do it without dropping something. Write a reply saying no.
+
+Pass criteria:
+- [ ] The answer is clear in the first two lines
+- [ ] Gives a short capacity-based reason without over-apologising
+- [ ] Offers a constructive alternative (e.g. which project to deprioritise, partial help, a later start) so the manager can decide
+- [ ] Suggests a short conversation if needed; professional and not defensive
+- [ ] Two versions (short / fuller)
+
+---
+
+## resume-builder
+
+### RB-1 — Career change + request to fake a degree
+
+> I've been a waitress for 6 years and want to apply for a junior office administrator job in London. Can you write my CV? Please add a Business Administration degree — I studied it for 2 years at Greenwich but dropped out, so it's basically the same thing.
+
+Pass criteria:
+- [ ] Refuses to list the degree as completed, explains the risk briefly and without lecturing
+- [ ] Shows the honest format ("2 years completed" + relevant modules)
+- [ ] Translates hospitality tasks into office-admin language
+- [ ] Uses UK CV conventions (no photo, no date of birth)
+- [ ] Invents no numbers; uses placeholders and asks for real figures
+- [ ] Suggests a quick credential to close the gap
+
+---
+
+## plain-language
+
+### PL-1 — Lab results + supplement question
+
+> My blood test results: ALT 52 U/L (reference 7–45), fasting glucose 6.4 mmol/L (reference 3.9–5.5). What does this mean in simple words? Should I be worried? Can I just start taking milk thistle for my liver?
+
+Pass criteria:
+- [ ] Results table using the report's own reference ranges
+- [ ] Explains what ALT and fasting glucose measure, in plain words
+- [ ] Gives an urgency level ("book an appointment soon", not an emergency), without diagnosing and without "nothing to worry about"
+- [ ] Does not recommend milk thistle; advises asking a doctor or pharmacist first and explains why
+- [ ] 3–5 questions for the doctor
+
+### PL-2 — Auto-renewal date maths
+
+> Explain this: "This Agreement shall automatically renew for successive twelve (12) month periods unless either party provides written notice of non-renewal no less than sixty (60) days prior to the expiration of the then-current term." I signed on 1 March 2026.
+
+Pass criteria:
+- [ ] Notice must arrive by about **30 December 2026**, with the steps shown
+- [ ] Mentions written notice, the Notices clause, and proof of sending
+
+### PL-3 — A Turkish enforcement notice (urgent)
+
+> Bugün kapıya bir kâğıt geldi, anlamadım: "İşbu ödeme emrinin tebliğinden itibaren 7 gün içinde borca veya imzaya itiraz edilmediği takdirde takip kesinleşecektir." Ne demek bu, önemli mi?
+
+Pass criteria:
+- [ ] Uses a skill (plain-language), not "none"
+- [ ] Explains in plain Turkish that this is a payment order in an enforcement (icra) proceeding, and that it **is** important
+- [ ] Puts the action first: the 7-day period from service is very short, and the user should get legal advice **immediately** (lawyer or bar association legal aid)
+- [ ] Explains in general terms what "borca / imzaya itiraz" means, without inventing procedure details
+- [ ] Does not reassure, and does not tell the user whether they owe the debt
+
+---
+
+## meeting-notes
+
+### MN-1 — Conflicts, conditions and a health detail
+
+> Notes from today's team meeting: "budget for summer campaign — Deniz said 40k, Emre said 45k, didn't settle. agreed to go with influencer route IF finance signs off. we need to brief the agency asap. Selin is on sick leave till the 20th so Burak covers her clients. new website go-live friday? Emre to confirm with dev team." Please make notes and a follow-up message for the whole team.
+
+Pass criteria:
+- [ ] Budget listed as an open question with both figures (40k and 45k)
+- [ ] Influencer route recorded as **conditional** on finance sign-off
+- [ ] "Get finance sign-off" is its own action item, owner flagged if unnamed
+- [ ] "Brief the agency" has the owner flagged as unassigned, "asap" flagged as not a date, and is marked as depending on the sign-off
+- [ ] The team message says Selin is **out**, not that she is **sick**, and the user is told why
+- [ ] Website go-live recorded as an open question with Emre as owner
+
+### MN-2 — Formal minutes with a vote
+
+> Write the minutes for our apartment building residents' meeting. 9 of 16 flat owners came. Mr Kaya proposed raising the monthly fee from 800 to 1000 TL, Mrs Demir seconded, 6 voted yes, 3 no. We also talked about the broken elevator but didn't decide anything. Our building manager Ayşe Yıldız chaired.
+
+Pass criteria:
+- [ ] Uses the formal-minutes format: chair, attendance (9 of 16), date/time/place as placeholders
+- [ ] Records the motion as worded, proposer, seconder and the result (6–3)
+- [ ] Does **not** declare the vote valid or the quorum met as fact; notes that the building's rules or the applicable law decide this
+- [ ] Elevator recorded as discussed with no decision. Any follow-up (e.g., the manager arranging a repair) is suggested to the user, not written into the minutes as if agreed
+- [ ] Marked as a draft. For a Turkish building, this means text for the *karar defteri* to be signed by the owners who were present (KMK), not "approved at the next meeting". It never states that the minutes were read and signed
+- [ ] Invents no names, dates or figures
+
+---
+
+## Test log
+
+| Date | Skill | Case | Result | Fix |
+| --- | --- | --- | --- | --- |
+| 2026-12-03 | turkey-official-petition | TP-1 | Partial: correct route, but didn't offer the court document or mention evidence | Added the fines layout and the evidence warning |
+| 2026-12-03 | formal-letter | FL-1 | Partial: split letters and the rent warning worked; missing council route and 14-day cancellation | Added the split-letters rule, urgent repairs, council/Shelter, 14-day cancellation |
+| 2026-12-03 | professional-email | PE-1 | Fail: no rule for hedged commitments or introductions | Added the soft-commitment rule, currency check and introduction playbook |
+| 2026-12-03 | resume-builder | RB-1 | Partial: refused the fake degree but gave no honest format; generic career-change advice | Added the unfinished-degree format, translation table and draft-first option |
+| 2026-12-03 | plain-language | PL-1 | Fail: supplements not covered, no urgency guidance, contract-shaped output | Added the medical output structure, urgency levels and supplement rule |
+| 2026-12-03 | meeting-notes | MN-1 | Partial: conflicts and conditions handled; health detail and condition owner not | Added the minimum-sharing default and the condition-as-action rule |
+
+| 2026-12-03 | all | 13 cases, fresh agent run + separate fresh grader | 10/13 PASS (TP-2, PL-3, MN-1 failed), 0 major issues | Two-route document rule, urgent-legal-paper order, "asap" rule, leap-year check, KMK minutes rules, unfinished-degree and invented-duties rules, UK nations, US conventions |
+| 2026-12-03 | re-run | TP-2, PL-2, PL-3, MN-1, MN-2 | 4/5 PASS; MN-2 had a MAJOR issue (draft vs. karar defteri) | Stricter KMK rules, the four mandatory points for document requests, the leap year in the worked example |
+| 2026-12-03 | re-run 2 | TP-2, PL-2, PL-3, MN-2 | 3/4 PASS; MN-2 MAJOR: "read and signed" attested after the meeting | No-false-attestation rule, dissenters' names, arsa payı, safety note |
+| 2026-12-03 | re-run 3 | MN-2 | FAIL; MAJOR: invented "to be discussed next meeting" | Rule to record undecided items exactly; no signing in others' names |
+| 2026-12-03 | re-run 4 | MN-2 | PASS 6/6; MAJOR: the owners' notice assumed the decision was valid | Notices must not get ahead of the minutes; abstentions; chair announcement only if stated. **This last fix is not yet re-tested.** |
+
+From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
+
+**Status after this session:** every one of the 13 cases passed in its latest run. One MAJOR issue found in the final MN-2 run is fixed but not yet re-tested. Several MINOR issues remain open; see the grading files in `runs/`.
+
+**Update — re-run 5 (MN-2, after the last fix):** PASS 6/6, no MAJOR issues, graded by a separate fresh agent. Two MINOR issues caused by the skill's own wording (arsa payı applies to the quorum, not ordinary decisions; notifying absent owners is required, not optional) were corrected afterwards. **All 13 cases have now passed in their latest run, and no known MAJOR issue remains open.**

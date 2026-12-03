@@ -1,0 +1,72 @@
+# Contributing
+
+Thanks for wanting to help! **You don't need to know how to code.** Everything here is plain text.
+
+## Ways to contribute
+
+| Contribution | Difficulty | Example |
+| --- | --- | --- |
+| Fix a typo or unclear sentence | Very easy | Spotted a mistake in a guide? Fix it |
+| Add a glossary term | Easy | Add a row to [the glossary](guides/07-glossary.md) |
+| Update a guide | Easy | A menu name changed? Update it |
+| Translate the guides | Easy–medium | See [Translate the guides](#translate-the-guides) |
+| Add a country-specific skill | Medium | Your country's official complaint or request format |
+| Add a new skill | Medium | Share a skill that works for you |
+
+Ready-made tasks: [TASKS.md](TASKS.md) and issues labelled `good first issue`.
+
+## Never used GitHub? Contribute from your browser
+
+1. Create a free GitHub account.
+2. Open the file you want to change and click the **pencil (Edit)** icon.
+3. Make your change.
+4. At the bottom, describe what you changed ("Added 'prompt' to the glossary").
+5. Click **Propose changes**, then **Create pull request**.
+
+That's it. GitHub creates your copy (fork) automatically, and we'll review and merge your change.
+
+## Translate the guides
+
+Translations live in `translations/<language-code>/` — see [Turkish](translations/tr/README.md) for an example.
+
+1. Create a folder with your language's [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), e.g. `translations/es/`.
+2. Translate `README.md` first, then the guides, one pull request per file or a few files at a time.
+3. Add your language to the "Translations" line at the top of the main README.
+
+Translate the meaning, not word for word. Keep commands and file names unchanged.
+
+## Adding a skill
+
+Skills in this repo follow **the expert standard**. Please read [the skill guide](guides/06-writing-skills.md#the-expert-standard-how-skills-in-this-repo-are-written) before writing one.
+
+1. Create a folder under `skills/` with a short, lowercase, hyphenated name: `skills/lease-checker/`. Country-specific skills start with the country: `skills/germany-tenancy-complaint/`.
+2. Add a `SKILL.md`. Use the existing skills as models.
+3. Add the folder to the `skills` list in `.claude-plugin/plugin.json`.
+4. Add a row to the skill table in `README.md`.
+
+In your pull request, tell us:
+
+- What the skill does and who it's for
+- **Your sources** for any facts (deadlines, laws, formats) — official sources preferred
+- That you tested it, with one example request and output
+
+### Acceptance checklist
+
+- [ ] Does one job, and the `description` says clearly when to use it
+- [ ] Asks for missing information instead of guessing
+- [ ] Includes at least one realistic worked example
+- [ ] Every legal/medical/financial fact has a source; nothing invented
+- [ ] Says when a professional is needed
+- [ ] Doesn't collect unnecessary personal data or send data anywhere
+- [ ] Reviewed through an expert's eyes and tested on 3+ realistic requests
+- [ ] If adapted from another project, credits the source and respects its license
+
+## Writing style
+
+- Plain English, short sentences, talk to the reader as "you".
+- Explain any technical term the first time it appears.
+- Put commands and file names in `code formatting`.
+
+## Code of conduct
+
+Be kind. Nobody's question is "too basic" here. This project exists for beginners.
