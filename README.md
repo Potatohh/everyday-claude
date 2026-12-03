@@ -6,6 +6,8 @@ Complaint letters, official petitions, contract cancellations, information reque
 
 🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md)
 
+<p align="center"><img src="docs/img/demo.svg" width="760" alt="A user types a messy request about a leaking dishwasher; with the Turkish consumer-complaint skill, Claude names the right office, the user's right and the next steps, and drafts the notice without inventing anything."></p>
+
 ---
 
 ## Countries
@@ -15,6 +17,8 @@ Official paperwork is different everywhere, and a general answer often gets the 
 | Country | Skill | What it does | Written by |
 | --- | --- | --- | --- |
 | 🇹🇷 Türkiye | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) | *Dilekçe* to municipalities, schools, SGK, tax offices: format, legal deadlines, where to submit | [@Potatohh](https://github.com/Potatohh) |
+| 🇹🇷 Türkiye | [turkey-consumer-complaint](skills/turkey-consumer-complaint/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) | Faulty product or service: notice to the seller, Tüketici Hakem Heyeti application, yearly money limit, objection deadline | [@Potatohh](https://github.com/Potatohh) |
+| 🇹🇷 Türkiye | [turkey-tenant-letter](skills/turkey-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) | Getting the deposit back or a repair done: request, notarial notice, bank-account and 3-month rules, mandatory mediation | [@Potatohh](https://github.com/Potatohh) |
 | 🇩🇪 Germany | 📭 *Wanted* | *Kündigung* (cancel a phone, gym or internet contract) | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/8) |
 | 🇮🇳 India | 📭 *Wanted* | RTI (Right to Information) application | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/9) |
 | 🇬🇧 United Kingdom | 📭 *Wanted* | Letter to a council (repairs, council tax, parking appeal) | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/7) |

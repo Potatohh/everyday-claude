@@ -10,9 +10,15 @@ Yazılımcı değil misin? Sorun değil. Bu repo, Claude'u resmi işlerinde ve g
 
 ## Türkiye için: dilekçe skill'i
 
-Belediye, okul, üniversite, SGK, vergi dairesi, muhtarlık… Claude'a doğru formatta dilekçe yazdırır; nereye ve nasıl verileceğini, yasal süreleri söyler. Trafik cezası gibi dilekçeyle olmayan işlerde de doğru yolu gösterir.
+Türkiye'ye özel üç skill var. Her biri doğru yolu, yasal süreleri ve nereye başvurulacağını söyler:
 
-**[⬇ turkey-official-petition.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip)** → nasıl yükleneceği: [rehber 8](rehberler/08-skill-uygulamada.md) (2 dakika, ücretsiz planda çalışır).
+| Skill | Ne işe yarar | İndir |
+| --- | --- | --- |
+| **Dilekçe** | Belediye, okul, üniversite, SGK, vergi dairesi, muhtarlık. Trafik cezası gibi dilekçeyle olmayan işlerde doğru yolu gösterir | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) |
+| **Tüketici şikâyeti** | Bozuk ürün, kötü hizmet: satıcıya yazı, Tüketici Hakem Heyeti başvurusu, yıllık parasal sınır, itiraz süresi | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) |
+| **Kiracı yazısı** | Depozitoyu geri almak ya da tamir yaptırmak: yazılı talep, ihtarname, banka ve 3 ay kuralı, zorunlu arabuluculuk | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) |
+
+Nasıl yükleneceği: [rehber 8](rehberler/08-skill-uygulamada.md) (2 dakika, ücretsiz planda çalışır). Kurmadan denemek için: skill adına tıkla → **Raw** → tamamını kopyala → Claude'a yapıştır, altına isteğini yaz.
 
 ## Yurt dışında mı yaşıyorsun?
 

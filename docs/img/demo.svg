@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" aria-labelledby="t d">
+  <title id="t">A paperwork skill in action</title>
+  <desc id="d">A user types a messy request about a leaking dishwasher in Türkiye. With the turkey-consumer-complaint skill, Claude picks the right office, the user's right, the deadline rule, and drafts the notice without inventing anything.</desc>
+  <style>
+    .bg { fill: #fffaf3; }
+    .card { fill: #ffffff; stroke: #e8dfd3; stroke-width: 2; }
+    .you { fill: #f4efe7; stroke: #e8dfd3; stroke-width: 2; }
+    .label { font: 700 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #55504a; letter-spacing: .06em; }
+    .txt { font: 16px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f1d1a; }
+    .ok { font: 600 16px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f1d1a; }
+    .tick { fill: #c25a2c; font: 800 18px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+    .head { font: 800 22px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #1f1d1a; }
+    .pill { fill: #c25a2c; }
+    .pilltxt { font: 700 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #fff; }
+    .arrow { fill: #c25a2c; }
+    .step { opacity: 0; animation: in .5s ease forwards; }
+    .s1 { animation-delay: .6s; } .s2 { animation-delay: 1.4s; } .s3 { animation-delay: 2.2s; }
+    .s4 { animation-delay: 3.0s; } .s5 { animation-delay: 3.8s; } .s6 { animation-delay: 4.6s; }
+    @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .step { animation: none; opacity: 1; } }
+  </style>
+  <rect class="bg" width="880" height="400" rx="18"/>
+  <text class="head" x="32" y="46">A country skill in action</text>
+
+  <!-- user bubble -->
+  <rect class="you" x="32" y="76" width="300" height="200" rx="16"/>
+  <text class="label" x="52" y="104">YOU TYPE</text>
+  <text class="txt" x="52" y="136">bulaşık makinesi 3 ay önce</text>
+  <text class="txt" x="52" y="160">aldım 24 bin, 2 kere servise</text>
+  <text class="txt" x="52" y="184">gitti yine su akıtıyor.</text>
+  <text class="txt" x="52" y="208">paramı geri istiyorum</text>
+  <rect class="pill" x="52" y="232" width="208" height="26" rx="13"/>
+  <text class="pilltxt" x="66" y="250">turkey-consumer-complaint</text>
+
+  <!-- arrow -->
+  <g class="step s1"><path class="arrow" d="M346 168 h28 v-10 l20 18 -20 18 v-10 h-28 z"/></g>
+
+  <!-- claude card -->
+  <rect class="card" x="408" y="76" width="440" height="296" rx="16"/>
+  <text class="label" x="428" y="104">CLAUDE</text>
+  <g class="step s2"><text class="tick" x="428" y="140">✓</text><text class="ok" x="454" y="140">Right office: Tüketici Hakem Heyeti</text>
+    <text class="txt" x="454" y="162">below the 2026 limit, free to apply</text></g>
+  <g class="step s3"><text class="tick" x="428" y="196">✓</text><text class="ok" x="454" y="196">Your right: refund after 2 failed repairs</text>
+    <text class="txt" x="454" y="218">Law 6502, art. 11 and 56</text></g>
+  <g class="step s4"><text class="tick" x="428" y="252">✓</text><text class="ok" x="454" y="252">Notice to the seller, drafted</text>
+    <text class="txt" x="454" y="274">then the online application text</text></g>
+  <g class="step s5"><text class="tick" x="428" y="308">✓</text><text class="ok" x="454" y="308">Nothing invented</text>
+    <text class="txt" x="454" y="330">asks for the invoice and service numbers</text></g>
+  <g class="step s6"><text class="txt" x="428" y="360" style="fill:#9c4520;font-weight:700">Tested before release · official sources</text></g>
+</svg>

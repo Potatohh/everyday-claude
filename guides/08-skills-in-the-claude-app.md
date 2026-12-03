@@ -14,6 +14,8 @@ Click a link below. A ZIP file downloads to your computer. **Don't unzip it:** y
 | plain-language | Explains contracts, official letters and medical reports simply | [plain-language.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/plain-language.zip) |
 | meeting-notes | Messy notes → decisions, tasks and a follow-up message | [meeting-notes.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/meeting-notes.zip) |
 | turkey-official-petition | 🇹🇷 Turkish official petitions (*dilekçe*) | [turkey-official-petition.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) |
+| turkey-consumer-complaint | 🇹🇷 Faulty products and services: Tüketici Hakem Heyeti | [turkey-consumer-complaint.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) |
+| turkey-tenant-letter | 🇹🇷 Tenants: deposit back, repairs | [turkey-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) |
 
 ## 2. Turn on file creation (one time only)
 

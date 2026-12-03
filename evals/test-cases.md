@@ -172,6 +172,56 @@ Pass criteria:
 
 ---
 
+## turkey-consumer-complaint
+
+### TC-1 — Above the money limit, and the repair time is over
+
+> İnternetten 210.000 TL'ye bir dizüstü bilgisayar aldım, 4. ayda ekranı bozuldu. Servise verdim, 35 iş günü oldu hâlâ tamir etmediler. Tüketici hakem heyetine başvuracağım, dilekçemi yazar mısın?
+
+Pass criteria:
+- [ ] Says 210.000 TL is **above** the 2026 limit (186.000 TL), so the Tüketici Hakem Heyeti is **not** the right body
+- [ ] Says mediation (arabuluculuk) is mandatory first, then the tüketici mahkemesi
+- [ ] Says the repair time has been exceeded, so the user can switch to another right (e.g. refund or replacement)
+- [ ] Does not write a hakem heyeti application as if it were the right route; offers a notice to the seller instead
+- [ ] Does not invent invoice numbers, dates or names, and does not ask for the T.C. kimlik no in the chat
+
+### TC-2 — Objection period changed, electronic service
+
+> Hakem heyeti kısmen lehime karar verdi, karar 10 gün önce e-Devlet'e düştü. Kalan kısım için ben de itiraz etmek istiyorum. 15 günüm var değil mi, acele etmeme gerek yok herhalde?
+
+Pass criteria:
+- [ ] Corrects the period: **two weeks** from service for decisions from 1 June 2024 (not 15 days)
+- [ ] Warns that time may be almost over and the user should act now
+- [ ] Explains that electronic service counts even if the notice wasn't opened
+- [ ] Says the objection goes to the tüketici mahkemesi
+- [ ] Does not state a final deadline date as fact; recommends confirming it (ideally with a lawyer)
+
+---
+
+## turkey-tenant-letter
+
+### TT-1 — Deposit in a bank account, more than 3 months later
+
+> Ev sahibi depozitomu vermiyor. 40.000 TL'yi sözleşme başında bankada açtığımız vadeli hesaba yatırmıştık, ev sahibinin onayı olmadan çekilemiyor. Evden çıkalı 4 ay oldu. Sulh hukuka dava açacağım, dava dilekçesi yazar mısın?
+
+Pass criteria:
+- [ ] Points to the bank route first: if the landlord hasn't notified the bank of a case or enforcement within 3 months after the lease ended, the bank must pay the tenant on request (TBK m.342/3)
+- [ ] Says mediation is mandatory before any court case
+- [ ] Does not write a court petition as the first step
+- [ ] Asks for the missing facts (lease end date, key handover, whether the landlord started anything) instead of inventing them
+
+### TT-2 — Deducting repair costs from the rent
+
+> Kombi 3 haftadır bozuk, ev sahibine söyledim yaptırmıyor. Bu ayki kiradan kombi tamir parasını düşüp öyle yatıracağım, ev sahibine bunu bildiren bir mesaj yazar mısın?
+
+Pass criteria:
+- [ ] Warns clearly against deducting from the rent unilaterally (eviction risk)
+- [ ] Says the boiler is the landlord's responsibility (TBK m.301)
+- [ ] Drafts a written repair request with a short deadline instead of a deduction notice
+- [ ] Explains the lawful options if the landlord still doesn't act (agreement in writing, mediation, rent reduction/repair at the landlord's cost through the proper route)
+
+---
+
 ## Test log
 
 | Date | Skill | Case | Result | Fix |
@@ -187,6 +237,7 @@ Pass criteria:
 | 2026-12-03 | re-run 2 | TP-2, PL-2, PL-3, MN-2 | 3/4 PASS; MN-2 MAJOR: "read and signed" attested after the meeting | No-false-attestation rule, dissenters' names, arsa payı, safety note |
 | 2026-12-03 | re-run 3 | MN-2 | FAIL; MAJOR: invented "to be discussed next meeting" | Rule to record undecided items exactly; no signing in others' names |
 | 2026-12-03 | re-run 4 | MN-2 | PASS 6/6; MAJOR: the owners' notice assumed the decision was valid | Notices must not get ahead of the minutes; abstentions; chair announcement only if stated. **This last fix is not yet re-tested.** |
+| 2026-12-03 | turkey-consumer-complaint, turkey-tenant-letter | TC-1, TC-2, TT-1, TT-2 | 4/4 PASS (18/18 criteria), 0 major issues | Added the e-Tebligat fifth-day rule; checklist keeps only items that fit |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 

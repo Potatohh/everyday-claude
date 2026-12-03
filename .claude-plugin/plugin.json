@@ -1,7 +1,7 @@
 {
   "name": "everyday-skills",
   "description": "Tested Claude skills for real-life paperwork, country by country (official petitions, complaint letters), plus everyday writing skills for people who don't code",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "author": {
     "name": "everyday-claude contributors"
   },
@@ -22,6 +22,8 @@
     "./skills/resume-builder",
     "./skills/plain-language",
     "./skills/meeting-notes",
-    "./skills/turkey-official-petition"
+    "./skills/turkey-official-petition",
+    "./skills/turkey-consumer-complaint",
+    "./skills/turkey-tenant-letter"
   ]
 }
