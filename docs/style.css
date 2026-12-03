@@ -1,0 +1,134 @@
+/* Everyday Claude — one simple stylesheet. Big text, high contrast, works on phones. */
+:root {
+  --bg: #fffaf3;
+  --card: #ffffff;
+  --text: #1f1d1a;
+  --muted: #55504a;
+  --accent: #c25a2c;
+  --accent-dark: #9c4520;
+  --accent-soft: #fbe9de;
+  --border: #e8dfd3;
+  --code-bg: #f4efe7;
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1916;
+    --card: #26231f;
+    --text: #f4efe8;
+    --muted: #c4bcb2;
+    --accent: #e98a5c;
+    --accent-dark: #f3a77f;
+    --accent-soft: #3a2a20;
+    --border: #3b3631;
+    --code-bg: #302c27;
+  }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 19px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: var(--accent-dark); }
+a:focus-visible, .btn:focus-visible, .card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+/* Top bar */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 0;
+}
+.brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+.brand img { width: 44px; height: 44px; }
+.lang {
+  border: 2px solid var(--border); border-radius: 999px; padding: 6px 16px;
+  text-decoration: none; color: var(--text); font-weight: 600; white-space: nowrap;
+}
+.lang:hover { border-color: var(--accent); }
+
+/* Hero */
+.hero { text-align: center; padding: 40px 0 24px; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin: 0 0 16px; }
+.hero p { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+.badge { background: var(--accent-soft); border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; font-weight: 600; }
+
+/* Buttons */
+.btn {
+  display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 1.1rem; padding: 14px 28px; border-radius: 999px;
+  border: none; cursor: pointer;
+}
+.btn:hover { background: var(--accent-dark); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn, .btn:hover { color: #1b1916; } }
+.btn.ghost { background: transparent; color: var(--text); border: 2px solid var(--border); }
+.btn.ghost:hover { border-color: var(--accent); }
+.btn.small { font-size: 0.95rem; padding: 10px 18px; }
+
+/* Sections */
+section { padding: 36px 0; }
+h2 { font-size: 1.7rem; margin: 0 0 8px; text-align: center; }
+.lead { text-align: center; color: var(--muted); margin: 0 0 28px; }
+
+/* Choice cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.card {
+  display: block; background: var(--card); border: 2px solid var(--border); border-radius: var(--radius);
+  padding: 24px; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card .icon { font-size: 2.4rem; line-height: 1; }
+.card h3 { margin: 12px 0 6px; font-size: 1.25rem; }
+.card p { margin: 0 0 14px; color: var(--muted); }
+.card .go { font-weight: 700; color: var(--accent-dark); }
+
+/* Steps */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: step; }
+.steps li {
+  background: var(--card); border: 2px solid var(--border); border-radius: var(--radius);
+  padding: 20px 20px 20px 80px; position: relative; counter-increment: step;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 20px; top: 18px;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff;
+  font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+}
+@media (prefers-color-scheme: dark) { .steps li::before { color: #1b1916; } }
+.steps h3 { margin: 0 0 4px; font-size: 1.2rem; }
+.steps p { margin: 0; color: var(--muted); }
+
+/* Example */
+.example { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 720px) { .example { grid-template-columns: 1fr; } }
+.bubble { border-radius: var(--radius); padding: 20px; border: 2px solid var(--border); background: var(--card); }
+.bubble.you { background: var(--code-bg); }
+.bubble .who { font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
+.bubble p { margin: 0 0 10px; }
+.bubble p:last-child { margin-bottom: 0; }
+
+/* Skills table */
+.skills { display: grid; gap: 12px; }
+.skill {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 16px 20px;
+}
+.skill strong { display: block; font-size: 1.1rem; }
+.skill span { color: var(--muted); }
+.note { text-align: center; color: var(--muted); margin-top: 18px; }
+
+/* Help box */
+.help {
+  background: var(--accent-soft); border-radius: var(--radius); padding: 32px; text-align: center;
+}
+.help p { max-width: 620px; margin: 0 auto 20px; }
+.help .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-align: center; }

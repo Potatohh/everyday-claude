@@ -33,6 +33,7 @@ Hepsine yeni misin? **[Buradan başla](rehberler/00-buradan-basla.md)** rehberiy
 | 7 | [Terimler sözlüğü](rehberler/07-sozluk.md) | Token, MCP, prompt, repo... sade Türkçe karşılıkları |
 | 8 | [Skill'leri Claude uygulamasında kullanmak](rehberler/08-skill-uygulamada.md) | ZIP'i indir, yükle: Claude Code gerekmez |
 | 9 | [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](rehberler/09-gizlilik.md) | Asla yapıştırılmayacaklar, yer tutucular, önemli gizlilik ayarları |
+| 10 | [Uzun bir PDF'i ya da belgeyi özetletmek](rehberler/10-pdf-ozetleme.md) | Dosyayı sürükle, hazır isteği yapıştır: ücretsiz planda çalışır |
 
 ## Hazır skill'ler
 

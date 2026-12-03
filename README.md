@@ -33,6 +33,7 @@ New to all this? Begin with **[Start here](guides/00-start-here.md)**.
 | 7 | [Glossary](guides/07-glossary.md) | Token, MCP, prompt, repo… in plain English |
 | 8 | [Using these skills in the Claude app](guides/08-skills-in-the-claude-app.md) | Download a ZIP and upload it: no Claude Code needed |
 | 9 | [Privacy: what to share, and what not to](guides/09-privacy.md) | What never to paste, placeholders, and the privacy settings that matter |
+| 10 | [Summarise a long PDF or document](guides/10-summarise-a-pdf.md) | Drag in a file, paste a ready-made request: works on the free plan |
 
 ## Ready-made skills
 
