@@ -56,7 +56,7 @@ Or install all skills in this repo at once:
 /plugin install everyday-skills@everyday-skills
 ```
 
-**On claude.ai:** Zip the skill folder and upload it in the app's settings, in the skills section (menu names can change between versions).
+**In the Claude app (claude.ai or desktop):** Upload the skill as a ZIP file in **Customize → Skills**. The skills in this repo come as ready-made ZIPs: see [Using these skills in the Claude app](08-skills-in-the-claude-app.md).
 
 ## Share your skill
 

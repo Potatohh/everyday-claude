@@ -12,7 +12,9 @@ Most Claude Code resources are written by developers, for developers. This one i
 
 - [Guides](#guides)
 - [Ready-made skills](#ready-made-skills)
-- [Install all skills in one step](#install-all-skills-in-one-step)
+- [See it in action](#see-it-in-action)
+- [Install the skills](#install-the-skills)
+- [How we test the skills](#how-we-test-the-skills)
 - [Contributing](#contributing)
 
 ## Guides
@@ -26,6 +28,7 @@ Most Claude Code resources are written by developers, for developers. This one i
 | 5 | [Security: check your settings](guides/05-security.md) | The risk of "free Claude" proxy setups |
 | 6 | [What is a skill and how do I write one?](guides/06-writing-skills.md) | Writing your own skill without code |
 | 7 | [Glossary](guides/07-glossary.md) | Token, MCP, prompt, repo… in plain English |
+| 8 | [Using these skills in the Claude app](guides/08-skills-in-the-claude-app.md) | Download a ZIP and upload it: no Claude Code needed |
 
 ## Ready-made skills
 
@@ -47,16 +50,49 @@ Official paperwork looks different in every country. These skills follow a speci
 | --- | --- |
 | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) | 🇹🇷 Türkiye — *dilekçe* to public institutions |
 
-## Install all skills in one step
+## See it in action
 
-Inside Claude Code, type:
+You write something rough, the skill does the rest. An example with **professional-email**:
+
+**You type:**
+
+> email to my manager. cant come thurs, dentist. will finish report wed instead. can someone cover the 10am client call
+
+**Claude replies with:**
+
+> **Subject:** Out on Thursday: report moved to Wednesday
+>
+> Hi Sarah,
+>
+> I have a dentist appointment on Thursday, so I won't be in that day.
+>
+> To keep things on track, I'll finish the report on Wednesday instead. Could someone cover the 10am client call on Thursday? I'm happy to brief them on Wednesday.
+>
+> Thanks,
+> Alex
+
+The skill asks for anything it can't guess (like your manager's name) instead of inventing it. Every skill works in whatever language you write in.
+
+## Install the skills
+
+**Use the Claude app (claude.ai or desktop)?** Download a skill as a ZIP and upload it in settings. No Claude Code needed: [step-by-step guide](guides/08-skills-in-the-claude-app.md).
+
+**Use Claude Code?** Install all skills in one step. Inside Claude Code, type:
 
 ```
 /plugin marketplace add Potatohh/everyday-claude
 /plugin install everyday-skills@everyday-skills
 ```
 
-Only use the Claude app (claude.ai)? You can upload skills there too — see [the skills guide](guides/06-writing-skills.md).
+## How we test the skills
+
+Every skill is written to an expert standard (see [the skills guide](guides/06-writing-skills.md)), then tested before release:
+
+1. **Tricky test requests.** Each skill has realistic requests where a quick answer goes wrong, for example a traffic fine challenged at the wrong office, or a contract deadline that crosses a leap year. Each request has written pass criteria.
+2. **A fresh, independent tester.** A new Claude agent that has only the skill files answers each request, and a separate agent grades the answer against the criteria.
+3. **Fix and re-run** until every case passes.
+
+The test cases and grading logs are public: [evals/](evals/). Found a case where a skill gets it wrong? [Open an issue](https://github.com/Potatohh/everyday-claude/issues/new/choose) and we'll add it as a test.
 
 ## Contributing
 
