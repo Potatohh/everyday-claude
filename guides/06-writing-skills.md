@@ -64,4 +64,4 @@ Wrote a skill that works for you? Add it to this repo. [CONTRIBUTING.md](../CONT
 
 ---
 
-← Previous: [Security: check your settings](05-security.md) · [All guides](../README.md#guides) · Next: [Glossary](07-glossary.md) →
+← Previous: [Security: check your settings](05-security.md) · [All guides](../README.md#new-to-claude-beginner-guides) · Next: [Glossary](07-glossary.md) →

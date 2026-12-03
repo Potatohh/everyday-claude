@@ -182,7 +182,6 @@ Pass criteria:
 | 2026-12-03 | resume-builder | RB-1 | Partial: refused the fake degree but gave no honest format; generic career-change advice | Added the unfinished-degree format, translation table and draft-first option |
 | 2026-12-03 | plain-language | PL-1 | Fail: supplements not covered, no urgency guidance, contract-shaped output | Added the medical output structure, urgency levels and supplement rule |
 | 2026-12-03 | meeting-notes | MN-1 | Partial: conflicts and conditions handled; health detail and condition owner not | Added the minimum-sharing default and the condition-as-action rule |
-
 | 2026-12-03 | all | 13 cases, fresh agent run + separate fresh grader | 10/13 PASS (TP-2, PL-3, MN-1 failed), 0 major issues | Two-route document rule, urgent-legal-paper order, "asap" rule, leap-year check, KMK minutes rules, unfinished-degree and invented-duties rules, UK nations, US conventions |
 | 2026-12-03 | re-run | TP-2, PL-2, PL-3, MN-1, MN-2 | 4/5 PASS; MN-2 had a MAJOR issue (draft vs. karar defteri) | Stricter KMK rules, the four mandatory points for document requests, the leap year in the worked example |
 | 2026-12-03 | re-run 2 | TP-2, PL-2, PL-3, MN-2 | 3/4 PASS; MN-2 MAJOR: "read and signed" attested after the meeting | No-false-attestation rule, dissenters' names, arsa payı, safety note |

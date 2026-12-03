@@ -6,6 +6,7 @@ Katkı yapmayı düşündüğün için teşekkürler! **Kod bilmen gerekmiyor.**
 
 | Katkı | Zorluk | Örnek |
 | --- | --- | --- |
+| ⭐ **Ülkeni ekle** | Orta (45–90 dk) | Yaşadığın ülkede bir evrak işinin nasıl yapıldığını skill'e dönüştür: [ADD-YOUR-COUNTRY.md (İngilizce)](../../ADD-YOUR-COUNTRY.md). Biz test ederiz, adın [ülke tablosuna](../../README.md#countries) yazılır. |
 | Yazım hatası düzeltmek | Çok kolay | Bir rehberde gördüğün yanlış harfi düzelt |
 | Sözlüğe terim eklemek | Kolay | [07-sozluk.md](rehberler/07-sozluk.md) tablosuna bir satır ekle |
 | Bir rehberi güncellemek | Kolay | Değişen bir menü adını düzelt, bir ipucu ekle |

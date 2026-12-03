@@ -30,4 +30,4 @@ You describe what you want in plain words. Claude Code does it and explains what
 
 ---
 
-← Previous: [Start here: your first 15 minutes](00-start-here.md) · [All guides](../README.md#guides) · Next: [Installing plugins](02-installing-plugins.md) →
+← Previous: [Start here: your first 15 minutes](00-start-here.md) · [All guides](../README.md#new-to-claude-beginner-guides) · Next: [Installing plugins](02-installing-plugins.md) →

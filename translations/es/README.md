@@ -2,16 +2,23 @@
 
 > Esta es la traducción al español de [Everyday Claude](../../README.md). Las skills están escritas en inglés, pero si escribes en español, Claude responde en español.
 
-**Guía de Claude y Claude Code en español sencillo para quienes no programan, con skills listas para el trabajo diario.**
+**Skills de Claude probadas para el papeleo de la vida real, país por país, y guías sencillas para quienes no programan.**
+
+🌐 [Sitio web (en inglés)](https://potatohh.github.io/everyday-claude/) · 🗺️ [Tabla de países](../../README.md#countries) · ➕ [Añade tu país](../../ADD-YOUR-COUNTRY.md)
+
+## ¿Conoces el papeleo de tu país?
+
+España (*hoja de reclamaciones*), México (queja ante **Profeco**), Argentina, Colombia, Chile… Si has hecho un trámite y sabes cómo funciona, conviértelo en una skill para que la próxima persona lo haga bien a la primera. No necesitas saber de leyes: cuéntanos lo que sabes en 15 minutos y te ayudamos con las fuentes, o escribe la skill tú mismo en una hora. Sin programar. Nosotros la probamos antes de publicarla y tu nombre aparece en la [tabla de países](../../README.md#countries). Paso a paso (en inglés): [ADD-YOUR-COUNTRY.md](../../ADD-YOUR-COUNTRY.md). ¿Dudas? Pregunta en español en [Discussions](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a).
 
 La mayoría de los recursos de Claude Code están escritos por desarrolladores, para desarrolladores. Este no. Si quieres que Claude te ayude con cartas, correos, trámites, documentos y pequeñas automatizaciones — sin aprender a programar — empieza aquí.
 
-> English: A Spanish-language guide to Claude and Claude Code for non-programmers, plus a collection of ready-to-use skills for everyday tasks. Contributions welcome — see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+> English: Spanish version of Everyday Claude: tested Claude skills for real-life paperwork, country by country, plus plain-language guides. Contributions welcome — see [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ---
 
 ## Índice
 
+- [¿Conoces el papeleo de tu país?](#conoces-el-papeleo-de-tu-país)
 - [Guías](#guías)
 - [Skills listas para usar](#skills-listas-para-usar)
 - [Instala todas las skills en un paso](#instala-todas-las-skills-en-un-paso)
@@ -68,7 +75,7 @@ Dentro de Claude Code, escribe:
 
 ## Cómo contribuir
 
-Este proyecto crece gracias a su comunidad, y **no necesitas saber programar.** Corrige una errata, añade un término al glosario, comparte una skill que te funcione, añade la plantilla de papeleo de tu país o traduce las guías a tu idioma.
+Este proyecto crece gracias a su comunidad, y **no necesitas saber programar.** La contribución más valiosa es [añadir tu país](../../ADD-YOUR-COUNTRY.md). También puedes corregir una errata, añadir un término al glosario o traducir las guías.
 
 - Cómo contribuir (incluso desde el navegador): [CONTRIBUTING.md](../../CONTRIBUTING.md)
 - Tareas fáciles para empezar: [TASKS.md](../../TASKS.md)

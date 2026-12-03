@@ -71,4 +71,4 @@ If that doesn't work in your version, use the ZIP method in [guide 8](08-skills-
 
 ---
 
-[All guides](../README.md#guides) · Next: [What is Claude Code?](01-what-is-claude-code.md) →
+[All guides](../README.md#new-to-claude-beginner-guides) · Next: [What is Claude Code?](01-what-is-claude-code.md) →

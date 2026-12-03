@@ -4,6 +4,22 @@ Pick a task to make your first contribution. None of them require coding. To cla
 
 **Open issues:** [good first issues](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all help-wanted issues](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Tasks below that don't have an issue yet are welcome too: open one, or go straight to a pull request.
 
+## ⭐ Country skills (most wanted)
+
+The project's main goal: a tested skill for real-life paperwork in every country. **About 45–90 minutes, no coding.** Step-by-step: [ADD-YOUR-COUNTRY.md](ADD-YOUR-COUNTRY.md). We test your skill before merging, and your name goes in the [country table](README.md#countries).
+
+- [ ] 🇩🇪 Germany: *Kündigung* (cancelling a phone, gym or internet contract) ([#8](https://github.com/Potatohh/everyday-claude/issues/8))
+- [ ] 🇮🇳 India: RTI (Right to Information) application ([#9](https://github.com/Potatohh/everyday-claude/issues/9))
+- [ ] 🇬🇧 UK: letter to a council (housing repairs, council tax, parking appeal) ([#7](https://github.com/Potatohh/everyday-claude/issues/7))
+- [ ] 🇺🇸 US: small claims demand letter (state-specific notes welcome) ([#19](https://github.com/Potatohh/everyday-claude/issues/19))
+- [ ] 🇧🇷 Brazil: *reclamação* to a company / Procon ([#20](https://github.com/Potatohh/everyday-claude/issues/20))
+- [ ] 🇪🇸 Spain: *hoja de reclamaciones* follow-up letter ([#21](https://github.com/Potatohh/everyday-claude/issues/21))
+- [ ] 🇲🇽 Mexico: complaint to Profeco ([#22](https://github.com/Potatohh/everyday-claude/issues/22))
+- [ ] 🇮🇩 Indonesia: consumer complaint letter ([#23](https://github.com/Potatohh/everyday-claude/issues/23))
+- [ ] 🌍 Any other country: one piece of paperwork you've done yourself
+
+**10-minute version:** add your country's row to the formal-letter skill's country notes ([#15](https://github.com/Potatohh/everyday-claude/issues/15)).
+
 ## Very easy (great first contribution)
 
 - [ ] Add 5 glossary terms (e.g. "fine-tuning", "embedding", "rate limit", "system prompt", "artifact") ([#5](https://github.com/Potatohh/everyday-claude/issues/5))
@@ -25,18 +41,6 @@ Start small: translating only the README is a complete first contribution.
 - [ ] Italian (`translations/it/`) ([#12](https://github.com/Potatohh/everyday-claude/issues/12), README)
 - [ ] Arabic (`translations/ar/`)
 - [ ] Proofread the Turkish guides (`translations/tr/`) and report anything that sounds unnatural
-
-## Country-specific skills
-
-Official paperwork differs everywhere. Write the skill for the country you know.
-
-- [ ] Add your country's row to the formal-letter skill's country notes ([#15](https://github.com/Potatohh/everyday-claude/issues/15))
-- [ ] UK — letter to a council (housing repairs, council tax, parking appeal) ([#7](https://github.com/Potatohh/everyday-claude/issues/7))
-- [ ] US — small claims demand letter (state-specific notes welcome)
-- [ ] Germany — *Kündigung* (cancelling a contract: phone, gym, internet) ([#8](https://github.com/Potatohh/everyday-claude/issues/8))
-- [ ] India — RTI (Right to Information) application ([#9](https://github.com/Potatohh/everyday-claude/issues/9))
-- [ ] Brazil — *reclamação* to a company / Procon
-- [ ] Spain — *hoja de reclamaciones* follow-up letter
 
 ## New guides
 

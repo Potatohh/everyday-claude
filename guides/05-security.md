@@ -44,4 +44,4 @@ Not sure? Ask Claude Code: "Check my settings.json — is anything routing my tr
 
 ---
 
-← Previous: [Saving tokens](04-saving-tokens.md) · [All guides](../README.md#guides) · Next: [What is a skill, and how do I write a great one?](06-writing-skills.md) →
+← Previous: [Saving tokens](04-saving-tokens.md) · [All guides](../README.md#new-to-claude-beginner-guides) · Next: [What is a skill, and how do I write a great one?](06-writing-skills.md) →

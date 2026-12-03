@@ -6,11 +6,11 @@ Thanks for wanting to help! **You don't need to know how to code.** Everything h
 
 | Contribution | Difficulty | Example |
 | --- | --- | --- |
+| ⭐ **Add your country** | Medium (45–90 min) | How a piece of paperwork is done where you live: [ADD-YOUR-COUNTRY.md](ADD-YOUR-COUNTRY.md) |
 | Fix a typo or unclear sentence | Very easy | Spotted a mistake in a guide? Fix it |
 | Add a glossary term | Easy | Add a row to [the glossary](guides/07-glossary.md) |
 | Update a guide | Easy | A menu name changed? Update it |
 | Translate the guides | Easy–medium | See [Translate the guides](#translate-the-guides) |
-| Add a country-specific skill | Medium | Your country's official complaint or request format |
 | Add a new skill | Medium | Share a skill that works for you |
 
 Ready-made tasks: [TASKS.md](TASKS.md) and issues labelled `good first issue`.
@@ -37,7 +37,9 @@ Translate the meaning, not word for word. Keep commands and file names unchanged
 
 ## Adding a skill
 
-Skills in this repo follow **the expert standard**. Please read [the skill guide](guides/06-writing-skills.md#the-expert-standard-how-skills-in-this-repo-are-written) before writing one.
+**Country skill?** Follow [ADD-YOUR-COUNTRY.md](ADD-YOUR-COUNTRY.md) and start from the [country template](templates/country-skill/SKILL.md). You don't need to edit `plugin.json` or the README: we do that when we merge.
+
+**General skill** (not tied to a country)? Skills in this repo follow **the expert standard**. Please read [the skill guide](guides/06-writing-skills.md#the-expert-standard-how-skills-in-this-repo-are-written) before writing one.
 
 1. Create a folder under `skills/` with a short, lowercase, hyphenated name: `skills/lease-checker/`. Country-specific skills start with the country: `skills/germany-tenancy-complaint/`.
 2. Add a `SKILL.md`. Use the existing skills as models.
@@ -58,7 +60,7 @@ In your pull request, tell us:
 - [ ] Every legal/medical/financial fact has a source; nothing invented
 - [ ] Says when a professional is needed
 - [ ] Doesn't collect unnecessary personal data or send data anywhere
-- [ ] Reviewed through an expert's eyes and tested on 3+ realistic requests
+- [ ] Reviewed through an expert's eyes and tested on 3+ realistic requests (general skills; for country skills we run the tests)
 - [ ] If adapted from another project, credits the source and respects its license
 
 ## Writing style

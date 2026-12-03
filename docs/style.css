@@ -132,3 +132,19 @@ h2 { font-size: 1.7rem; margin: 0 0 8px; text-align: center; }
 .help .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+/* Country tiles */
+.countries { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tile {
+  display: block; background: var(--card); border: 2px solid var(--border); border-radius: var(--radius);
+  padding: 18px; text-decoration: none; color: var(--text);
+}
+.tile:hover { border-color: var(--accent); }
+.tile .flag { font-size: 2rem; line-height: 1; }
+.tile strong { display: block; margin: 8px 0 2px; font-size: 1.1rem; }
+.tile span { color: var(--muted); font-size: 0.95rem; }
+.tile.ready { border-color: var(--accent); background: var(--accent-soft); }
+.tile.soon { border-style: dashed; }
+.tile .tag { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 0.9rem; color: var(--accent-dark); }
+.tile .flag.code { display: inline-block; font-size: 1rem; font-weight: 800; letter-spacing: .08em; background: var(--accent-soft); color: var(--accent-dark); border-radius: 8px; padding: 6px 10px; }
+.tile.ready .flag.code { background: var(--accent); color: #fff; }

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Everyday Claude: kod bilmeden Claude yapay zekâsını kullan (ücretsiz rehberler)</title>
-  <meta name="description" content="Kod bilmeyenler için adım adım Claude rehberleri: PDF özetletme, dilekçe, şikâyet mektubu ve e-posta yazdırma, sözleşmeyi sade dille anlama. Ücretsiz ve açık kaynak.">
+  <title>Everyday Claude: dilekçe ve resmi yazılar için ücretsiz Claude skill'leri</title>
+  <meta name="description" content="Claude ile doğru formatta dilekçe, şikâyet mektubu ve resmi yazı: ücretsiz, test edilmiş skill'ler ve kod bilmeyenler için sade Türkçe rehberler. Açık kaynak.">
   <link rel="canonical" href="https://potatohh.github.io/everyday-claude/tr/">
   <link rel="alternate" hreflang="en" href="https://potatohh.github.io/everyday-claude/">
   <link rel="alternate" hreflang="tr" href="https://potatohh.github.io/everyday-claude/tr/">
@@ -21,20 +21,34 @@
 
   <header class="top">
     <a class="brand" href="./"><img src="../img/logo.png" alt="" width="44" height="44">Everyday Claude</a>
-    <a class="lang" href="../" hreflang="en" lang="en">🇬🇧 English</a>
+    <a class="lang" href="../" hreflang="en" lang="en">English</a>
   </header>
 
   <main>
     <div class="hero">
-      <h1>Claude'u kullan.<br>Kod yok. Stres yok.</h1>
-      <p>Günlük işler için kısa, adım adım rehberler: bir belgeyi anlamak, dilekçe yazmak, e-postaya cevap vermek. Kopyala-yapıştır yapabiliyorsan bunu da yapabilirsin.</p>
-      <a class="btn" href="#sec">Ne yapmak istiyorsun? ↓</a>
+      <h1>Resmi işler, doğru şekilde.<br>Claude ile. Kod bilmeden.</h1>
+      <p>Claude'a dilekçenin, şikâyet mektubunun, resmi yazının <b>senin ülkende</b> nasıl yazıldığını öğreten ücretsiz skill'ler ve sade rehberler. Kopyala-yapıştır yapabiliyorsan bunu da yapabilirsin.</p>
+      <a class="btn" href="#ulkeler">Ülkeni seç ↓</a>
       <div class="badges">
         <span class="badge">✓ Ücretsiz</span>
         <span class="badge">✓ Kod bilgisi gerekmez</span>
         <span class="badge">✓ Türkçe çalışır</span>
       </div>
     </div>
+
+    <section id="ulkeler">
+      <h2>Ülkeni seç</h2>
+      <p class="lead">Resmi işler her ülkede farklı yürür. Bu skill'ler yerel formatı, doğru kurumu ve süreleri bilir.</p>
+      <div class="countries">
+        <a class="tile ready" href="https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip"><div class="flag code" aria-hidden="true">TR</div><strong>Türkiye</strong><span>Belediye, okul, SGK, vergi dairesine dilekçe</span><br><span class="tag">⬇ İndir</span></a>
+        <a class="tile " href="#skilller"><div class="flag" aria-hidden="true">🌍</div><strong>Her ülke</strong><span>Şikâyet ve iade mektubu, e-posta, CV, belge açıklama</span><br><span class="tag">Skill'lere bak ↓</span></a>
+        <a class="tile soon" href="https://github.com/Potatohh/everyday-claude/issues/8"><div class="flag code" aria-hidden="true">DE</div><strong>Almanya</strong><span>Sözleşme iptali (<i>Kündigung</i>)</span><br><span class="tag">Yakında: yazmaya yardım et</span></a>
+        <a class="tile soon" href="https://github.com/Potatohh/everyday-claude/issues/9"><div class="flag code" aria-hidden="true">IN</div><strong>Hindistan</strong><span>Bilgi edinme başvurusu (RTI)</span><br><span class="tag">Yakında: yazmaya yardım et</span></a>
+        <a class="tile soon" href="https://github.com/Potatohh/everyday-claude/issues/7"><div class="flag code" aria-hidden="true">UK</div><strong>Birleşik Krallık</strong><span>Belediyeye (council) mektup</span><br><span class="tag">Yakında: yazmaya yardım et</span></a>
+        <a class="tile soon" href="https://github.com/Potatohh/everyday-claude/blob/main/ADD-YOUR-COUNTRY.md"><div class="flag" aria-hidden="true">➕</div><strong>Senin ülken</strong><span>Yurt dışında yaşıyor ve oranın evrak işlerini biliyor musun? Ekle. Kod gerekmez.</span><br><span class="tag">Ülkeni ekle →</span></a>
+      </div>
+      <p class="note"><b>Hiçbir şey kurmadan dene:</b> <a href="https://raw.githubusercontent.com/Potatohh/everyday-claude/main/skills/turkey-official-petition/SKILL.md">dilekçe skill'inin metnini aç</a>, tamamını kopyala (Ctrl+A, Ctrl+C), Claude sohbetine yapıştır ve altına isteğini yaz: "Belediyeye sokağımızdaki çukur için dilekçe yaz." Kurmak istersen aşağıdaki 3 adıma bak.</p>
+    </section>
 
     <section id="sec">
       <h2>Ne yapmak istiyorsun?</h2>
@@ -108,7 +122,7 @@
       <h2>Ücretsiz skill'ler</h2>
       <p class="lead">Her biri küçük bir dosya. İndir, sonra <a href="https://github.com/Potatohh/everyday-claude/blob/main/translations/tr/rehberler/08-skill-uygulamada.md">böyle yükle</a>. İndirilenler klasörüne ZIP olarak (tek parça paketlenmiş dosya) iner: olduğu gibi bırak, açma.</p>
       <div class="skills">
-        <div class="skill"><div><strong>🇹🇷 Dilekçe</strong><span>Belediye, okul, SGK, vergi dairesi gibi kamu kurumlarına</span></div><a class="btn small" href="https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip">İndir</a></div>
+        <div class="skill"><div><strong>🏛️ Dilekçe</strong><span>Belediye, okul, SGK, vergi dairesi gibi kamu kurumlarına</span></div><a class="btn small" href="https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip">İndir</a></div>
         <div class="skill"><div><strong>📄 Sade dille anlat</strong><span>Sözleşme, resmi yazı, tahlil sonucu</span></div><a class="btn small" href="https://github.com/Potatohh/everyday-claude/releases/latest/download/plain-language.zip">İndir</a></div>
         <div class="skill"><div><strong>✉️ İş e-postası</strong><span>Dağınık notlar → net, kibar bir e-posta</span></div><a class="btn small" href="https://github.com/Potatohh/everyday-claude/releases/latest/download/professional-email.zip">İndir</a></div>
         <div class="skill"><div><strong>📮 Resmi mektup</strong><span>Şikâyet, iade, tamir, itiraz (şirketlere, ev sahibine)</span></div><a class="btn small" href="https://github.com/Potatohh/everyday-claude/releases/latest/download/formal-letter.zip">İndir</a></div>
@@ -130,9 +144,9 @@
     </section>
 
     <section id="katki">
-      <h2>Yardım etmek ister misin?</h2>
-      <p class="lead">Bu proje gönüllülerle büyüyor ve çoğu iş kod gerektirmiyor: bir yazım hatası düzelt, bir sayfa çevir, Claude'u nasıl kullandığını paylaş.</p>
-      <p style="text-align:center"><a class="btn ghost" href="https://github.com/Potatohh/everyday-claude/blob/main/translations/tr/KATKI.md">Nasıl katkı verilir</a></p>
+      <h2>Yurt dışında bir evrak işiyle uğraştın mı?</h2>
+      <p class="lead">Öğrendiğini bir skill'e dönüştür, sonraki kişi ilk seferde doğru yapsın. Bildiklerini 15 dakikada anlat, kaynakları birlikte bulalım; ya da skill'i yaklaşık bir saatte kendin yaz. Kod yok. Biz test ederiz, adın listeye yazılır. Rehber İngilizce; takılırsan Discussions'a Türkçe yazabilirsin.
+      <p style="text-align:center"><a class="btn" href="https://github.com/Potatohh/everyday-claude/blob/main/ADD-YOUR-COUNTRY.md">Ülkeni ekle</a> <a class="btn ghost" href="https://github.com/Potatohh/everyday-claude/blob/main/translations/tr/KATKI.md">Daha küçük işler</a></p>
     </section>
   </main>
 

@@ -102,4 +102,4 @@ More in the [privacy guide](09-privacy.md).
 
 ---
 
-← Previous: [Privacy: what to share with Claude, and what not to](09-privacy.md) · [All guides](../README.md#guides)
+← Previous: [Privacy: what to share with Claude, and what not to](09-privacy.md) · [All guides](../README.md#new-to-claude-beginner-guides)

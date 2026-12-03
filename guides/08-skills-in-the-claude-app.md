@@ -56,10 +56,10 @@ Claude notices the skill fits and follows it. Skills are available on all plans,
 
 ## Using Claude Code instead?
 
-You can install all skills at once with two commands. See [Installing plugins](02-installing-plugins.md) or the [README](../README.md#install-the-skills).
+You can install all skills at once with two commands. See [Installing plugins](02-installing-plugins.md) or the [README](../README.md#how-to-use-them).
 
 *Last checked against the official help page: 3 December 2026.*
 
 ---
 
-← Previous: [Glossary](07-glossary.md) · [All guides](../README.md#guides) · Next: [Privacy: what to share with Claude, and what not to](09-privacy.md) →
+← Previous: [Glossary](07-glossary.md) · [All guides](../README.md#new-to-claude-beginner-guides) · Next: [Privacy: what to share with Claude, and what not to](09-privacy.md) →

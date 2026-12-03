@@ -1,25 +1,91 @@
 # Everyday Claude
 
-**The plain-English guide to Claude and Claude Code for people who don't code — plus ready-to-use skills for everyday work.**
+**Tested Claude skills for real-life paperwork, country by country.**
 
-Most Claude Code resources are written by developers, for developers. This one isn't. If you want Claude to help with letters, emails, paperwork, documents and small automations — without learning to program — start here.
+Complaint letters, official petitions, contract cancellations, information requests. Each skill teaches Claude how one piece of paperwork is done **in a specific country**: the right format, the right office, the deadlines that matter. Download it, add it to Claude, and ask in your own words. No coding.
 
-🌍 **Translations:** [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · *your language? [Add it!](CONTRIBUTING.md#translate-the-guides)*
+🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md)
 
 ---
 
-## Contents
+## Countries
 
-- [Guides](#guides)
-- [Ready-made skills](#ready-made-skills)
-- [See it in action](#see-it-in-action)
-- [Install the skills](#install-the-skills)
-- [How we test the skills](#how-we-test-the-skills)
-- [Contributing](#contributing)
+Official paperwork is different everywhere, and a general answer often gets the office or the deadline wrong. These skills are written by people who know the local rules, with an official source for every legal fact.
 
-## Guides
+| Country | Skill | What it does | Written by |
+| --- | --- | --- | --- |
+| 🇹🇷 Türkiye | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) | *Dilekçe* to municipalities, schools, SGK, tax offices: format, legal deadlines, where to submit | [@Potatohh](https://github.com/Potatohh) |
+| 🇩🇪 Germany | 📭 *Wanted* | *Kündigung* (cancel a phone, gym or internet contract) | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/8) |
+| 🇮🇳 India | 📭 *Wanted* | RTI (Right to Information) application | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/9) |
+| 🇬🇧 United Kingdom | 📭 *Wanted* | Letter to a council (repairs, council tax, parking appeal) | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/7) |
+| 🇺🇸 United States | 📭 *Wanted* | Small claims demand letter | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/19) |
+| 🇧🇷 Brazil | 📭 *Wanted* | *reclamação* to a company / Procon | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/20) |
+| 🇪🇸 Spain | 📭 *Wanted* | *hoja de reclamaciones* follow-up | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/21) |
+| 🇲🇽 Mexico | 📭 *Wanted* | Complaint to Profeco | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/22) |
+| 🇮🇩 Indonesia | 📭 *Wanted* | Consumer complaint letter | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/23) |
+| 🌍 **Your country** | | Know how a piece of paperwork works where you live? | **[Add it →](ADD-YOUR-COUNTRY.md)** |
 
-New to all this? Begin with **[Start here](guides/00-start-here.md)**.
+**Adding a country needs no coding.** Know how it works but not the law? Tell us in 15 minutes and we help with the sources. Or write the whole skill in about an hour. Either way we test it before merging, and your name goes in the table. [Here's how](ADD-YOUR-COUNTRY.md).
+
+## Skills that work in every country
+
+These handle everyday writing anywhere, and reply in whatever language you write in.
+
+| Skill | What it does | Download |
+| --- | --- | --- |
+| [formal-letter](skills/formal-letter/SKILL.md) | Complaint, refund, repair and appeal letters to companies, landlords, schools and offices, plus what to do if there's no reply | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/formal-letter.zip) |
+| [plain-language](skills/plain-language/SKILL.md) | Explains contracts, official letters and medical reports in simple words, and points out deadlines and risks | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/plain-language.zip) |
+| [professional-email](skills/professional-email/SKILL.md) | Turns rough notes into a short, polite, clear work email | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/professional-email.zip) |
+| [resume-builder](skills/resume-builder/SKILL.md) | Builds or improves a CV and cover letter for a specific job, with country conventions | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/resume-builder.zip) |
+| [meeting-notes](skills/meeting-notes/SKILL.md) | Turns messy notes or transcripts into decisions, tasks and a follow-up message | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/meeting-notes.zip) |
+
+## How to use them
+
+**In the Claude app** (claude.ai, desktop or phone, free plan works): download a ZIP above, then upload it under **Customize → Skills**. Don't unzip it. [Step-by-step guide](guides/08-skills-in-the-claude-app.md).
+
+**In Claude Code:** install every skill at once:
+
+```
+/plugin marketplace add Potatohh/everyday-claude
+/plugin install everyday-skills@everyday-skills
+```
+
+Then just ask normally: *"My landlord won't return my deposit, help me write to him."* Claude notices the skill fits and follows it.
+
+## See it in action
+
+**You type:**
+
+> email to my manager. cant come thurs, dentist. will finish report wed instead. can someone cover the 10am client call
+
+**Claude replies with** (using **professional-email**):
+
+> **Subject:** Out on Thursday: report moved to Wednesday
+>
+> Hi Sarah,
+>
+> I have a dentist appointment on Thursday, so I won't be in that day. To keep things on track, I'll finish the report on Wednesday instead. Could someone cover the 10am client call? I'm happy to brief them on Wednesday.
+>
+> Thanks,
+> Alex
+
+The skill asks for anything it can't guess (like your manager's name) instead of inventing it.
+
+## How we test the skills
+
+Every skill is tested before release, and so is every skill you contribute:
+
+1. **Tricky test requests.** Realistic requests where a quick answer goes wrong, for example a traffic fine challenged at the wrong office, or a deadline that people often miss. Each has written pass criteria.
+2. **A fresh, independent tester.** A new Claude agent that has only the skill file answers each request, and a separate agent grades the answer against the criteria.
+3. **Fix and re-run** until every case passes.
+
+To be clear about the limits: each case is a single run, graded by an AI agent against written criteria, not by a lawyer. The skills tell users to check important things with a professional. Changes to test criteria are logged in [test-cases.md](evals/test-cases.md#changes-to-the-pass-criteria), and all test cases and grading logs are public in [evals/](evals/).
+
+Found a case where a skill gets it wrong? [Open an issue](https://github.com/Potatohh/everyday-claude/issues/new/choose) and we'll add it as a test.
+
+## New to Claude? Beginner guides
+
+Plain-English guides for people who don't code. Start with **[Start here](guides/00-start-here.md)**.
 
 | # | Guide | What you'll learn |
 | --- | --- | --- |
@@ -35,79 +101,11 @@ New to all this? Begin with **[Start here](guides/00-start-here.md)**.
 | 9 | [Privacy: what to share, and what not to](guides/09-privacy.md) | What never to paste, placeholders, and the privacy settings that matter |
 | 10 | [Summarise a long PDF or document](guides/10-summarise-a-pdf.md) | Drag in a file, paste a ready-made request: works on the free plan |
 
-## Ready-made skills
-
-A skill is a plain-text instruction file that teaches Claude how to do one specific job. Once installed, Claude uses it automatically when a matching request comes up. **Every skill replies in whatever language you write in.**
-
-| Skill | What it does |
-| --- | --- |
-| [formal-letter](skills/formal-letter/SKILL.md) | Complaint, request and appeal letters to companies, landlords, schools and government offices |
-| [professional-email](skills/professional-email/SKILL.md) | Turns rough notes into a short, polite, clear work email |
-| [resume-builder](skills/resume-builder/SKILL.md) | Builds or improves a resume and cover letter for a specific job |
-| [plain-language](skills/plain-language/SKILL.md) | Explains contracts, legal letters, medical or technical text in simple words |
-| [meeting-notes](skills/meeting-notes/SKILL.md) | Turns messy notes or transcripts into decisions, tasks and open questions |
-
-### Country-specific skills
-
-Official paperwork looks different in every country. These skills follow a specific country's format. **Add yours!**
-
-| Skill | Country |
-| --- | --- |
-| [turkey-official-petition](skills/turkey-official-petition/SKILL.md) | 🇹🇷 Türkiye — *dilekçe* to public institutions |
-
-## See it in action
-
-You write something rough, the skill does the rest. An example with **professional-email**:
-
-**You type:**
-
-> email to my manager. cant come thurs, dentist. will finish report wed instead. can someone cover the 10am client call
-
-**Claude replies with:**
-
-> **Subject:** Out on Thursday: report moved to Wednesday
->
-> Hi Sarah,
->
-> I have a dentist appointment on Thursday, so I won't be in that day.
->
-> To keep things on track, I'll finish the report on Wednesday instead. Could someone cover the 10am client call on Thursday? I'm happy to brief them on Wednesday.
->
-> Thanks,
-> Alex
-
-The skill asks for anything it can't guess (like your manager's name) instead of inventing it. Every skill works in whatever language you write in.
-
-## Install the skills
-
-**Use the Claude app (claude.ai or desktop)?** Download a skill as a ZIP and upload it in settings. No Claude Code needed: [step-by-step guide](guides/08-skills-in-the-claude-app.md).
-
-**Use Claude Code?** Install all skills in one step. Inside Claude Code, type:
-
-```
-/plugin marketplace add Potatohh/everyday-claude
-/plugin install everyday-skills@everyday-skills
-```
-
-## How we test the skills
-
-Every skill is written to an expert standard (see [the skills guide](guides/06-writing-skills.md)), then tested before release:
-
-1. **Tricky test requests.** Each skill has realistic requests where a quick answer goes wrong, for example a traffic fine challenged at the wrong office, or a contract deadline that crosses a leap year. Each request has written pass criteria.
-2. **A fresh, independent tester.** A new Claude agent that has only the skill files answers each request, and a separate agent grades the answer against the criteria.
-3. **Fix and re-run** until every case passes.
-
-To be clear about the limits: each case is a single run, graded by an AI agent against written criteria, not by a lawyer or doctor. The skills tell users to check important things with a professional. Any change to a test's criteria is logged in [test-cases.md](evals/test-cases.md#changes-to-the-pass-criteria).
-
-The test cases and grading logs are public: [evals/](evals/). Found a case where a skill gets it wrong? [Open an issue](https://github.com/Potatohh/everyday-claude/issues/new/choose) and we'll add it as a test.
-
 ## Contributing
 
-This project grows through its community, and **you don't need to know how to code.** Fix a typo, add a glossary term, share a skill that works for you, add your country's paperwork template, or translate the guides into your language.
+**The most useful thing you can add is your country.** [Add your country](ADD-YOUR-COUNTRY.md): share what you know in 15 minutes or write the skill in about an hour, no coding, tested by us before merging, and your name in the table above.
 
-- How to contribute (even straight from your browser): [CONTRIBUTING.md](CONTRIBUTING.md)
-- Easy tasks to start with: [TASKS.md](TASKS.md)
-- Share one way you use Claude (5 minutes): [USE-CASES.md](USE-CASES.md)
+Smaller ways to help (5–30 minutes): add your country's row to the formal-letter [country notes](https://github.com/Potatohh/everyday-claude/issues/15), translate the README, fix a typo, or share how you use Claude in [USE-CASES.md](USE-CASES.md). All tasks: [TASKS.md](TASKS.md) · How to contribute from your browser: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Have a question?** Ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a). No question is too basic, and you don't need to know Git.
 

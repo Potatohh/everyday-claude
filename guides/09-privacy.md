@@ -60,4 +60,4 @@ Claude Code can read files in the folder you open it in.
 
 ---
 
-← Previous: [Using these skills in the Claude app (no Claude Code needed)](08-skills-in-the-claude-app.md) · [All guides](../README.md#guides) · Next: [Summarise a long PDF or document](10-summarise-a-pdf.md) →
+← Previous: [Using these skills in the Claude app (no Claude Code needed)](08-skills-in-the-claude-app.md) · [All guides](../README.md#new-to-claude-beginner-guides) · Next: [Summarise a long PDF or document](10-summarise-a-pdf.md) →

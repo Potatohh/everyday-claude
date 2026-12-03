@@ -36,4 +36,4 @@ Services you connect in the Claude desktop app or on claude.ai, like Gmail or Go
 
 ---
 
-← Previous: [Installing plugins](02-installing-plugins.md) · [All guides](../README.md#guides) · Next: [Saving tokens](04-saving-tokens.md) →
+← Previous: [Installing plugins](02-installing-plugins.md) · [All guides](../README.md#new-to-claude-beginner-guides) · Next: [Saving tokens](04-saving-tokens.md) →

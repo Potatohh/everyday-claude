@@ -27,4 +27,4 @@ Common terms from the world of Claude and AI, in plain English. Alphabetical.
 
 ---
 
-← Previous: [What is a skill, and how do I write a great one?](06-writing-skills.md) · [All guides](../README.md#guides) · Next: [Using these skills in the Claude app (no Claude Code needed)](08-skills-in-the-claude-app.md) →
+← Previous: [What is a skill, and how do I write a great one?](06-writing-skills.md) · [All guides](../README.md#new-to-claude-beginner-guides) · Next: [Using these skills in the Claude app (no Claude Code needed)](08-skills-in-the-claude-app.md) →

@@ -4,15 +4,15 @@
     "name": "everyday-claude contributors"
   },
   "metadata": {
-    "description": "Ready-to-use Claude skills for people who don't code",
-    "version": "0.7.1"
+    "description": "Tested Claude skills for real-life paperwork, country by country",
+    "version": "0.8.0"
   },
   "plugins": [
     {
       "name": "everyday-skills",
       "source": "./",
-      "description": "Formal letters, professional emails, resumes, plain-language explanations, meeting notes and country-specific templates",
-      "version": "0.7.1",
+      "description": "Country-specific paperwork skills (official petitions) plus formal letters, professional emails, resumes, plain-language explanations and meeting notes",
+      "version": "0.8.0",
       "author": {
         "name": "everyday-claude contributors"
       },

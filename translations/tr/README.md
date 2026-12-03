@@ -1,20 +1,34 @@
-# Türkçe Claude
+# Everyday Claude (Türkçe)
 
 > Bu, [Everyday Claude](../../README.md) projesinin Türkçe çevirisidir. Skill'ler İngilizce yazılmıştır ama sen Türkçe yazınca Claude Türkçe cevap verir.
 
-**Kod bilmeyenler için Türkçe Claude ve Claude Code rehberi + Türkçe de çalışan hazır skill'ler.**
+**Ülke ülke, gerçek hayattaki resmi işler için test edilmiş Claude skill'leri. Türkiye için dilekçe skill'i hazır, yanında kod bilmeyenler için sade Türkçe rehberler var.**
 
-Yazılımcı değil misin? Sorun değil. Bu repo, Claude'u günlük işlerinde kullanmak isteyen ama İngilizce teknik dokümanlarla boğuşmak istemeyen herkes için. Rehberler sade Türkçe. Skill'ler dilekçe, resmi mektup, e-posta, CV gibi günlük işler için hazır; dilekçe skill'i tamamen Türkiye'ye özel.
+🌐 **[Web sitesi (Türkçe)](https://potatohh.github.io/everyday-claude/tr/)** · 🗺️ [Ülke tablosu](../../README.md#countries)
 
-> English: A Turkish-language guide to Claude and Claude Code for non-programmers, plus ready-to-use skills that work in Turkish (Turkish official petitions, letters, emails, CVs, plain-language explanations). Contributions welcome — see [KATKI.md](KATKI.md).
+Yazılımcı değil misin? Sorun değil. Bu repo, Claude'u resmi işlerinde ve günlük işlerinde kullanmak isteyen herkes için.
+
+## Türkiye için: dilekçe skill'i
+
+Belediye, okul, üniversite, SGK, vergi dairesi, muhtarlık… Claude'a doğru formatta dilekçe yazdırır; nereye ve nasıl verileceğini, yasal süreleri söyler. Trafik cezası gibi dilekçeyle olmayan işlerde de doğru yolu gösterir.
+
+**[⬇ turkey-official-petition.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip)** → nasıl yükleneceği: [rehber 8](rehberler/08-skill-uygulamada.md) (2 dakika, ücretsiz planda çalışır).
+
+## Yurt dışında mı yaşıyorsun?
+
+Almanya'da *Kündigung*, Hollanda'da belediye başvurusu, İngiltere'de council'a mektup… O ülkenin evrak işlerini zor yoldan öğrendiysen, bunu bir skill'e dönüştür, sonraki kişi ilk seferde doğru yapsın. Kanun maddelerini bilmen gerekmez: bildiklerini 15 dakikada anlat, kaynakları birlikte bulalım. Ya da skill'i yaklaşık bir saatte kendin yaz. Kod yok. Biz test ederiz, adın [ülke tablosuna](../../README.md#countries) yazılır. Adım adım: [ADD-YOUR-COUNTRY.md (İngilizce)](../../ADD-YOUR-COUNTRY.md). Takılırsan [Discussions](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a)'a Türkçe yaz.
+
+> English: Turkish version of Everyday Claude: tested Claude skills for real-life paperwork, country by country, plus plain-language guides for non-programmers. Contributions welcome — see [KATKI.md](KATKI.md).
 
 ---
 
 ## İçindekiler
 
+- [Türkiye için: dilekçe skill'i](#türkiye-için-dilekçe-skilli)
+- [Yurt dışında mı yaşıyorsun?](#yurt-dışında-mı-yaşıyorsun)
 - [Rehberler](#rehberler)
-- [Hazır skill'ler](#hazır-skiller)
-- [Skill'leri tek komutla kur](#skilleri-tek-komutla-kur)
+- [Hazır skill'ler](#hazır-skilller)
+- [Skill'leri tek komutla kur](#skillleri-tek-komutla-kur)
 - [Katkıda bulun](#katkıda-bulun)
 
 ## Rehberler
@@ -61,7 +75,7 @@ Claude Code içinde şu iki komutu yaz:
 
 ## Katkıda bulun
 
-Bu proje topluluğun katkısıyla büyüyor. **Kod bilmen gerekmiyor.** Bir yazım hatasını düzeltmek, bir terimi sözlüğe eklemek ya da işine yarayan bir skill'i paylaşmak yeterli.
+Bu proje topluluğun katkısıyla büyüyor. **Kod bilmen gerekmiyor.** En değerli katkı [bir ülke eklemek](../../ADD-YOUR-COUNTRY.md); daha küçük işler de var: yazım hatası düzeltmek, sözlüğe terim eklemek, Türkçe rehberleri okuyup düzeltmek.
 
 - Nasıl katkı yapılır: [KATKI.md](KATKI.md)
 - Başlamak için kolay görevler: [TASKS.md](../../TASKS.md)
