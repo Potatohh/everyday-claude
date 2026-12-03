@@ -64,6 +64,7 @@ This project grows through its community, and **you don't need to know how to co
 
 - How to contribute (even straight from your browser): [CONTRIBUTING.md](CONTRIBUTING.md)
 - Easy tasks to start with: [TASKS.md](TASKS.md)
+- Share one way you use Claude (5 minutes): [USE-CASES.md](USE-CASES.md)
 
 ## License
 
