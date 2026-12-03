@@ -4,7 +4,7 @@
 
 Most Claude Code resources are written by developers, for developers. This one isn't. If you want Claude to help with letters, emails, paperwork, documents and small automations — without learning to program — start here.
 
-🌍 **Translations:** [Türkçe](translations/tr/README.md) · *your language? [Add it!](CONTRIBUTING.md#translate-the-guides)*
+🌍 **Translations:** [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · *your language? [Add it!](CONTRIBUTING.md#translate-the-guides)*
 
 ---
 
