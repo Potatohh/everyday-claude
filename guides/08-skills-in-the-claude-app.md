@@ -52,11 +52,11 @@ Claude notices the skill fits and follows it. Skills are available on all plans,
 | I can't find Customize → Skills | Check step 2 first: skills only appear when file creation is on. Menu names sometimes change; the [official help page](https://support.claude.com/en/articles/12512180-using-skills-in-claude) always has the current steps. |
 | Claude doesn't seem to use the skill | Check the skill's switch is on, then start a new chat. You can also say "use the formal-letter skill". |
 
-> Privacy: skills only tell Claude *how* to do a job. They don't send your data anywhere. Still, avoid pasting things like passwords, card numbers or ID numbers into any chat.
+> Privacy: skills only tell Claude *how* to do a job. They don't send your data anywhere. Still, avoid pasting things like passwords, card numbers or ID numbers into any chat. See the [privacy guide](09-privacy.md).
 
 ## Using Claude Code instead?
 
-You can install all skills at once with two commands. See [Installing plugins](02-installing-plugins.md) or the [README](../README.md#install-all-skills-in-one-step).
+You can install all skills at once with two commands. See [Installing plugins](02-installing-plugins.md) or the [README](../README.md#install-the-skills).
 
 *Last checked against the official help page: 3 December 2026.*
 

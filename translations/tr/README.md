@@ -29,6 +29,7 @@ Yazılımcı değil misin? Sorun değil. Bu repo, Claude'u günlük işlerinde k
 | 6 | [Skill nedir, nasıl yazılır?](rehberler/06-skill-nedir.md) | Kod bilmeden kendi skill'ini yazmak |
 | 7 | [Terimler sözlüğü](rehberler/07-sozluk.md) | Token, MCP, prompt, repo... sade Türkçe karşılıkları |
 | 8 | [Skill'leri Claude uygulamasında kullanmak](rehberler/08-skill-uygulamada.md) | ZIP'i indir, yükle: Claude Code gerekmez |
+| 9 | [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](rehberler/09-gizlilik.md) | Asla yapıştırılmayacaklar, yer tutucular, önemli gizlilik ayarları |
 
 ## Hazır skill'ler
 

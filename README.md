@@ -29,6 +29,7 @@ Most Claude Code resources are written by developers, for developers. This one i
 | 6 | [What is a skill and how do I write one?](guides/06-writing-skills.md) | Writing your own skill without code |
 | 7 | [Glossary](guides/07-glossary.md) | Token, MCP, prompt, repo… in plain English |
 | 8 | [Using these skills in the Claude app](guides/08-skills-in-the-claude-app.md) | Download a ZIP and upload it: no Claude Code needed |
+| 9 | [Privacy: what to share, and what not to](guides/09-privacy.md) | What never to paste, placeholders, and the privacy settings that matter |
 
 ## Ready-made skills
 

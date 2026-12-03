@@ -25,7 +25,7 @@ Sen ne istediğini Türkçe anlatırsın, Claude Code yapar ve ne yaptığını 
 ## Güvende kalmak için 3 kural
 
 1. **İzin pencerelerini oku.** Claude Code bir dosyayı silmeden veya komut çalıştırmadan önce izin ister. Anlamadığın bir şeye "evet" deme; önce "bu ne yapacak?" diye sor.
-2. **Önemli dosyalarının yedeği olsun.** Yapay zekâ da hata yapabilir.
+2. **Önemli dosyalarının yedeği olsun.** Yapay zekâ da hata yapabilir. Şifre ya da kimlik numarası da yapıştırma: [gizlilik rehberi](09-gizlilik.md).
 3. **Kurulumu resmî kaynaktan yap.** [Resmî dokümanlar](https://code.claude.com/docs) dışında "bedava Claude" vaat eden kurulumlardan uzak dur. Neden mi? [Güvenlik rehberine](05-guvenlik.md) bak.
 
 ## Sonraki adım

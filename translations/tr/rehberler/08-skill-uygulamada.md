@@ -52,7 +52,7 @@ Skill'ler ücretsiz plan dahil bütün planlarda var.
 | Customize → Skills yok | Önce 2. adımı kontrol et: dosya oluşturma kapalıysa skill'ler görünmez. Menü adları değişebilir; güncel adımlar [resmi yardım sayfasında](https://support.claude.com/en/articles/12512180-using-skills-in-claude). |
 | Claude skill'i kullanmıyor gibi | Skill'in düğmesi açık mı bak, sonra yeni sohbet başlat. "dilekçe skill'ini kullan" da diyebilirsin. |
 
-> Gizlilik: Skill'ler Claude'a sadece bir işi *nasıl* yapacağını anlatır, verini hiçbir yere göndermez. Yine de hiçbir sohbete şifre, kart numarası ya da T.C. kimlik numarası yapıştırma.
+> Gizlilik: Skill'ler Claude'a sadece bir işi *nasıl* yapacağını anlatır, verini hiçbir yere göndermez. Yine de hiçbir sohbete şifre, kart numarası ya da T.C. kimlik numarası yapıştırma. Bkz. [gizlilik rehberi](09-gizlilik.md).
 
 ## Claude Code mu kullanıyorsun?
 
