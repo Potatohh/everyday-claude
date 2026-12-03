@@ -50,7 +50,7 @@ Claude Code içinde şu iki komutu yaz:
 /plugin install everyday-skills@everyday-skills
 ```
 
-Sadece Claude uygulamasını (claude.ai) kullanıyorsan da skill'leri yükleyebilirsin; adımlar [Skill nedir?](rehberler/06-skill-nedir.md) rehberinde.
+**Claude uygulamasını (claude.ai ya da masaüstü) mı kullanıyorsun?** Claude Code gerekmez: skill'i ZIP olarak indir ve ayarlardan yükle. Adım adım: [Skill'leri Claude uygulamasında kullanmak](rehberler/08-skill-uygulamada.md).
 
 ## Katkıda bulun
 

@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Ready-to-use Claude skills for people who don't code",
-    "version": "0.6.3"
+    "version": "0.7.0"
   },
   "plugins": [
     {
       "name": "everyday-skills",
       "source": "./",
       "description": "Formal letters, professional emails, resumes, plain-language explanations, meeting notes and country-specific templates",
-      "version": "0.6.3",
+      "version": "0.7.0",
       "author": {
         "name": "everyday-claude contributors"
       },
