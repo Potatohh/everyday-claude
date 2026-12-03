@@ -6,7 +6,7 @@ Pick a task to make your first contribution. None of them require coding. To cla
 
 ## Very easy (great first contribution)
 
-- [ ] Add 5 glossary terms (e.g. "fine-tuning", "embedding", "rate limit", "system prompt", "artifact") ([#6](https://github.com/Potatohh/everyday-claude/issues/6))
+- [ ] Add 5 glossary terms (e.g. "fine-tuning", "embedding", "rate limit", "system prompt", "artifact") ([#5](https://github.com/Potatohh/everyday-claude/issues/5))
 - [ ] Proofread a guide and fix typos or unclear sentences ([#6](https://github.com/Potatohh/everyday-claude/issues/6))
 - [ ] Check that menu names in the guides still match the current Claude apps
 
