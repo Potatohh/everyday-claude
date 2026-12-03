@@ -8,17 +8,21 @@ Pick a task to make your first contribution. None of them require coding. To cla
 
 - [ ] Add 5 glossary terms (e.g. "fine-tuning", "embedding", "rate limit", "system prompt", "artifact") ([#5](https://github.com/Potatohh/everyday-claude/issues/5))
 - [ ] Proofread a guide and fix typos or unclear sentences ([#6](https://github.com/Potatohh/everyday-claude/issues/6))
-- [ ] Check that menu names in the guides still match the current Claude apps
+- [ ] Check that menu names in one guide still match the current Claude apps ([#17](https://github.com/Potatohh/everyday-claude/issues/17))
+- [ ] Share one way you use Claude in everyday life, one line in [USE-CASES.md](USE-CASES.md) ([#16](https://github.com/Potatohh/everyday-claude/issues/16))
 
 ## Translations
+
+Start small: translating only the README is a complete first contribution.
 
 - [ ] Spanish (`translations/es/`) ([#1](https://github.com/Potatohh/everyday-claude/issues/1))
 - [ ] Portuguese — Brazil (`translations/pt-br/`) ([#2](https://github.com/Potatohh/everyday-claude/issues/2))
 - [ ] German (`translations/de/`) ([#3](https://github.com/Potatohh/everyday-claude/issues/3))
 - [ ] French (`translations/fr/`) ([#4](https://github.com/Potatohh/everyday-claude/issues/4))
 - [ ] Hindi (`translations/hi/`)
-- [ ] Indonesian (`translations/id/`)
-- [ ] Japanese (`translations/ja/`)
+- [ ] Indonesian (`translations/id/`) ([#14](https://github.com/Potatohh/everyday-claude/issues/14), README)
+- [ ] Japanese (`translations/ja/`) ([#13](https://github.com/Potatohh/everyday-claude/issues/13), README)
+- [ ] Italian (`translations/it/`) ([#12](https://github.com/Potatohh/everyday-claude/issues/12), README)
 - [ ] Arabic (`translations/ar/`)
 - [ ] Bring the Turkish translation up to date with the English guides (`translations/tr/`)
 
@@ -26,6 +30,7 @@ Pick a task to make your first contribution. None of them require coding. To cla
 
 Official paperwork differs everywhere. Write the skill for the country you know.
 
+- [ ] Add your country's row to the formal-letter skill's country notes ([#15](https://github.com/Potatohh/everyday-claude/issues/15))
 - [ ] UK — letter to a council (housing repairs, council tax, parking appeal) ([#7](https://github.com/Potatohh/everyday-claude/issues/7))
 - [ ] US — small claims demand letter (state-specific notes welcome)
 - [ ] Germany — *Kündigung* (cancelling a contract: phone, gym, internet) ([#8](https://github.com/Potatohh/everyday-claude/issues/8))
