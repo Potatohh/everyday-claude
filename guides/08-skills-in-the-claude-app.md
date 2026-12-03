@@ -60,6 +60,6 @@ You can install all skills at once with two commands. See [Installing plugins](0
 
 *Last checked against the official help page: 3 December 2026.*
 
-## Next
+---
 
-→ [Glossary](07-glossary.md)
+← Previous: [Glossary](07-glossary.md) · [All guides](../README.md#guides) · Next: [Privacy: what to share with Claude, and what not to](09-privacy.md) →

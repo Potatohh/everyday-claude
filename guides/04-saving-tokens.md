@@ -27,6 +27,6 @@ UltraCode plans big tasks and **hands them to several helper agents working in p
 
 More detail: [official docs](https://code.claude.com/docs/en/workflows)
 
-## Next
+---
 
-→ [Security: check your settings](05-security.md)
+← Previous: [What is MCP? Cleaning up unused servers](03-what-is-mcp.md) · [All guides](../README.md#guides) · Next: [Security: check your settings](05-security.md) →

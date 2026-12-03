@@ -15,7 +15,7 @@ Pick a task to make your first contribution. None of them require coding. To cla
 
 Start small: translating only the README is a complete first contribution.
 
-- [ ] Spanish (`translations/es/`) ([#1](https://github.com/Potatohh/everyday-claude/issues/1))
+- [ ] Spanish (`translations/es/`): README done, the guides still need translating ([#1](https://github.com/Potatohh/everyday-claude/issues/1))
 - [ ] Portuguese — Brazil (`translations/pt-br/`) ([#2](https://github.com/Potatohh/everyday-claude/issues/2))
 - [ ] German (`translations/de/`) ([#3](https://github.com/Potatohh/everyday-claude/issues/3))
 - [ ] French (`translations/fr/`) ([#4](https://github.com/Potatohh/everyday-claude/issues/4))
@@ -24,7 +24,7 @@ Start small: translating only the README is a complete first contribution.
 - [ ] Japanese (`translations/ja/`) ([#13](https://github.com/Potatohh/everyday-claude/issues/13), README)
 - [ ] Italian (`translations/it/`) ([#12](https://github.com/Potatohh/everyday-claude/issues/12), README)
 - [ ] Arabic (`translations/ar/`)
-- [ ] Bring the Turkish translation up to date with the English guides (`translations/tr/`)
+- [ ] Proofread the Turkish guides (`translations/tr/`) and report anything that sounds unnatural
 
 ## Country-specific skills
 

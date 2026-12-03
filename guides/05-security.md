@@ -41,3 +41,7 @@ Not sure? Ask Claude Code: "Check my settings.json — is anything routing my tr
 - Install Claude Code only from the [official source](https://code.claude.com/docs).
 - Never share your API keys or settings file.
 - Don't trust settings files that promise a "free subscription". Genuine free programs (such as the one for open-source maintainers) are applied for on Anthropic's own website.
+
+---
+
+← Previous: [Saving tokens](04-saving-tokens.md) · [All guides](../README.md#guides) · Next: [What is a skill, and how do I write a great one?](06-writing-skills.md) →

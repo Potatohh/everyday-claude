@@ -100,6 +100,6 @@ Daha fazlası: [gizlilik rehberi](09-gizlilik.md).
 
 *Resmi yardım sayfasıyla ([Upload files to Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude)) son kontrol: 3 Aralık 2026.*
 
-## Sıradaki
+---
 
-→ [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](09-gizlilik.md)
+← Önceki: [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](09-gizlilik.md) · [Tüm rehberler](../README.md#rehberler)

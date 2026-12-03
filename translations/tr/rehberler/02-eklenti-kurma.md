@@ -60,6 +60,6 @@ claude plugin uninstall EKLENTI_ADI
 
 veya Claude Code'da `/plugin` menüsünden.
 
-## Sonraki adım
+---
 
-→ [MCP nedir? Gereksizleri nasıl temizlerim?](03-mcp-nedir.md)
+← Önceki: [Claude Code nedir, ne işe yarar?](01-claude-code-nedir.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [MCP nedir? Gereksizleri nasıl temizlerim?](03-mcp-nedir.md) →

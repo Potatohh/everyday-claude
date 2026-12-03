@@ -54,3 +54,7 @@ Ya da bu repodaki tüm skill'leri tek seferde kur:
 ## Kendi skill'ini paylaş
 
 İşine yarayan bir skill yazdıysan bu repoya ekle. Nasıl yapılacağı [KATKI.md](../KATKI.md) dosyasında anlatılıyor.
+
+---
+
+← Önceki: [Güvenlik: Ayarlarını kontrol et](05-guvenlik.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Terimler sözlüğü](07-sozluk.md) →

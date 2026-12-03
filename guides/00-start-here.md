@@ -68,3 +68,7 @@ If that doesn't work in your version, use the ZIP method in [guide 8](08-skills-
 - Stuck? Ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a). No question is too basic.
 
 *Last checked against the official docs: 3 December 2026.*
+
+---
+
+[All guides](../README.md#guides) · Next: [What is Claude Code?](01-what-is-claude-code.md) →

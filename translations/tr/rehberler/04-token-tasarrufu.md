@@ -27,6 +27,6 @@ UltraCode, büyük işleri planlayıp **birden fazla yardımcı ajana aynı anda
 
 Ayrıntı: [resmî doküman](https://code.claude.com/docs/en/workflows)
 
-## Sonraki adım
+---
 
-→ [Güvenlik: Ayarlarını kontrol et](05-guvenlik.md)
+← Önceki: [MCP nedir? Gereksizleri nasıl temizlerim?](03-mcp-nedir.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Güvenlik: Ayarlarını kontrol et](05-guvenlik.md) →

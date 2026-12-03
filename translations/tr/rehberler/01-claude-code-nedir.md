@@ -28,6 +28,6 @@ Sen ne istediğini Türkçe anlatırsın, Claude Code yapar ve ne yaptığını 
 2. **Önemli dosyalarının yedeği olsun.** Yapay zekâ da hata yapabilir. Şifre ya da kimlik numarası da yapıştırma: [gizlilik rehberi](09-gizlilik.md).
 3. **Kurulumu resmî kaynaktan yap.** [Resmî dokümanlar](https://code.claude.com/docs) dışında "bedava Claude" vaat eden kurulumlardan uzak dur. Neden mi? [Güvenlik rehberine](05-guvenlik.md) bak.
 
-## Sonraki adım
+---
 
-→ [Eklenti (plugin) kurma](02-eklenti-kurma.md)
+← Önceki: [Buradan başla: ilk 15 dakikan](00-buradan-basla.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Eklenti (plugin) kurma](02-eklenti-kurma.md) →

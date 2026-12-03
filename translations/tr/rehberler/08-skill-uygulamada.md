@@ -60,6 +60,6 @@ Bütün skill'leri iki komutla kurabilirsin: [Eklenti kurma](02-eklenti-kurma.md
 
 *Resmi yardım sayfasıyla son kontrol: 3 Aralık 2026.*
 
-## Sıradaki
+---
 
-→ [Terimler sözlüğü](07-sozluk.md)
+← Önceki: [Terimler sözlüğü](07-sozluk.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](09-gizlilik.md) →

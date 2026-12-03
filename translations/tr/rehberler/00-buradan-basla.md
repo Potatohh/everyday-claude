@@ -68,3 +68,7 @@ Senin sürümünde çalışmazsa [8. rehberdeki](08-skill-uygulamada.md) ZIP yö
 - Takıldın mı? [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a) bölümünde Türkçe sor. Hiçbir soru "basit" değil.
 
 *Resmi dokümanlarla son kontrol: 3 Aralık 2026.*
+
+---
+
+[Tüm rehberler](../README.md#rehberler) · Sonraki: [Claude Code nedir, ne işe yarar?](01-claude-code-nedir.md) →

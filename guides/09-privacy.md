@@ -58,6 +58,6 @@ Claude Code can read files in the folder you open it in.
 
 *Last checked against Anthropic's privacy center: 3 December 2026.*
 
-## Next
+---
 
-→ [Glossary](07-glossary.md)
+← Previous: [Using these skills in the Claude app (no Claude Code needed)](08-skills-in-the-claude-app.md) · [All guides](../README.md#guides) · Next: [Summarise a long PDF or document](10-summarise-a-pdf.md) →

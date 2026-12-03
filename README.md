@@ -97,6 +97,8 @@ Every skill is written to an expert standard (see [the skills guide](guides/06-w
 2. **A fresh, independent tester.** A new Claude agent that has only the skill files answers each request, and a separate agent grades the answer against the criteria.
 3. **Fix and re-run** until every case passes.
 
+To be clear about the limits: each case is a single run, graded by an AI agent against written criteria, not by a lawyer or doctor. The skills tell users to check important things with a professional. Any change to a test's criteria is logged in [test-cases.md](evals/test-cases.md#changes-to-the-pass-criteria).
+
 The test cases and grading logs are public: [evals/](evals/). Found a case where a skill gets it wrong? [Open an issue](https://github.com/Potatohh/everyday-claude/issues/new/choose) and we'll add it as a test.
 
 ## Contributing

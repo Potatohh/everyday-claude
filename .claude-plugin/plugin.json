@@ -1,7 +1,7 @@
 {
   "name": "everyday-skills",
   "description": "Ready-to-use Claude skills for people who don't code: formal letters, professional emails, resumes, plain-language explanations, meeting notes",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "author": {
     "name": "everyday-claude contributors"
   },

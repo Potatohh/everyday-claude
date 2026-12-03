@@ -100,6 +100,6 @@ More in the [privacy guide](09-privacy.md).
 
 *Last checked against the official help page ([Upload files to Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude)): 3 December 2026.*
 
-## Next
+---
 
-→ [Privacy: what to share, and what not to](09-privacy.md)
+← Previous: [Privacy: what to share with Claude, and what not to](09-privacy.md) · [All guides](../README.md#guides)

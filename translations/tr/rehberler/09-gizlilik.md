@@ -58,6 +58,6 @@ Claude Code, içinde açtığın klasördeki dosyaları okuyabilir.
 
 *Anthropic gizlilik merkeziyle son kontrol: 3 Aralık 2026.*
 
-## Sıradaki
+---
 
-→ [Terimler sözlüğü](07-sozluk.md)
+← Önceki: [Skill'leri Claude uygulamasında kullanmak (Claude Code gerekmez)](08-skill-uygulamada.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Uzun bir PDF'i ya da belgeyi özetletmek](10-pdf-ozetleme.md) →

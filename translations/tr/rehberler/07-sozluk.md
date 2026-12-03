@@ -24,3 +24,7 @@ Claude ve yapay zekâ dünyasında sık geçen terimlerin sade Türkçe karşıl
 | Star (yıldız) | Beğeni / yer imi | GitHub'da bir repoyu beğendiğini veya kaydettiğini gösterir |
 | Subagent (yardımcı ajan) | Yardımcı | Ana Claude'un bir işi devrettiği ikinci bir Claude |
 | Token | Metin birimi | Claude'un okuduğu ve yazdığı metnin ölçüsü. Kullanım limiti buna göre hesaplanır |
+
+---
+
+← Önceki: [Skill nedir, nasıl yazılır?](06-skill-nedir.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Skill'leri Claude uygulamasında kullanmak (Claude Code gerekmez)](08-skill-uygulamada.md) →

@@ -40,6 +40,6 @@ Merak etme, kaldırdığın bir MCP'yi istediğin zaman `claude mcp add` ile ger
 
 Claude masaüstü uygulamasında veya claude.ai'de bağladığın Gmail, Google Drive gibi servisler (connector) `claude mcp list` listesinde görünmeyebilir. Onları uygulamanın **Ayarlar → Bağlantılar (Connectors)** bölümünden yönetirsin.
 
-## Sonraki adım
+---
 
-→ [Token tasarrufu](04-token-tasarrufu.md)
+← Önceki: [Eklenti (plugin) kurma](02-eklenti-kurma.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Token tasarrufu](04-token-tasarrufu.md) →

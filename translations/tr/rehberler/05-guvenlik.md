@@ -41,3 +41,7 @@ Emin değilsen Claude Code'a "settings.json dosyamı kontrol et, üçüncü tara
 - Claude Code'u sadece [resmî kaynaktan](https://code.claude.com/docs) kur.
 - Kimseyle API anahtarını veya ayar dosyanı paylaşma.
 - "Bedava abonelik" vaat eden ayar dosyalarına güvenme. Gerçek ücretsiz programlar (örneğin açık kaynak bakımcılarına yönelik olanlar) her zaman Anthropic'in kendi sitesinden başvuruyla verilir.
+
+---
+
+← Önceki: [Token tasarrufu](04-token-tasarrufu.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Skill nedir, nasıl yazılır?](06-skill-nedir.md) →

@@ -30,7 +30,10 @@ La mayoría de los recursos de Claude Code están escritos por desarrolladores, 
 | 4 | [Ahorrar tokens](../../guides/04-saving-tokens.md) | Niveles de esfuerzo, UltraCode y cómo hacer que te dure el límite de uso |
 | 5 | [Seguridad: ¡revisa tu configuración!](../../guides/05-security.md) | El riesgo de las configuraciones proxy de «Claude gratis» |
 | 6 | [¿Qué es una skill y cómo escribo una?](../../guides/06-writing-skills.md) | Escribir tu propia skill sin código |
-| 7 | [Glosario](../../guides/07-glossary.md) | Token, MCP, prompt, repo… en español sencillo |
+| 7 | [Glosario](../../guides/07-glossary.md) | Token, MCP, prompt, repo… en lenguaje sencillo |
+| 8 | [Usar estas skills en la app de Claude](../../guides/08-skills-in-the-claude-app.md) | Descarga un ZIP y súbelo: no necesitas Claude Code |
+| 9 | [Privacidad: qué compartir y qué no](../../guides/09-privacy.md) | Qué no pegar nunca y los ajustes de privacidad importantes |
+| 10 | [Resumir un PDF o documento largo](../../guides/10-summarise-a-pdf.md) | Arrastra el archivo, pega una petición lista: funciona en el plan gratuito |
 
 ## Skills listas para usar
 
@@ -61,7 +64,7 @@ Dentro de Claude Code, escribe:
 /plugin install everyday-skills@everyday-skills
 ```
 
-¿Solo usas la app de Claude (claude.ai)? También puedes subir skills ahí; consulta [la guía de skills](../../guides/06-writing-skills.md).
+¿Solo usas la app de Claude (claude.ai o la app de escritorio)? No necesitas Claude Code: descarga la skill como ZIP y súbela en la configuración. Paso a paso (en inglés): [Usar estas skills en la app de Claude](../../guides/08-skills-in-the-claude-app.md).
 
 ## Cómo contribuir
 

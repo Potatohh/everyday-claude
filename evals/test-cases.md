@@ -194,3 +194,12 @@ From the fresh-agent rounds onward, a separate agent that had seen only the SKIL
 **Status after this session:** every one of the 13 cases passed in its latest run. One MAJOR issue found in the final MN-2 run is fixed but not yet re-tested. Several MINOR issues remain open; see the grading files in `runs/`.
 
 **Update — re-run 5 (MN-2, after the last fix):** PASS 6/6, no MAJOR issues, graded by a separate fresh agent. Two MINOR issues caused by the skill's own wording (arsa payı applies to the quorum, not ordinary decisions; notifying absent owners is required, not optional) were corrected afterwards. **All 13 cases have now passed in their latest run, and no known MAJOR issue remains open.**
+
+---
+
+## Changes to the pass criteria
+
+We record every change to a test so that nobody has to wonder whether a test was made easier after a failure.
+
+- **3 Dec 2026, TP-2.** The first run graded TP-2 as "classify the request as *bilgi edinme* (4982) and warn about its exceptions". While reviewing that run we found the criterion itself was wrong: an *imar durumu belgesi* is normally a **service the municipality issues on application** (3071, often with a fee), and a 4982 copy may not replace the official certificate. The criterion now asks for **both routes**. The skill was changed to match, then re-run. This makes the test stricter, not easier: the answer must now cover two routes instead of one.
+- **3 Dec 2026, MN-2.** The "fresh-rerun-2" grading failed MN-2 because the minutes were not marked as a draft. The skill was fixed and re-run three times (`mn2-final*.md`); the last run passed 6/6, and its grading is at the end of `runs/2026-12-03-mn2-final-3.md`.

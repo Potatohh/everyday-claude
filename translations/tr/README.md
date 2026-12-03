@@ -2,11 +2,11 @@
 
 > Bu, [Everyday Claude](../../README.md) projesinin Türkçe çevirisidir. Skill'ler İngilizce yazılmıştır ama sen Türkçe yazınca Claude Türkçe cevap verir.
 
-**Kod bilmeyenler için Türkçe Claude ve Claude Code rehberi + hazır Türkçe skill koleksiyonu.**
+**Kod bilmeyenler için Türkçe Claude ve Claude Code rehberi + Türkçe de çalışan hazır skill'ler.**
 
-Yazılımcı değil misin? Sorun değil. Bu repo, Claude'u günlük işlerinde kullanmak isteyen ama İngilizce teknik dokümanlarla boğuşmak istemeyen herkes için. Rehberler sade Türkçe, skill'ler ise dilekçe, resmi e-posta, CV gibi Türkiye'ye özgü işler için hazır.
+Yazılımcı değil misin? Sorun değil. Bu repo, Claude'u günlük işlerinde kullanmak isteyen ama İngilizce teknik dokümanlarla boğuşmak istemeyen herkes için. Rehberler sade Türkçe. Skill'ler dilekçe, resmi mektup, e-posta, CV gibi günlük işler için hazır; dilekçe skill'i tamamen Türkiye'ye özel.
 
-> English: A Turkish-language guide to Claude and Claude Code for non-programmers, plus a collection of ready-to-use Turkish skills (official petitions, formal emails, CVs, plain-language rewriting). Contributions welcome — see [KATKI.md](KATKI.md).
+> English: A Turkish-language guide to Claude and Claude Code for non-programmers, plus ready-to-use skills that work in Turkish (Turkish official petitions, letters, emails, CVs, plain-language explanations). Contributions welcome — see [KATKI.md](KATKI.md).
 
 ---
 
@@ -41,9 +41,10 @@ Skill, Claude'a belirli bir işi nasıl yapacağını anlatan bir talimat dosyas
 
 | Skill | Ne yapar |
 | --- | --- |
-| [turkey-official-petition](../../skills/turkey-official-petition/SKILL.md) | Resmî kurumlara (belediye, okul, SGK, işveren) doğru formatta dilekçe yazar |
+| [turkey-official-petition](../../skills/turkey-official-petition/SKILL.md) | Türkiye'deki kamu kurumlarına (belediye, okul, SGK, vergi dairesi, muhtarlık) doğru formatta dilekçe yazar. Şirketlere ve işverenlere yazılanlar dilekçe değildir: onlar için formal-letter |
+| [formal-letter](../../skills/formal-letter/SKILL.md) | Şirkete, ev sahibine, okula şikâyet, iade, tamir ve itiraz mektubu yazar; cevap gelmezse ne yapacağını söyler |
 | [professional-email](../../skills/professional-email/SKILL.md) | Kısa notlarından kibar ve net bir iş e-postası çıkarır |
-| [resume-builder](../../skills/resume-builder/SKILL.md) | Türkiye iş piyasasına uygun CV ve ön yazı hazırlar |
+| [resume-builder](../../skills/resume-builder/SKILL.md) | İlana göre CV ve ön yazı hazırlar; Türkiye dahil farklı ülkelerin CV alışkanlıklarını bilir |
 | [plain-language](../../skills/plain-language/SKILL.md) | Karmaşık resmî/teknik metni herkesin anlayacağı dile çevirir |
 | [meeting-notes](../../skills/meeting-notes/SKILL.md) | Dağınık toplantı notlarını karar ve görev listesine çevirir |
 
@@ -65,7 +66,7 @@ Bu proje topluluğun katkısıyla büyüyor. **Kod bilmen gerekmiyor.** Bir yaz�
 - Nasıl katkı yapılır: [KATKI.md](KATKI.md)
 - Başlamak için kolay görevler: [TASKS.md](../../TASKS.md)
 
-**Sorun mu var?** [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a) bölümünde sor. Türkçe sorabilirsin; hiçbir soru "basit" değil.
+**Bir sorun mu var, takıldın mı?** [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a) bölümünde sor. Türkçe sorabilirsin; hiçbir soru "basit" değil.
 
 ## Lisans
 

@@ -34,6 +34,6 @@ Don't worry: you can add a server back any time with `claude mcp add`.
 
 Services you connect in the Claude desktop app or on claude.ai, like Gmail or Google Drive, may not appear in `claude mcp list`. Manage them in the app's settings, under connectors.
 
-## Next
+---
 
-→ [Saving tokens](04-saving-tokens.md)
+← Previous: [Installing plugins](02-installing-plugins.md) · [All guides](../README.md#guides) · Next: [Saving tokens](04-saving-tokens.md) →

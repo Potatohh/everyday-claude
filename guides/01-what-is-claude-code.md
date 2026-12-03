@@ -28,6 +28,6 @@ You describe what you want in plain words. Claude Code does it and explains what
 2. **Keep backups of important files.** AI makes mistakes too. And don't paste passwords or ID numbers: see the [privacy guide](09-privacy.md).
 3. **Install only from the official source.** Use the [official docs](https://code.claude.com/docs), and stay away from setups that promise "free Claude". The [security guide](05-security.md) explains why.
 
-## Next
+---
 
-→ [Installing plugins](02-installing-plugins.md)
+← Previous: [Start here: your first 15 minutes](00-start-here.md) · [All guides](../README.md#guides) · Next: [Installing plugins](02-installing-plugins.md) →

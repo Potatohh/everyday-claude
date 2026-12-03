@@ -17,7 +17,7 @@ The type decides the legal basis, the deadline the institution must meet, and th
 | **Talep / şikâyet dilekçesi** | something done, or to report a problem (broken pavement, noise, a staff complaint) | 3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun | 30 days, calendar days (m.7) |
 | **Bilgi edinme başvurusu** | a copy of a document or information the institution holds | 4982 sayılı Bilgi Edinme Hakkı Kanunu | 15 business days, up to 30 if another unit/institution is involved (m.11) |
 | **İdari işleme itiraz / yeni işlem talebi** | a decision reversed or a new administrative act (permit, cancellation of a fine, appointment) | 2577 sayılı İYUK m.10–11 | No answer in 30 days = implied rejection (*zımni ret*) |
-| **İdari para cezası** (traffic fine, municipal fine, most other administrative fines) | to challenge a fine | 5326 sayılı Kabahatler Kanunu m.27 | **Not a petition to the institution.** The challenge goes to the *sulh ceza hakimliği* **within 15 days** of service. Writing to the institution instead does not stop this deadline. |
+| **İdari para cezası** (traffic fine, municipal fine, most other administrative fines) | to challenge a fine | 5326 sayılı Kabahatler Kanunu m.27 | **Not a petition to the institution.** The challenge goes to the *sulh ceza hakimliği* **within 15 days** of service. Writing to the institution instead does not stop this deadline. **Exceptions:** some fines under special laws go elsewhere, e.g. zoning fines (3194 m.42) to the administrative court and tax penalties to the tax office/tax court. Always tell the user to check the fine notice itself: it must state where and within how many days to object, and that wins over this table. |
 | **Not a petition** | a lawsuit, enforcement (icra), criminal complaint to the prosecutor, a private company | — | Stop and tell the user this needs a different document; for court, recommend a lawyer or the bar association's free legal aid (*adli yardım*) |
 
 ### Asking for a document: two possible routes
@@ -126,7 +126,7 @@ EKLER     :
 ### Rules a professional follows
 
 - **Name, signature and address are mandatory.** A petition without the applicant's name, signature and home or work address **is not examined** (3071 m.4 and m.6/c). A paper petition needs a wet signature whether it's handed in or posted; one sent by KEP needs an e-signature. Never drop them to "keep it short". A petition with no clear subject is also not examined (m.6/a).
-- **Foreign residents** may petition too, but the petition must be written in Turkish (3071 m.3).
+- **Foreigners** may petition only if they **reside in Türkiye**, on a reciprocity basis, and the petition must be written in Turkish (3071 m.3). For bilgi edinme the same residence and reciprocity conditions apply (4982 m.4).
 - **One petition, one request.** Two unrelated requests get split into two petitions; otherwise one gets answered and the other forgotten.
 - **Address the unit, not the person.** "… MÜDÜRLÜĞÜNE", "… BAŞKANLIĞINA", "… DEKANLIĞINA", "… VALİLİĞİNE", "… KAYMAKAMLIĞINA". Use the correct Turkish case suffix (‑NA/‑NE/‑YA/‑YE). If the unit is unknown, address the head of the institution ("… BELEDİYE BAŞKANLIĞINA") — 3071 m.5 requires an institution to forward a petition sent to the wrong office.
 - **"Arz ederim" vs. "rica ederim":** to a higher authority or any public institution → *arz ederim*. *Rica ederim* only to an equal or lower rank. When in doubt: *arz ederim*.
@@ -144,7 +144,7 @@ Give the user the relevant options:
 | **Elden teslim** (institution's *evrak kayıt* / *yazı işleri* desk) | Default for municipalities, schools, local offices | Bring **two copies**. Ask for the incoming-document number and date (*evrak kayıt numarası*) to be written or stamped on your copy. This is your proof. |
 | **e-Devlet** (turkiye.gov.tr) | Many institutions accept online applications there | Save the application number and a screenshot/PDF of the confirmation. |
 | **CİMER** (cimer.gov.tr) | Complaints/requests to central government, or when a local office does not answer | Choose the "Bilgi Edinme" type for 4982 requests. Keep the application number. |
-| **Iadeli taahhütlü posta** or **KEP** | When you cannot go in person, or need strong proof of delivery | Keep the receipt; the delivery date starts the institution's deadline. |
+| **İadeli taahhütlü posta** or **KEP** | When you cannot go in person, or need strong proof of delivery | Keep the receipt; the delivery date starts the institution's deadline. |
 
 **For an itiraz with a legal deadline**, recommend the channels that prove the filing date most clearly: in person at the institution's registry (with an *evrak kayıt numarası*), KEP, or registered post. CİMER is fine for complaints, but it is weaker proof that an objection reached the competent authority on time.
 

@@ -61,3 +61,7 @@ Or install all skills in this repo at once:
 ## Share your skill
 
 Wrote a skill that works for you? Add it to this repo. [CONTRIBUTING.md](../CONTRIBUTING.md) explains how.
+
+---
+
+← Previous: [Security: check your settings](05-security.md) · [All guides](../README.md#guides) · Next: [Glossary](07-glossary.md) →
