@@ -2,7 +2,7 @@
 
 Real uses of Claude from people who aren't programmers, to give beginners ideas. One line each: what you used it for, plus one tip.
 
-**Add yours:** click the pencil (Edit) icon above, add one line at the end of the right section, and open a pull request. It takes about 5 minutes. Please no promotion or links to paid products.
+**Add yours:** click the pencil (Edit) icon above, add one line at the end of the right section, and open a pull request ([step by step](CONTRIBUTING.md#your-first-pull-request-in-5-minutes-browser-only)). It takes about 5 minutes. Please no promotion or links to paid products.
 
 Format:
 `- **What you did:** how you did it. Tip: one thing that made it work better.`

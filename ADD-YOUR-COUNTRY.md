@@ -50,7 +50,7 @@ Open the [country skill template](templates/country-skill/SKILL.md), click the *
 
 ### 4. Open a pull request
 
-1. Scroll down, click **Commit changes…**, then **Propose changes**, then **Create pull request**. GitHub makes a copy (fork) for you automatically.
+1. Click **Commit changes…**, then **Propose changes**, then **Create pull request**. If GitHub first asks you to fork (make your own copy), say yes. Every click, step by step: [Your first pull request in 5 minutes](CONTRIBUTING.md#your-first-pull-request-in-5-minutes-browser-only).
 2. The pull request form asks for two things. Fill them in:
    - **One tricky test request:** something a real person would type, where a quick answer would go wrong (for example a deadline people often miss).
    - **What a correct answer must include:** 3–5 short points.
