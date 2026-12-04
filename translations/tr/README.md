@@ -85,6 +85,7 @@ Claude Code içinde şu iki komutu yaz:
 
 Bu proje topluluğun katkısıyla büyüyor. **Kod bilmen gerekmiyor.** En değerli katkı [bir ülke eklemek](../../ADD-YOUR-COUNTRY.md); daha küçük işler de var: yazım hatası düzeltmek, sözlüğe terim eklemek, Türkçe rehberleri okuyup düzeltmek.
 
+- GitHub'ı hiç kullanmadın mı? [İlk pull request'in 5 dakikada, sadece tarayıcıdan](KATKI.md)
 - Nasıl katkı yapılır: [KATKI.md](KATKI.md)
 - Başlamak için kolay görevler: [TASKS.md](../../TASKS.md)
 

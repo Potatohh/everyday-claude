@@ -15,17 +15,24 @@ Katkı yapmayı düşündüğün için teşekkürler! **Kod bilmen gerekmiyor.**
 
 Başlamak için hazır görevler: [TASKS.md (İngilizce)](../../TASKS.md) ve GitHub'daki `good first issue` etiketli konular.
 
-## GitHub'ı hiç kullanmadıysan: tarayıcıdan katkı
+## İlk pull request'in 5 dakikada (sadece tarayıcı)
 
-Hiçbir şey kurmadan, sadece tarayıcıyla katkı yapabilirsin:
+GitHub'ı hiç kullanmadıysan bütün süreç bu kadar. Program kurmak, Git ya da komut satırı yok.
 
-1. GitHub'da ücretsiz bir hesap aç.
-2. Değiştirmek istediğin dosyayı aç ve sağ üstteki **kalem (Edit)** simgesine tıkla.
-3. Değişikliğini yap.
-4. Sayfanın altında ne değiştirdiğini kısaca yaz ("Sözlüğe 'prompt' terimi eklendi" gibi).
-5. **Propose changes** → **Create pull request** butonlarına tıkla.
+**Önce 5 dakikalık bir görev seç:** [TASKS.md'deki 5 dakikalık görevler (İngilizce)](../../TASKS.md#5-minute-tasks) tek bir dosyada bir iki satırı değiştirir ve tam olarak nereyi değiştireceğini söyler.
 
-Bu kadar. GitHub senin için kopyayı (fork) otomatik oluşturur. Değişikliğini inceleyip birleştiririz.
+1. GitHub'a **giriş yap** (ücretsiz hesap yeterli).
+2. Görevin söylediği **dosyayı aç**, örneğin [guides/07-glossary.md](../../guides/07-glossary.md).
+3. Dosyanın sağ üstündeki **kalem simgesine** (✏️, "Edit this file") tıkla. GitHub *"You need to fork this repository to propose changes"* diyecek. **Fork this repository**'ye tıkla. Bu senin kendi kopyanı oluşturur; normal ve güvenli.
+4. Metin kutusunda **değişikliğini yap**. Etrafındaki satırların biçimini kopyala (tablo satırıysa `|` işaretlerini koru).
+5. Yeşil **Commit changes…** düğmesine tıkla. Açılan kutuya `Add "artifact" to the glossary` gibi kısa bir başlık yaz, sonra **Propose changes**'a tıkla.
+6. Sonraki sayfada **Create pull request**'e, ondan sonraki sayfada yine **Create pull request**'e tıkla.
+
+Bitti. Buna pull request (PR) denir: inceleyebileceğimiz bir değişiklik önerisi.
+
+**Sonra ne olur:** Genelde bir gün içinde cevap veririz. Düzeltilecek bir şey varsa sade bir dille anlatırız, istersen biz düzeltiriz. Birleştirildiğinde adın [katkıcılar listesine](../../README.md#contributors) ve reponun katkıcılar sayfasına eklenir.
+
+Bir adımda takıldıysan görevin issue'suna yorum yaz ya da [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a)'da sor; kaçıncı adımda olduğunu söyle. Türkçe yazabilirsin.
 
 ## Yeni skill eklemek
 

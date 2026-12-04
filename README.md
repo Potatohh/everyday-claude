@@ -113,7 +113,17 @@ Plain-English guides for people who don't code. Start with **[Start here](guides
 
 Smaller ways to help (5–30 minutes): add your country's row to the formal-letter [country notes](https://github.com/Potatohh/everyday-claude/issues/15), translate the README, fix a typo, or share how you use Claude in [USE-CASES.md](USE-CASES.md). All tasks: [TASKS.md](TASKS.md) · How to contribute from your browser: [CONTRIBUTING.md](CONTRIBUTING.md).
 
+**First time on GitHub?** [Your first pull request in 5 minutes](CONTRIBUTING.md#your-first-pull-request-in-5-minutes-browser-only), straight from your browser.
+
 **Have a question?** Ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a). No question is too basic, and you don't need to know Git.
+
+### Contributors
+
+Thank you to everyone who has improved this project:
+
+- [@gardemia-desing](https://github.com/gardemia-desing): Spanish translation of the README
+
+*Your name goes here when your first pull request is merged.*
 
 ## License
 

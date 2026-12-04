@@ -4,6 +4,12 @@ Pick a task to make your first contribution. None of them require coding. To cla
 
 **Open issues:** [good first issues](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all help-wanted issues](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Tasks below that don't have an issue yet are welcome too: open one, or go straight to a pull request.
 
+## 5-minute tasks
+
+Never made a pull request? Start here. Each task changes one or two lines in one file and tells you exactly where. Step-by-step: [Your first pull request in 5 minutes](CONTRIBUTING.md#your-first-pull-request-in-5-minutes-browser-only).
+
+**[See the open 5-minute tasks →](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue+is%3Aopen+label%3A5-minute)** One person per task, please, so more people get a first contribution.
+
 ## ⭐ Country skills (most wanted)
 
 The project's main goal: a tested skill for real-life paperwork in every country. **About 45–90 minutes, no coding.** Step-by-step: [ADD-YOUR-COUNTRY.md](ADD-YOUR-COUNTRY.md). We test your skill before merging, and your name goes in the [country table](README.md#countries).

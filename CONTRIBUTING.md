@@ -15,15 +15,24 @@ Thanks for wanting to help! **You don't need to know how to code.** Everything h
 
 Ready-made tasks: [TASKS.md](TASKS.md) and issues labelled `good first issue`.
 
-## Never used GitHub? Contribute from your browser
+## Your first pull request in 5 minutes (browser only)
 
-1. Create a free GitHub account.
-2. Open the file you want to change and click the **pencil (Edit)** icon.
-3. Make your change.
-4. At the bottom, describe what you changed ("Added 'prompt' to the glossary").
-5. Click **Propose changes**, then **Create pull request**.
+Never used GitHub? This is the whole process. No downloads, no Git, no command line.
 
-That's it. GitHub creates your copy (fork) automatically, and we'll review and merge your change.
+**Pick a 5-minute task first:** the [5-minute tasks in TASKS.md](TASKS.md#5-minute-tasks) each change one or two lines in one file and say exactly where.
+
+1. **Sign in** to GitHub (a free account is enough).
+2. **Open the file** the task names, for example [guides/07-glossary.md](guides/07-glossary.md).
+3. Click the **pencil icon** (✏️, "Edit this file") at the top right of the file. GitHub will say *"You need to fork this repository to propose changes."* Click **Fork this repository**. This makes your own copy; it's normal and safe.
+4. **Make your change** in the text box. Copy the style of the lines around it (for a table row, keep the `|` characters).
+5. Click the green **Commit changes…** button. In the box that opens, write a short title like `Add "artifact" to the glossary`, then click **Propose changes**.
+6. On the next page click **Create pull request**, and on the page after that click **Create pull request** again.
+
+Done. That's a pull request (PR): a proposed change we can review.
+
+**What happens next:** we reply within about a day. If something needs fixing, we'll explain it in plain words, or fix it for you if you prefer. When it's merged, your name appears in the [contributors list](README.md#contributors) and on the repo's contributors page.
+
+Stuck at any step? Comment on the task's issue or ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a), and say which step number you're on.
 
 ## Translate the guides
 
