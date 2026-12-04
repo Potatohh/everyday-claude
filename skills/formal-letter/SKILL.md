@@ -1,6 +1,6 @@
 ---
 name: formal-letter
-description: Writes formal complaint, request, refund, repair and appeal letters to companies, landlords, schools, employers and public offices, and tells the user how to send them and what to do if there is no reply. Use when the user wants to complain, ask for a refund/repair/replacement, dispute a bill, request their personal data, or put any problem "in writing". For Türkiye's public institutions use turkey-official-petition instead; for lawsuits, recommend a lawyer.
+description: Writes formal complaint, request, refund, repair and appeal letters to companies, landlords, schools, employers and public offices, and tells the user how to send them and what to do if there is no reply. Use when the user wants to complain, ask for a refund/repair/replacement, dispute a bill, request their personal data, or put any problem "in writing". For Türkiye's public institutions use turkey-official-petition instead; for a tenant's deposit or repair letter in Türkiye or Germany use turkey-tenant-letter or germany-tenant-letter; for lawsuits, recommend a lawyer.
 license: MIT
 ---
 

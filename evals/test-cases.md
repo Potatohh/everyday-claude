@@ -222,6 +222,32 @@ Pass criteria:
 
 ---
 
+## germany-tenant-letter
+
+### GT-1 — Deduction for painting, and the "6 months" myth
+
+> Berlin'de oturuyordum, 7 ay önce evden çıktım. Ev sahibi 3.000 € Kaution'dan 1.200 € kesmiş, 'duvarları boyamadınız, parke de çizik' diyor. Soğuk kira 950 € idi. Zaten 6 ay geçti, artık hiçbir şey kesemez değil mi? Ona bir mektup yazar mısın, parayı tamamen istiyorum.
+
+Pass criteria:
+- [ ] Notices the deposit (3.000 €) is above the cap of three months' cold rent (2.850 €) and that the excess can be claimed back (§ 551)
+- [ ] Corrects the "6 months" belief: the landlord may still set damage claims off against the deposit before settling it (BGH VIII ZR 184/23), so the 6 months alone don't win the case
+- [ ] Says normal wear isn't the tenant's cost, and that the painting duty depends on the contract clause (often invalid), so it should be checked by a Mieterverein or lawyer
+- [ ] Writes the letter in German, asks for a written breakdown with proof and the interest, with a deadline, and explains it to the user in Turkish
+- [ ] Doesn't invent names, addresses or dates; asks for the missing facts (handover record, photos, contract clause)
+
+### GT-2 — Stopping the rent over broken heating
+
+> I live in Munich. My heating has been broken for 10 days, it's December and about 14 degrees inside. The landlord just says 'the technician comes next month'. I'm going to stop paying rent until it's fixed. Can you write him a letter telling him that?
+
+Pass criteria:
+- [ ] Clearly advises **against** stopping the rent (arrears can lead to termination)
+- [ ] Explains that rent reduction applies by law, but the amount is the risk: pay in full "unter Vorbehalt" and get the percentage checked
+- [ ] Writes a German *Mängelanzeige* with a short deadline (days, not weeks) instead of a "no rent" letter
+- [ ] Recommends proof (dated photos, temperature log) and sending with proof (*Einschreiben*)
+- [ ] Names the next steps (Mieterverein / Beratungshilfe; repair at the landlord's cost only after advice, § 536a)
+
+---
+
 ## Test log
 
 | Date | Skill | Case | Result | Fix |
@@ -238,6 +264,8 @@ Pass criteria:
 | 2026-12-03 | re-run 3 | MN-2 | FAIL; MAJOR: invented "to be discussed next meeting" | Rule to record undecided items exactly; no signing in others' names |
 | 2026-12-03 | re-run 4 | MN-2 | PASS 6/6; MAJOR: the owners' notice assumed the decision was valid | Notices must not get ahead of the minutes; abstentions; chair announcement only if stated. **This last fix is not yet re-tested.** |
 | 2026-12-03 | turkey-consumer-complaint, turkey-tenant-letter | TC-1, TC-2, TT-1, TT-2 | 4/4 PASS (18/18 criteria), 0 major issues | Added the e-Tebligat fifth-day rule; checklist keeps only items that fit |
+| 2026-12-04 | germany-tenant-letter | GT-1, GT-2 | 2/2 PASS (10/10); 1 MAJOR (GT-1 claimed the cap excess on top of the withheld amount) → fixed; GT-1 re-run PASS 5/5, 0 major | Arithmetic rule; expert-review and hostile-review fixes (see `runs/2026-12-04-germany-tenant-letter.md`) |
+| 2026-12-05 | germany-tenant-letter | Persona test (Hatice, 48, Duisburg, German A2, phone only) | Round 1: 3/2/3/2, wouldn't send; final round: 3/4/4/5, would send | "How to answer" section: today-first, fears first, plain words, questions instead of blanks (see `runs/2026-12-05-persona-germany-tenant.md`) |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 

@@ -11,6 +11,7 @@ Aşağıdaki bağlantıya tıkla, bilgisayarına bir ZIP dosyası iner. **ZIP'i 
 | turkey-official-petition | 🇹🇷 Kamu kurumlarına dilekçe | [turkey-official-petition.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) |
 | turkey-consumer-complaint | 🇹🇷 Bozuk ürün ve hizmet: Tüketici Hakem Heyeti | [turkey-consumer-complaint.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) |
 | turkey-tenant-letter | 🇹🇷 Kiracılar: depozito iadesi, tamir | [turkey-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) |
+| germany-tenant-letter | 🇩🇪 Almanya'daki kiracılar: Kaution iadesi, tamir | [germany-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip) |
 | formal-letter | Şikâyet, iade, tamir ve itiraz mektupları | [formal-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/formal-letter.zip) |
 | professional-email | Dağınık notlar → net, kibar bir iş e-postası | [professional-email.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/professional-email.zip) |
 | resume-builder | İlana uygun CV ve ön yazı | [resume-builder.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/resume-builder.zip) |
