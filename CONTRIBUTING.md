@@ -73,4 +73,6 @@ In your pull request, tell us:
 
 Be kind. Nobody's question is "too basic" here. This project exists for beginners.
 
+The full rules, and how to report a problem privately, are in the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 Stuck or unsure? Ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a).
