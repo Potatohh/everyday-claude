@@ -28,7 +28,7 @@ The project's main goal: a tested skill for real-life paperwork in every country
 
 ## Very easy (great first contribution)
 
-- [ ] Add 5 glossary terms (e.g. "fine-tuning", "embedding", "rate limit", "system prompt", "artifact") ([#5](https://github.com/Potatohh/everyday-claude/issues/5))
+- [ ] Add one missing term to the glossary, about 5 minutes ([#5](https://github.com/Potatohh/everyday-claude/issues/5))
 - [ ] Proofread a guide and fix typos or unclear sentences ([#6](https://github.com/Potatohh/everyday-claude/issues/6))
 - [ ] Check that menu names in one guide still match the current Claude apps ([#17](https://github.com/Potatohh/everyday-claude/issues/17))
 - [ ] Share one way you use Claude in everyday life, one line in [USE-CASES.md](USE-CASES.md) ([#16](https://github.com/Potatohh/everyday-claude/issues/16))
