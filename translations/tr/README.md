@@ -37,6 +37,7 @@ Almanya'da *Kündigung*, Hollanda'da belediye başvurusu, İngiltere'de council'
 - [Rehberler](#rehberler)
 - [Hazır skill'ler](#hazır-skilller)
 - [Skill'leri tek komutla kur](#skillleri-tek-komutla-kur)
+- [Bu projeyi neden yaptım](#bu-projeyi-neden-yaptım)
 - [Katkıda bulun](#katkıda-bulun)
 
 ## Rehberler
@@ -80,6 +81,14 @@ Claude Code içinde şu iki komutu yaz:
 ```
 
 **Claude uygulamasını (claude.ai ya da masaüstü) mı kullanıyorsun?** Claude Code gerekmez: skill'i ZIP olarak indir ve ayarlardan yükle. Adım adım: [Skill'leri Claude uygulamasında kullanmak](rehberler/08-skill-uygulamada.md).
+
+## Bu projeyi neden yaptım
+
+Bütün günüm yapay zekâyla konuşarak geçiyor; zorunlu işlerimi yaparken bile telefondan ona danışıyorum. Bu yüzden ona ne zaman güvenilip ne zaman güvenilmeyeceğini iyi biliyorum.
+
+Bu projeyi, yapay zekâyla bu kadar iç içe olmayan insanlar için yapıyorum: belli bir yaşa gelmiş, mesleği olan, Claude'dan yardım isteyen ama "acaba bu bilgi doğru mu?" diye içine kurt düşen kişiler. İstiyorum ki rahat rahat çalışabilsinler ve Claude'un söylediğini nereden kontrol edeceklerini bilsinler.
+
+Yazılımcı değilim; projeyi Claude Code'la birlikte yürütüyorum. Test edilmemiş hiçbir şeye güvenmiyorum, bu yüzden her skill yayınlanmadan önce test ediliyor.
 
 ## Katkıda bulun
 

@@ -77,6 +77,14 @@ Then just ask normally: *"My landlord won't return my deposit, help me write to 
 
 The skill asks for anything it can't guess (like your manager's name) instead of inventing it.
 
+## Why I built this
+
+I spend my whole day talking to AI; even when I'm out doing errands, I'm asking it things on my phone. So I know when to trust it and when not to.
+
+I built this for people who don't live with AI the way I do: people with a career and some years behind them, who ask Claude for help but have that nagging doubt, *"is this actually right?"* I want them to work without that doubt, and to know where to check what Claude tells them.
+
+I'm not a programmer; I run this project together with Claude Code. I don't trust anything that hasn't been tested, so every skill is tested before it's released.
+
 ## How we test the skills
 
 Every skill is tested before release, and so is every skill you contribute:
