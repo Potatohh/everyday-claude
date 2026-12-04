@@ -4,7 +4,7 @@
 
 Complaint letters, official petitions, contract cancellations, information requests. Each skill teaches Claude how one piece of paperwork is done **in a specific country**: the right format, the right office, the deadlines that matter. Download it, add it to Claude, and ask in your own words. No coding.
 
-🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md)
+🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🗳️ [Vote: which country next?](https://github.com/Potatohh/everyday-claude/discussions/24) · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md)
 
 <p align="center"><img src="docs/img/demo.svg" width="760" alt="A user types a messy request about a leaking dishwasher; with the Turkish consumer-complaint skill, Claude names the right office, the user's right and the next steps, and drafts the notice without inventing anything."></p>
 
@@ -30,6 +30,8 @@ Official paperwork is different everywhere, and a general answer often gets the 
 | 🌍 **Your country** | | Know how a piece of paperwork works where you live? | **[Add it →](ADD-YOUR-COUNTRY.md)** |
 
 **Adding a country needs no coding.** Know how it works but not the law? Tell us in 15 minutes and we help with the sources. Or write the whole skill in about an hour. Either way we test it before merging, and your name goes in the table. [Here's how](ADD-YOUR-COUNTRY.md).
+
+🗳️ **Which country should come next?** [Vote in the poll](https://github.com/Potatohh/everyday-claude/discussions/24) (one click with a free GitHub account), or comment with your country if it's not listed.
 
 ## Skills that work in every country
 

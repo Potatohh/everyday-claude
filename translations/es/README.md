@@ -4,7 +4,7 @@
 
 **Skills de Claude probadas para el papeleo de la vida real, país por país, y guías sencillas para quienes no programan.**
 
-🌐 [Sitio web (en inglés)](https://potatohh.github.io/everyday-claude/) · 🗺️ [Tabla de países](../../README.md#countries) · ➕ [Añade tu país](../../ADD-YOUR-COUNTRY.md)
+🌐 [Sitio web (en inglés)](https://potatohh.github.io/everyday-claude/) · 🗺️ [Tabla de países](../../README.md#countries) · ➕ [Añade tu país](../../ADD-YOUR-COUNTRY.md) · 🗳️ [Vota: ¿qué país sigue?](https://github.com/Potatohh/everyday-claude/discussions/24)
 
 ## ¿Conoces el papeleo de tu país?
 

@@ -2,7 +2,7 @@
 
 > Bu, [Everyday Claude](../../README.md) projesinin Türkçe çevirisidir. Skill'ler İngilizce yazılmıştır ama sen Türkçe yazınca Claude Türkçe cevap verir.
 
-**Ülke ülke, gerçek hayattaki resmi işler için test edilmiş Claude skill'leri. Türkiye için dilekçe skill'i hazır, yanında kod bilmeyenler için sade Türkçe rehberler var.**
+**Ülke ülke, gerçek hayattaki resmi işler için test edilmiş Claude skill'leri. Türkiye için dilekçe, tüketici şikâyeti ve kiracı yazısı skill'leri hazır, yanında kod bilmeyenler için sade Türkçe rehberler var.**
 
 🌐 **[Web sitesi (Türkçe)](https://potatohh.github.io/everyday-claude/tr/)** · 🗺️ [Ülke tablosu](../../README.md#countries)
 
@@ -23,6 +23,8 @@ Nasıl yükleneceği: [rehber 8](rehberler/08-skill-uygulamada.md) (2 dakika, ü
 ## Yurt dışında mı yaşıyorsun?
 
 Almanya'da *Kündigung*, Hollanda'da belediye başvurusu, İngiltere'de council'a mektup… O ülkenin evrak işlerini zor yoldan öğrendiysen, bunu bir skill'e dönüştür, sonraki kişi ilk seferde doğru yapsın. Kanun maddelerini bilmen gerekmez: bildiklerini 15 dakikada anlat, kaynakları birlikte bulalım. Ya da skill'i yaklaşık bir saatte kendin yaz. Kod yok. Biz test ederiz, adın [ülke tablosuna](../../README.md#countries) yazılır. Adım adım: [ADD-YOUR-COUNTRY.md (İngilizce)](../../ADD-YOUR-COUNTRY.md). Takılırsan [Discussions](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a)'a Türkçe yaz.
+
+🗳️ **Sırada hangi ülke olsun?** [Ankette oy ver](https://github.com/Potatohh/everyday-claude/discussions/24) (ücretsiz GitHub hesabıyla tek tık); ülken listede yoksa yorum olarak yaz.
 
 > English: Turkish version of Everyday Claude: tested Claude skills for real-life paperwork, country by country, plus plain-language guides for non-programmers. Contributions welcome — see [KATKI.md](KATKI.md).
 
