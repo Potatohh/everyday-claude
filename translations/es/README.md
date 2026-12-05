@@ -69,6 +69,9 @@ El papeleo oficial es distinto en cada país. Estas skills siguen el formato de 
 | [germany-broadcast-fee](../../skills/germany-broadcast-fee/SKILL.md) | 🇩🇪 Alemania — cuota de radiodifusión (*Rundfunkbeitrag*): exención y cartas |
 | [us-tenant-letter](../../skills/us-tenant-letter/SKILL.md) | 🇺🇸 EE. UU. — devolución del depósito y reparaciones (inquilinos) |
 | [us-debt-credit-letter](../../skills/us-debt-credit-letter/SKILL.md) | 🇺🇸 EE. UU. — cobradores de deudas y errores en el informe de crédito |
+| [us-health-insurance-appeal](../../skills/us-health-insurance-appeal/SKILL.md) | 🇺🇸 EE. UU. — apelar una negativa del seguro médico |
+| [us-unemployment-appeal](../../skills/us-unemployment-appeal/SKILL.md) | 🇺🇸 EE. UU. — apelar la negativa del seguro de desempleo |
+| [us-billing-dispute](../../skills/us-billing-dispute/SKILL.md) | 🇺🇸 EE. UU. — disputar un cargo indebido en tarjeta o cuenta bancaria |
 
 ## Instala todas las skills en un paso
 

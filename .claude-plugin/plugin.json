@@ -1,7 +1,7 @@
 {
   "name": "everyday-skills",
   "description": "Tested Claude skills for real-life paperwork, country by country (official petitions, complaint letters), plus everyday writing skills for people who don't code",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "author": {
     "name": "everyday-claude contributors"
   },
@@ -30,6 +30,9 @@
     "./skills/germany-immigration-office",
     "./skills/germany-broadcast-fee",
     "./skills/us-tenant-letter",
-    "./skills/us-debt-credit-letter"
+    "./skills/us-debt-credit-letter",
+    "./skills/us-health-insurance-appeal",
+    "./skills/us-unemployment-appeal",
+    "./skills/us-billing-dispute"
   ]
 }

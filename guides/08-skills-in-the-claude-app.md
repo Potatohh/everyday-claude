@@ -22,6 +22,9 @@ Click a link below. A ZIP file downloads to your computer. **Don't unzip it:** y
 | germany-broadcast-fee | 🇩🇪 Germany: broadcast fee (GEZ) exemption and letters | [germany-broadcast-fee.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-broadcast-fee.zip) |
 | us-tenant-letter | 🇺🇸 US renters: security deposit back, repairs | [us-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-tenant-letter.zip) |
 | us-debt-credit-letter | 🇺🇸 US: debt collectors and credit report errors | [us-debt-credit-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-debt-credit-letter.zip) |
+| us-health-insurance-appeal | 🇺🇸 US: appealing a health insurance denial | [us-health-insurance-appeal.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-health-insurance-appeal.zip) |
+| us-unemployment-appeal | 🇺🇸 US: appealing an unemployment denial | [us-unemployment-appeal.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-unemployment-appeal.zip) |
+| us-billing-dispute | 🇺🇸 US: disputing card and bank charges | [us-billing-dispute.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-billing-dispute.zip) |
 
 ## 2. Turn on file creation (one time only)
 

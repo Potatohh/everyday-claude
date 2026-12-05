@@ -22,6 +22,9 @@ Aşağıdaki bağlantıya tıkla, bilgisayarına bir ZIP dosyası iner. **ZIP'i 
 | germany-broadcast-fee | 🇩🇪 Almanya: GEZ muafiyeti ve yazıları | [germany-broadcast-fee.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-broadcast-fee.zip) |
 | us-tenant-letter | 🇺🇸 ABD'deki kiracılar: depozito iadesi, tamir | [us-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-tenant-letter.zip) |
 | us-debt-credit-letter | 🇺🇸 ABD: borç tahsilatı ve kredi raporu hataları | [us-debt-credit-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-debt-credit-letter.zip) |
+| us-health-insurance-appeal | 🇺🇸 ABD: sağlık sigortası reddine itiraz | [us-health-insurance-appeal.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-health-insurance-appeal.zip) |
+| us-unemployment-appeal | 🇺🇸 ABD: işsizlik maaşı reddine itiraz | [us-unemployment-appeal.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-unemployment-appeal.zip) |
+| us-billing-dispute | 🇺🇸 ABD: kart ve banka çekimlerine itiraz | [us-billing-dispute.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-billing-dispute.zip) |
 
 ## 2. Dosya oluşturmayı aç (sadece bir kez)
 

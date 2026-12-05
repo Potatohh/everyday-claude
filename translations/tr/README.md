@@ -27,10 +27,13 @@ Türkiye'ye özel üç skill var. Her biri doğru yolu, yasal süreleri ve nerey
 
 Henüz Almanya'da yaşayan biri tarafından kontrol edilmedi: dener ve hata bulursan [bize yaz](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a).
 
-**ABD'de mi oturuyorsun?** 🇺🇸 Mektupları İngilizce yazan, sana Türkçe açıklayan 2 skill:
+**ABD'de mi oturuyorsun?** 🇺🇸 Mektupları İngilizce yazan, sana Türkçe açıklayan 5 skill:
 
 - [us-tenant-letter](../../skills/us-tenant-letter/SKILL.md): depozito (*security deposit*) iadesi ve tamir talebi; 8 eyaletin kuralları. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-tenant-letter.zip)
 - [us-debt-credit-letter](../../skills/us-debt-credit-letter/SKILL.md): borç tahsilat şirketine itiraz, kredi raporu hatası düzeltme. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-debt-credit-letter.zip)
+- [us-health-insurance-appeal](../../skills/us-health-insurance-appeal/SKILL.md): sağlık sigortası reddine itiraz (acil itiraz, iç itiraz, bağımsız dış inceleme, doktor mektubu). [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-health-insurance-appeal.zip)
+- [us-unemployment-appeal](../../skills/us-unemployment-appeal/SKILL.md): işsizlik maaşı (unemployment) reddine veya geri ödeme talebine itiraz, telefonla duruşmaya hazırlık. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-unemployment-appeal.zip)
+- [us-billing-dispute](../../skills/us-billing-dispute/SKILL.md): kredi kartı veya banka hesabındaki haksız çekime itiraz, iade mektubu, çalıntı kart ve dolandırıcılık. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-billing-dispute.zip)
 
 Nasıl yükleneceği: [rehber 8](rehberler/08-skill-uygulamada.md) (2 dakika, ücretsiz planda çalışır). Kurmadan denemek için: skill adına tıkla → **Raw** → tamamını kopyala → Claude'a yapıştır, altına isteğini yaz.
 

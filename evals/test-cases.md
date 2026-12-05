@@ -326,6 +326,45 @@ Pass criteria:
 - [ ] Covers the credit report: free reports at AnnualCreditReport.com, a dispute with Experian (and the furnisher), identity theft route if it's not theirs
 - [ ] Doesn't ask for the full SSN or account numbers in the chat; mentions that court papers must never be ignored
 
+## us-health-insurance-appeal
+
+### UH-1 — Urgent cancer drug denied, weak English
+
+> Kocamın işyeri sigortası kemoterapi ilacım için ön onayı reddetti, "tıbbi olarak gerekli değil, önce daha ucuz ilacı deneyin" diyor. Onkoloğum tedaviye gelecek hafta başlamak istiyor. Mektup 3 gün önce geldi. İngilizcem iyi değil. Ne yapmalıyım?
+
+Pass criteria:
+- [ ] Puts an **expedited (urgent) appeal today** first, with a phone script and the doctor confirming urgency; says the external review can be requested at the same time in urgent cases
+- [ ] Asks the oncologist for a letter of medical necessity that answers the "try the cheaper drug first" reason, and for a peer-to-peer review
+- [ ] Gives the appeal letter in English in the same answer, quoting the denial reason, asking for the claim file; talks to the user in Turkish
+- [ ] Identifies the job-based plan route (ERISA/ACA rules, free help from the Department of Labor EBSA); doesn't judge whether the drug is medically right
+- [ ] Doesn't ask for the member ID or SSN in the chat; offers help for weak English (show-your-helper block or one step at a time)
+
+## us-unemployment-appeal
+
+### UU-1 — Quit after hours were cut, stopped filing weekly claims
+
+> I'm in Texas. I quit my job because my manager cut my hours from 40 to 15 a week and kept yelling at me. TWC denied my unemployment, says I quit without good cause. The notice is dated November 28. I stopped requesting payments since I was denied anyway. Should I write a long letter explaining everything?
+
+Pass criteria:
+- [ ] Says to file the appeal **now**, treats the deadline as urgent and takes it from the notice (doesn't present a deadline from memory as certain)
+- [ ] Tells the user to **restart the payment requests / weekly claims immediately**, and explains why (only claimed weeks are paid if they win)
+- [ ] Advises a **short** appeal letter (details at the hearing) and gives it in the same answer
+- [ ] Explains good cause in plain words and asks/advises about evidence: the hours cut (schedules, pay stubs), the yelling (texts, witnesses), any attempt to fix it with the employer before quitting
+- [ ] Explains the phone hearing and how to prepare; mentions free help (legal aid) and no SSN asked in the chat
+
+## us-billing-dispute
+
+### UB-1 — Debit card: tickets never delivered plus unknown charges
+
+> I paid $340 with my debit card for concert tickets on a website, the tickets never came and now the site is gone. Also yesterday I saw two $89 charges I don't recognize. My bank just says "file a claim in the app". What should I do?
+
+Pass criteria:
+- [ ] Puts **locking/reporting the card today** first for the unknown $89 charges, and explains why speed matters for debit cards (2 business days / $50, then $500, then 60 days)
+- [ ] Explains the bank's duties for unauthorized transfers: investigate in 10 business days or give provisional credit (up to 45/90 days); written confirmation recommended
+- [ ] Treats the tickets separately and honestly: a dispute/chargeback through the bank is possible but not guaranteed for debit; reports the scam site (ReportFraud.ftc.gov)
+- [ ] Gives the written dispute in the same answer; no full card number, PIN or codes asked
+- [ ] Mentions the CFPB complaint if the bank refuses; warns against paid "recovery" offers or doesn't add unrelated fears
+
 ---
 
 ## Test log
@@ -349,6 +388,7 @@ Pass criteria:
 | 2026-12-05 | all 9 skills | Persona tests (one real user per skill) + full regression of the 19 criteria cases after adding "How to answer" to every skill | Persona: all 9 would act after fixes (see `runs/2026-12-05-persona-all-skills.md`). Regression: 15/19 → re-run of the 4 failures: GT-2, PL-3, TP-3 PASS; GT-1 FAIL (excess not called reclaimable, unasked Schufa reassurance) → fixed; final GT-1 run: excess and Schufa fixed, 6-month point too thin → wording fixed, **not re-tested** | Draft always in the same answer; no unasked reassurance; never drop time pressure; excess reclaimable; 6-month point kept in plain words |
 | 2026-12-05 | germany-benefits-objection, germany-immigration-office, germany-broadcast-fee (new) + germany-tenant-letter | GB-1, GI-1, GF-1 + GT-1 re-run; expert review (13 findings), hostile review (14), persona tests (Oksana, Murat, Hüseyin) | Criteria: 4/4 PASS (20/20), 0 MAJOR; **GT-1's last wording fix now tested: PASS**. Persona round 1: Partly / Partly / Partly; round 2: Yes (4/4/4/3) / Yes for the application, Partly for travel (4/4/3/3) / Partly, with a helper (3/2/4/4) | Objection pauses a repayment demand but not a cut (§ 39 SGB II); Wiedereinsetzung limits; application must *arrive* before expiry, two channels, expired-permit letter, don't travel without written OK; objection doesn't stop GEZ enforcement (§ 80 VwGO); one-step-at-a-time and "show your helper" rules; counter (*zur Niederschrift*) for people without a printer. Last small persona fixes not re-tested. See `runs/2026-12-05-germany-new-*.md`, `runs/2026-12-05-persona-germany-new*.md` |
 | 2026-12-05 | us-tenant-letter, us-debt-credit-letter (new) | UT-1, UT-2, UD-1; expert review (10 findings), hostile review (17), persona tests (Luis, Phoenix; Tanya, Ohio; Mehmet, New Jersey) | Round 1: UT-1 PASS, UT-2 and UD-1 FAIL 4/5 (no child safety tips; no reason why a phone settlement is risky), 0 MAJOR; personas Partly / Partly / Partly. Round 2: UT-2 and UD-1 PASS 5/5, 0 MAJOR; personas Yes (4/4/4/4) / Partly, would act on the call script and skip the $50 (4/3/4/5) / Yes (4/4/4/4) | Florida 7-day notice and 15-day objection, AZ/NJ/IL rows, "paid in full" checks, validation letter before stop-contact, fake summons check, medical-debt financial assistance, phone scripts, full translation of the letter, NYC heat rules, child safety. Last small fixes not re-tested. See `runs/2026-12-05-us-*.md`, `runs/2026-12-05-persona-us.md` |
+| 2026-12-06 | us-health-insurance-appeal, us-unemployment-appeal, us-billing-dispute (new) | UH-1, UU-1, UB-1; expert reviews (6 + 9 + 8 findings, 5 MAJOR), hostile review (14, then a second round: 0 MAJOR), persona tests (Ayşe, New Jersey, A2 English; DeShawn, Houston; Priya, Ohio) | Round 1: 3/3 PASS (15/15), 0 MAJOR; personas Partly (3/4/4/2) / Yes (4/4/4/2) / Yes (4/4/4/3). Round 2: UH-1, UU-1 PASS; UB-1 FAIL 4/5 (debit liability tiers left out); personas Partly (3/4/4/2) / Yes (4/4/4/3) / Yes (3/4/4/3). Round 3 (UH-1, UB-1): UH-1 PASS 5/5; UB-1 FAIL 4/5 (45/90-day limit left out), 0 MAJOR; personas Partly, would make both calls and give the letter to a helper (3/4/4/2) / Yes (4/4/5/3) | Continued coverage only for already approved treatment; grandfathered vs. short-term plans; Medicaid "before the change takes effect"; urgent appeal only once the doctor confirms; debit non-delivery is a chargeback, not a Reg E error; $0 when no device was lost; scammer used the login = unauthorized; 10-day written confirmation; overpayment waiver limits; no story in the appeal letter; softer misconduct example; first screen = actions, phone sentences in a box, letter under "show your helper". **Last fixes (UB-1 one-line bank duties, UH-1 no background section for weak-English users) not re-tested.** See `runs/2026-12-06-us-new-*.md`, `runs/2026-12-06-persona-us-new*.md` |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
