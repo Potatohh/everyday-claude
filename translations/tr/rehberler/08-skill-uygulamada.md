@@ -17,6 +17,11 @@ Aşağıdaki bağlantıya tıkla, bilgisayarına bir ZIP dosyası iner. **ZIP'i 
 | resume-builder | İlana uygun CV ve ön yazı | [resume-builder.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/resume-builder.zip) |
 | plain-language | Sözleşme, resmi yazı, tahlil sonucunu sade anlatır | [plain-language.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/plain-language.zip) |
 | meeting-notes | Dağınık notlar → kararlar, görevler, takip mesajı | [meeting-notes.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/meeting-notes.zip) |
+| germany-benefits-objection | 🇩🇪 Almanya: Jobcenter ve yardım kararlarına itiraz | [germany-benefits-objection.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-benefits-objection.zip) |
+| germany-immigration-office | 🇩🇪 Almanya: oturma izni bitiyor, Ausländerbehörde randevusu yok | [germany-immigration-office.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-immigration-office.zip) |
+| germany-broadcast-fee | 🇩🇪 Almanya: GEZ muafiyeti ve yazıları | [germany-broadcast-fee.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-broadcast-fee.zip) |
+| us-tenant-letter | 🇺🇸 ABD'deki kiracılar: depozito iadesi, tamir | [us-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-tenant-letter.zip) |
+| us-debt-credit-letter | 🇺🇸 ABD: borç tahsilatı ve kredi raporu hataları | [us-debt-credit-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-debt-credit-letter.zip) |
 
 ## 2. Dosya oluşturmayı aç (sadece bir kez)
 

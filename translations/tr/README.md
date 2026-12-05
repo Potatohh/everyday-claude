@@ -18,7 +18,19 @@ Türkiye'ye özel üç skill var. Her biri doğru yolu, yasal süreleri ve nerey
 | **Tüketici şikâyeti** | Bozuk ürün, kötü hizmet: satıcıya yazı, Tüketici Hakem Heyeti başvurusu, yıllık parasal sınır, itiraz süresi | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) |
 | **Kiracı yazısı** | Depozitoyu geri almak ya da tamir yaptırmak: yazılı talep, ihtarname, banka ve 3 ay kuralı, zorunlu arabuluculuk | [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) |
 
-**Almanya'da mı oturuyorsun?** 🇩🇪 [germany-tenant-letter](../../skills/germany-tenant-letter/SKILL.md): *Kaution* (depozito) iadesi ve tamir talebi (*Mängelanzeige*). Mektupları Almanca yazar, sana Türkçe açıklar. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip). Henüz Almanya'da yaşayan biri tarafından kontrol edilmedi: dener ve hata bulursan [bize yaz](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a).
+**Almanya'da mı oturuyorsun?** 🇩🇪 Mektupları Almanca yazan, sana Türkçe açıklayan 4 skill:
+
+- [germany-tenant-letter](../../skills/germany-tenant-letter/SKILL.md): *Kaution* (depozito) iadesi ve tamir talebi. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip)
+- [germany-benefits-objection](../../skills/germany-benefits-objection/SKILL.md): Jobcenter, Kindergeld, Elterngeld kararlarına itiraz (*Widerspruch*), 1 aylık süre. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-benefits-objection.zip)
+- [germany-immigration-office](../../skills/germany-immigration-office/SKILL.md): oturma izni bitiyor ama randevu yok; zamanında yazılı başvuru, *Fiktionsbescheinigung*. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-immigration-office.zip)
+- [germany-broadcast-fee](../../skills/germany-broadcast-fee/SKILL.md): GEZ (*Rundfunkbeitrag*) muafiyeti, 3 yıla kadar geriye; haciz yazısı gelince ne yapılır. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-broadcast-fee.zip)
+
+Henüz Almanya'da yaşayan biri tarafından kontrol edilmedi: dener ve hata bulursan [bize yaz](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a).
+
+**ABD'de mi oturuyorsun?** 🇺🇸 Mektupları İngilizce yazan, sana Türkçe açıklayan 2 skill:
+
+- [us-tenant-letter](../../skills/us-tenant-letter/SKILL.md): depozito (*security deposit*) iadesi ve tamir talebi; 8 eyaletin kuralları. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-tenant-letter.zip)
+- [us-debt-credit-letter](../../skills/us-debt-credit-letter/SKILL.md): borç tahsilat şirketine itiraz, kredi raporu hatası düzeltme. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-debt-credit-letter.zip)
 
 Nasıl yükleneceği: [rehber 8](rehberler/08-skill-uygulamada.md) (2 dakika, ücretsiz planda çalışır). Kurmadan denemek için: skill adına tıkla → **Raw** → tamamını kopyala → Claude'a yapıştır, altına isteğini yaz.
 

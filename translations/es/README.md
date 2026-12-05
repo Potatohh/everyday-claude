@@ -64,6 +64,11 @@ El papeleo oficial es distinto en cada país. Estas skills siguen el formato de 
 | [turkey-consumer-complaint](../../skills/turkey-consumer-complaint/SKILL.md) | 🇹🇷 Turquía — reclamaciones de consumo |
 | [turkey-tenant-letter](../../skills/turkey-tenant-letter/SKILL.md) | 🇹🇷 Turquía — fianza y reparaciones (inquilinos) |
 | [germany-tenant-letter](../../skills/germany-tenant-letter/SKILL.md) | 🇩🇪 Alemania — devolución de la fianza (*Mietkaution*) y reparaciones |
+| [germany-benefits-objection](../../skills/germany-benefits-objection/SKILL.md) | 🇩🇪 Alemania — recurso contra decisiones del Jobcenter y prestaciones (*Widerspruch*) |
+| [germany-immigration-office](../../skills/germany-immigration-office/SKILL.md) | 🇩🇪 Alemania — permiso de residencia a punto de vencer, sin cita (*Ausländerbehörde*) |
+| [germany-broadcast-fee](../../skills/germany-broadcast-fee/SKILL.md) | 🇩🇪 Alemania — cuota de radiodifusión (*Rundfunkbeitrag*): exención y cartas |
+| [us-tenant-letter](../../skills/us-tenant-letter/SKILL.md) | 🇺🇸 EE. UU. — devolución del depósito y reparaciones (inquilinos) |
+| [us-debt-credit-letter](../../skills/us-debt-credit-letter/SKILL.md) | 🇺🇸 EE. UU. — cobradores de deudas y errores en el informe de crédito |
 
 ## Instala todas las skills en un paso
 

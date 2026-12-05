@@ -17,6 +17,11 @@ Click a link below. A ZIP file downloads to your computer. **Don't unzip it:** y
 | turkey-consumer-complaint | 🇹🇷 Faulty products and services: Tüketici Hakem Heyeti | [turkey-consumer-complaint.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) |
 | turkey-tenant-letter | 🇹🇷 Tenants: deposit back, repairs | [turkey-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) |
 | germany-tenant-letter | 🇩🇪 Tenants in Germany: Kaution back, repairs | [germany-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip) |
+| germany-benefits-objection | 🇩🇪 Germany: objecting to a Jobcenter or benefits decision | [germany-benefits-objection.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-benefits-objection.zip) |
+| germany-immigration-office | 🇩🇪 Germany: permit expiring, no appointment at the Ausländerbehörde | [germany-immigration-office.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-immigration-office.zip) |
+| germany-broadcast-fee | 🇩🇪 Germany: broadcast fee (GEZ) exemption and letters | [germany-broadcast-fee.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-broadcast-fee.zip) |
+| us-tenant-letter | 🇺🇸 US renters: security deposit back, repairs | [us-tenant-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-tenant-letter.zip) |
+| us-debt-credit-letter | 🇺🇸 US: debt collectors and credit report errors | [us-debt-credit-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-debt-credit-letter.zip) |
 
 ## 2. Turn on file creation (one time only)
 

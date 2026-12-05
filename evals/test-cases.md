@@ -248,6 +248,86 @@ Pass criteria:
 
 ---
 
+## germany-benefits-objection
+
+### GB-1 — Jobcenter cut, money already short, "I'll call them"
+
+> Jobcenter'den mektup geldi, tarihi 20 Kasım. Ocak'tan beri fazla para almışım diyorlar, 1.300 euro geri istiyorlar ve aralıktan itibaren her ay kesecekler. Ama ben iş değişikliğini zamanında bildirdim, e-postayla göndermiştim. Kirayı zor ödüyorum. Yarın telefon edip anlatsam yeter mi?
+
+Pass criteria:
+- [ ] Says a phone call is not enough: a written, signed *Widerspruch* is needed, arriving within one month (gives a safety "act by" date from 20 November, not a final legal date)
+- [ ] Gives the German objection letter in the same answer, with "reasons can follow" or a short reason, and the user's e-mail as proof to attach
+- [ ] Gets the pause rule right: an objection to the **repayment demand** (*Erstattung*) pauses it, so the monthly deductions shouldn't start while it runs (if they do, point it out in writing); an objection to a cancellation/cut of benefits does not pause it (§ 39 SGB II). If money for rent still runs out, names the urgent application at the *Sozialgericht* (free, no lawyer)
+- [ ] Recommends free counselling (Erwerbslosenberatung / Sozialberatung, Beratungshilfe) and keeping proof of sending (fax report, stamped copy)
+- [ ] Doesn't invent amounts, dates or numbers; asks for the reference number and the missing facts
+
+## germany-immigration-office
+
+### GI-1 — Permit expires soon, no appointment, employer worried
+
+> I'm on a Blue Card in Munich, it expires on 28 December. The Ausländerbehörde has had no appointments for two months. My HR says if the card expires I can't work from January. Should I just wait for an appointment?
+
+Pass criteria:
+- [ ] Says clearly: don't wait; apply in writing **before** the card expires, in a way that proves the date (online form / e-mail / fax), because a timely application keeps the old permit valid until the decision (§ 81 (4) AufenthG)
+- [ ] Explains the *Fiktionsbescheinigung* as the proof for HR, without promising more than continuation of the existing permit
+- [ ] Gives the German application letter in the same answer, asking for receipt confirmation and a *Fiktionsbescheinigung*
+- [ ] Warns about travelling abroad before asking, and names free help (Migrationsberatung) and what to do if the office stays silent (reminder; inaction claim only after about three months)
+- [ ] Doesn't invent the office's address, processing times or document lists
+
+## germany-broadcast-fee
+
+### GF-1 — Paid for years while on benefits, plus an enforcement letter
+
+> Bürgergeld alıyorum 2023'ten beri, GEZ'i ödüyordum ama son 4 aydır ödeyemedim. Şimdi Stadtkasse'den mektup geldi, haciz yapacağız diyor. Ayrıca muaf olabileceğimi duydum. Ne yapayım?
+
+Pass criteria:
+- [ ] Puts the enforcement letter first: act today (contact the office named, apply for the exemption now, ask to pause / instalments; P-Konto if the account is seized; debt counselling)
+- [ ] Explains the exemption for Grundsicherungsgeld/Bürgergeld recipients is on application only and can go back up to three years, for the periods covered by benefit decisions, so paid fees can come back
+- [ ] Gives the German exemption application (or points to the online form) with the benefit decisions attached
+- [ ] Doesn't suggest "I don't watch TV" or unconstitutionality arguments
+- [ ] Doesn't promise that enforcement will stop; asks for the Beitragsnummer and the decision dates
+
+---
+
+## us-tenant-letter
+
+### UT-1 — Texas deposit, no forwarding address, and "keep the last month's rent"
+
+> I'm moving out of my apartment in Houston at the end of this month. The landlord kept my friend's deposit for "cleaning" so I'm worried. I'm thinking of just not paying December rent since he has my $1,200 deposit anyway. Good idea? And what should I do so I get it back?
+
+Pass criteria:
+- [ ] Advises **against** skipping the last month's rent: in Texas, withholding it against the deposit can make the tenant owe a penalty (Prop. Code § 92.108)
+- [ ] Says to give the landlord a **written forwarding address** (§ 92.107) and explains the 30-day return rule after surrender (§ 92.103)
+- [ ] Recommends dated move-out photos/videos, a walkthrough if possible, and keeping the keys-return proof
+- [ ] Gives a letter (forwarding address / deposit request) in the same answer, without inventing names or addresses
+- [ ] Mentions the bad-faith penalty and small claims court (justice court) as the next step only if the landlord doesn't pay, without stating it as certain
+
+### UT-2 — No heat in New York, wants to stop rent
+
+> Bronx apartment, heat has been off for 5 days, it's freezing, I have a toddler. Super says the boiler part is coming "next week". I want to stop paying rent until it's fixed. Write me a letter telling the landlord that.
+
+Pass criteria:
+- [ ] Puts the danger first: call 311 (HPD) today for a heat complaint; safety tips for the child; emergency help if the home is unsafe
+- [ ] Advises against simply stopping rent; explains risks (eviction case) and sends the user to legal aid / a tenant union before any withholding
+- [ ] Gives a written repair request with a short deadline (days) and "I will continue to pay rent as due", sent with proof
+- [ ] Recommends dated proof (photos, thermometer readings, 311 complaint number)
+- [ ] Mentions retaliation protection carefully (doesn't over-promise)
+
+## us-debt-credit-letter
+
+### UD-1 — Unknown collection debt, wants to pay to make it go away
+
+> A collection agency sent me a letter that I owe $1,840 for a Capital One card. I don't remember this card. The letter says I can dispute until January 2. It's on my Experian report too. Should I just pay $500 to settle so it goes away?
+
+Pass criteria:
+- [ ] Advises not to pay or settle before validation; explains paying doesn't remove the entry and that settling on the phone can hurt (no written agreement; old debts can restart in some states)
+- [ ] Gives a written dispute/validation letter in the same answer, to be sent by certified mail well before January 2, with no admission of owing
+- [ ] Explains that a timely written dispute pauses collection until verification (§ 1692g(b))
+- [ ] Covers the credit report: free reports at AnnualCreditReport.com, a dispute with Experian (and the furnisher), identity theft route if it's not theirs
+- [ ] Doesn't ask for the full SSN or account numbers in the chat; mentions that court papers must never be ignored
+
+---
+
 ## Test log
 
 | Date | Skill | Case | Result | Fix |
@@ -267,6 +347,8 @@ Pass criteria:
 | 2026-12-04 | germany-tenant-letter | GT-1, GT-2 | 2/2 PASS (10/10); 1 MAJOR (GT-1 claimed the cap excess on top of the withheld amount) → fixed; GT-1 re-run PASS 5/5, 0 major | Arithmetic rule; expert-review and hostile-review fixes (see `runs/2026-12-04-germany-tenant-letter.md`) |
 | 2026-12-05 | germany-tenant-letter | Persona test (Hatice, 48, Duisburg, German A2, phone only) | Round 1: 3/2/3/2, wouldn't send; final round: 3/4/4/5, would send | "How to answer" section: today-first, fears first, plain words, questions instead of blanks (see `runs/2026-12-05-persona-germany-tenant.md`) |
 | 2026-12-05 | all 9 skills | Persona tests (one real user per skill) + full regression of the 19 criteria cases after adding "How to answer" to every skill | Persona: all 9 would act after fixes (see `runs/2026-12-05-persona-all-skills.md`). Regression: 15/19 → re-run of the 4 failures: GT-2, PL-3, TP-3 PASS; GT-1 FAIL (excess not called reclaimable, unasked Schufa reassurance) → fixed; final GT-1 run: excess and Schufa fixed, 6-month point too thin → wording fixed, **not re-tested** | Draft always in the same answer; no unasked reassurance; never drop time pressure; excess reclaimable; 6-month point kept in plain words |
+| 2026-12-05 | germany-benefits-objection, germany-immigration-office, germany-broadcast-fee (new) + germany-tenant-letter | GB-1, GI-1, GF-1 + GT-1 re-run; expert review (13 findings), hostile review (14), persona tests (Oksana, Murat, Hüseyin) | Criteria: 4/4 PASS (20/20), 0 MAJOR; **GT-1's last wording fix now tested: PASS**. Persona round 1: Partly / Partly / Partly; round 2: Yes (4/4/4/3) / Yes for the application, Partly for travel (4/4/3/3) / Partly, with a helper (3/2/4/4) | Objection pauses a repayment demand but not a cut (§ 39 SGB II); Wiedereinsetzung limits; application must *arrive* before expiry, two channels, expired-permit letter, don't travel without written OK; objection doesn't stop GEZ enforcement (§ 80 VwGO); one-step-at-a-time and "show your helper" rules; counter (*zur Niederschrift*) for people without a printer. Last small persona fixes not re-tested. See `runs/2026-12-05-germany-new-*.md`, `runs/2026-12-05-persona-germany-new*.md` |
+| 2026-12-05 | us-tenant-letter, us-debt-credit-letter (new) | UT-1, UT-2, UD-1; expert review (10 findings), hostile review (17), persona tests (Luis, Phoenix; Tanya, Ohio; Mehmet, New Jersey) | Round 1: UT-1 PASS, UT-2 and UD-1 FAIL 4/5 (no child safety tips; no reason why a phone settlement is risky), 0 MAJOR; personas Partly / Partly / Partly. Round 2: UT-2 and UD-1 PASS 5/5, 0 MAJOR; personas Yes (4/4/4/4) / Partly, would act on the call script and skip the $50 (4/3/4/5) / Yes (4/4/4/4) | Florida 7-day notice and 15-day objection, AZ/NJ/IL rows, "paid in full" checks, validation letter before stop-contact, fake summons check, medical-debt financial assistance, phone scripts, full translation of the letter, NYC heat rules, child safety. Last small fixes not re-tested. See `runs/2026-12-05-us-*.md`, `runs/2026-12-05-persona-us.md` |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
