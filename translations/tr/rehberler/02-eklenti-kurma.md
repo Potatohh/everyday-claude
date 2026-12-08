@@ -21,27 +21,26 @@ Claude Code'a şunu yaz:
 
 Açılan menüden pazar yerlerine göz atabilir, eklenti kurabilir veya kaldırabilirsin.
 
-Belirli bir eklentiyi doğrudan kurmak için:
-
-```
-/plugin install superpowers@claude-plugins-official
-```
-
-Topluluk pazar yerinden kurmak için önce pazar yerini ekle, sonra eklentiyi kur:
+Belirli bir eklentiyi kurmak için önce pazar yerini bir kez ekle, sonra eklentiyi adıyla kur (`eklenti-adı@pazar-yeri-adı`). Örneğin bu projenin kendi eklentisi (mektup, e-posta ve evrak işleri için skill'ler ekler):
 
 ```
 /plugin marketplace add Potatohh/everyday-claude
 /plugin install everyday-skills@everyday-skills
 ```
 
+Resmî pazar yeri zaten ekli olduğu için oradaki eklentilerde sadece ikinci satır yeter: `/plugin install EKLENTI_ADI@claude-plugins-official` (`EKLENTI_ADI` yerine eklentinin gerçek adını yaz). Her eklenti aynı şekilde kurulur.
+
 ### 2. Terminalden
 
 Aynı işlemler terminalde `claude plugin` komutuyla da yapılır:
 
 ```
+claude plugin marketplace add Potatohh/everyday-claude
+claude plugin install everyday-skills@everyday-skills
 claude plugin list
-claude plugin install superpowers@claude-plugins-official
 ```
+
+Son satır, kurulu eklentilerini listeler.
 
 ## Hangi eklentileri kurmalıyım?
 

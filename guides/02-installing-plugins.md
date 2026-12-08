@@ -21,27 +21,26 @@ Type:
 
 A menu opens where you can browse marketplaces and install or remove plugins.
 
-To install a specific plugin directly:
-
-```
-/plugin install superpowers@claude-plugins-official
-```
-
-To install from a community marketplace, add the marketplace first, then install the plugin:
+To install a specific plugin, add its marketplace once, then install the plugin by name (`plugin-name@marketplace-name`). For example, this project's own plugin, which adds skills for letters, emails and paperwork:
 
 ```
 /plugin marketplace add Potatohh/everyday-claude
 /plugin install everyday-skills@everyday-skills
 ```
 
+The official marketplace is already added, so for its plugins you only need the second line: `/plugin install PLUGIN_NAME@claude-plugins-official` (replace `PLUGIN_NAME` with the plugin's real name). Every plugin installs the same way.
+
 ### 2. From a terminal
 
 The same actions work with the `claude plugin` command:
 
 ```
+claude plugin marketplace add Potatohh/everyday-claude
+claude plugin install everyday-skills@everyday-skills
 claude plugin list
-claude plugin install superpowers@claude-plugins-official
 ```
+
+The last line shows which plugins you have installed.
 
 ## Which plugins should I install?
 
