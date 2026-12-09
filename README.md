@@ -139,6 +139,7 @@ Smaller ways to help (5–30 minutes): add your country's row to the formal-lett
 Thank you to everyone who has improved this project:
 
 - [@gardemia-desing](https://github.com/gardemia-desing): Spanish translation of the README
+- [@Ryuto-dev](https://github.com/Ryuto-dev): Japanese translation of the README
 
 *Your name goes here when your first pull request is merged.*
 

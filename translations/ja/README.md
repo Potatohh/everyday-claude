@@ -143,6 +143,7 @@
 このプロジェクトを改善してくれた皆さん、ありがとうございます：
 
 - [@gardemia-desing](https://github.com/gardemia-desing): README のスペイン語訳
+- [@Ryuto-dev](https://github.com/Ryuto-dev): README の日本語訳
 
 *最初のプルリクエストがマージされると、ここにあなたの名前が載ります。*
 
