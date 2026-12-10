@@ -36,9 +36,9 @@ Screen looks different from these steps, or stuck? That's fine: GitHub changes i
 
 ## Translate the guides
 
-Translations live in `translations/<language-code>/` — see [Turkish](translations/tr/README.md) for an example.
+Translations live in `translations/<language-code>/` — see [Spanish](translations/es/README.md) for an example.
 
-1. Create a folder with your language's [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), e.g. `translations/es/`.
+1. Create a folder with your language's [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), e.g. `translations/es/`. Add a region only when it matters, e.g. `pt-br`, `zh-cn`.
 2. Translate `README.md` first, then the guides, one pull request per file or a few files at a time.
 3. Add your language to the "Translations" line at the top of the main README.
 

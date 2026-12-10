@@ -41,11 +41,18 @@ Start small: translating only the README is a complete first contribution.
 - [ ] Portuguese — Brazil (`translations/pt-br/`) ([#2](https://github.com/Potatohh/everyday-claude/issues/2))
 - [ ] German (`translations/de/`) ([#3](https://github.com/Potatohh/everyday-claude/issues/3))
 - [ ] French (`translations/fr/`) ([#4](https://github.com/Potatohh/everyday-claude/issues/4))
-- [ ] Hindi (`translations/hi/`)
 - [ ] Indonesian (`translations/id/`) ([#14](https://github.com/Potatohh/everyday-claude/issues/14), README)
-- [ ] Japanese (`translations/ja/`) ([#13](https://github.com/Potatohh/everyday-claude/issues/13), README)
+- [ ] Japanese (`translations/ja/`): README done ([#13](https://github.com/Potatohh/everyday-claude/issues/13), by @Ryuto-dev), the guides still need translating
 - [ ] Italian (`translations/it/`) ([#12](https://github.com/Potatohh/everyday-claude/issues/12), README)
-- [ ] Arabic (`translations/ar/`)
+- [ ] Korean (`translations/ko/`) ([#32](https://github.com/Potatohh/everyday-claude/issues/32), README)
+- [ ] Chinese, Simplified (`translations/zh-cn/`) ([#33](https://github.com/Potatohh/everyday-claude/issues/33), README)
+- [ ] Vietnamese (`translations/vi/`) ([#34](https://github.com/Potatohh/everyday-claude/issues/34), README)
+- [ ] Polish (`translations/pl/`) ([#35](https://github.com/Potatohh/everyday-claude/issues/35), README)
+- [ ] Hindi (`translations/hi/`) ([#36](https://github.com/Potatohh/everyday-claude/issues/36), README)
+- [ ] Arabic (`translations/ar/`) ([#37](https://github.com/Potatohh/everyday-claude/issues/37), README)
+- [ ] Russian (`translations/ru/`) ([#38](https://github.com/Potatohh/everyday-claude/issues/38), README)
+- [ ] Ukrainian (`translations/uk/`) ([#39](https://github.com/Potatohh/everyday-claude/issues/39), README)
+- [ ] Dutch (`translations/nl/`) ([#40](https://github.com/Potatohh/everyday-claude/issues/40), README)
 - [ ] Proofread the Turkish guides (`translations/tr/`) and report anything that sounds unnatural
 
 ## New guides
