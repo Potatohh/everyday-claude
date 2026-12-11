@@ -6,6 +6,8 @@ Complaint letters, official petitions, contract cancellations, information reque
 
 🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🗳️ [Vote: which country next?](https://github.com/Potatohh/everyday-claude/discussions/24) · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · [日本語](translations/ja/README.md)
 
+➕ **Speak another language?** [Translate this README](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue%20is%3Aopen%20label%3Atranslation%20no%3Aassignee): about 30 minutes in your browser, no coding, and your name goes in the [Contributors](#contributors) list.
+
 <p align="center"><img src="docs/img/demo.svg" width="760" alt="A user types a messy request about a leaking dishwasher; with the Turkish consumer-complaint skill, Claude names the right office, the user's right and the next steps, and drafts the notice without inventing anything."></p>
 
 ---
@@ -128,7 +130,7 @@ Plain-English guides for people who don't code. Start with **[Start here](guides
 
 **The most useful thing you can add is your country.** [Add your country](ADD-YOUR-COUNTRY.md): share what you know in 15 minutes or write the skill in about an hour, no coding, tested by us before merging, and your name in the table above.
 
-Smaller ways to help (5–30 minutes): add your country's row to the formal-letter [country notes](https://github.com/Potatohh/everyday-claude/issues/15), translate the README, fix a typo, or share how you use Claude in [USE-CASES.md](USE-CASES.md). All tasks: [TASKS.md](TASKS.md) · How to contribute from your browser: [CONTRIBUTING.md](CONTRIBUTING.md).
+Smaller ways to help (5–30 minutes): add your country's row to the formal-letter [country notes](https://github.com/Potatohh/everyday-claude/issues/15), [translate the README](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue%20is%3Aopen%20label%3Atranslation%20no%3Aassignee), fix a typo, or share how you use Claude in [USE-CASES.md](USE-CASES.md). All tasks: [TASKS.md](TASKS.md) · How to contribute from your browser: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **First time on GitHub?** [Your first pull request in 5 minutes](CONTRIBUTING.md#your-first-pull-request-in-5-minutes-browser-only), straight from your browser.
 
