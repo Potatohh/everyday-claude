@@ -4,7 +4,7 @@
 
 Complaint letters, official petitions, contract cancellations, information requests. Each skill teaches Claude how one piece of paperwork is done **in a specific country**: the right format, the right office, the deadlines that matter. Download it, add it to Claude, and ask in your own words. No coding.
 
-🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🗳️ [Vote: which country next?](https://github.com/Potatohh/everyday-claude/discussions/24) · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · [日本語](translations/ja/README.md)
+🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🗳️ [Vote: which country next?](https://github.com/Potatohh/everyday-claude/discussions/24) · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · [日本語](translations/ja/README.md) · [Українська](translations/uk/README.md)
 
 <p align="center"><img src="docs/img/demo.svg" width="760" alt="A user types a messy request about a leaking dishwasher; with the Turkish consumer-complaint skill, Claude names the right office, the user's right and the next steps, and drafts the notice without inventing anything."></p>
 
