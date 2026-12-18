@@ -201,6 +201,7 @@
 - [@gardemia-desing](https://github.com/gardemia-desing): README-র স্প্যানিশ অনুবাদ
 - [@Ryuto-dev](https://github.com/Ryuto-dev): README-র জাপানি অনুবাদ
 - [@alinnagraj1](https://github.com/alinnagraj1): শব্দকোষে "Issue" এন্ট্রি
+- [@XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R): README-এর বাংলা অনুবাদ
 
 *আপনার প্রথম পুল রিকোয়েস্ট মার্জ হলে এখানে আপনার নাম থাকবে।*
 
