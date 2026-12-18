@@ -199,6 +199,7 @@ Thank you to everyone who has improved this project:
 - [@Ryuto-dev](https://github.com/Ryuto-dev): Japanese translation of the README
 - [@alinnagraj1](https://github.com/alinnagraj1): "Issue" entry in the glossary
 - [@XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R): Bengali translation of the README
+- [@panosandreou1](https://github.com/panosandreou1): Greek translation of the README
 
 *Your name goes here when your first pull request is merged.*
 
