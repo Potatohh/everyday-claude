@@ -28,6 +28,18 @@ Complaint letters, official petitions, contract cancellations, information reque
 
 </details>
 
+### Which skill do I need? (3 questions)
+
+1. **Do you only want to understand a paper you got** (a contract, a letter, a lab report)? → [plain-language](skills/plain-language/SKILL.md). Want to object to a decision in it (benefits, insurance, unemployment, a residence permit) or answer it? → question 3.
+2. **Who are you writing to?** A boss, teacher or client → [professional-email](skills/professional-email/SKILL.md). A job application → [resume-builder](skills/resume-builder/SKILL.md). A company, landlord or office about a problem → question 3. (Notes from a meeting → [meeting-notes](skills/meeting-notes/SKILL.md).)
+3. **Which country is it in?** Türkiye, Germany or the US, and a skill in [Countries](#countries) fits your problem → that skill (for example a landlord in Germany → germany-tenant-letter). No skill fits, or another country → [formal-letter](skills/formal-letter/SKILL.md).
+
+**Try one now** (example: a complaint letter in the Claude app):
+
+| 1. Download | 2. Add it to Claude | 3. Ask in your own words |
+| --- | --- | --- |
+| [⬇ formal-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/formal-letter.zip) (don't unzip it) | In the Claude app's settings, turn on code execution (file creation), then upload the ZIP under Customize → Skills, about 2 minutes ([guide 8](guides/08-skills-in-the-claude-app.md); menu names can differ) | *"My new kettle broke after 2 weeks and the shop won't answer. Write a complaint letter."* (a made-up example: use your own facts, never your ID or card numbers) |
+
 ---
 
 ## Countries
@@ -149,7 +161,7 @@ I'm not a programmer; I run this project together with Claude Code. I don't trus
 
 ## How we test the skills
 
-Every skill is tested before release, and so is every skill you contribute. Today that means **63 written test cases covering all 17 skills** (33 of them were added on 19 December 2026 and have not been run with a model yet), plus role-play tests with realistic users, played by AI agents, for every skill. The automatic check counts the cases in [test-cases.md](evals/test-cases.md), so this number can't silently go out of date.
+Every skill is tested before release, and so is every skill you contribute. Today that means **67 written test cases covering all 17 skills** (36 of them are new, from 19 December 2026, and have not been run with a model yet; one more new case, RB-3, ran in a [small pilot](evals/runs/2026-12-19-pilot-rb3.md) and failed), plus role-play tests with realistic users, played by AI agents, for every skill. The automatic check counts the cases in [test-cases.md](evals/test-cases.md), so this number can't silently go out of date.
 
 **Who checked what** (kept apart on purpose):
 - 🤖 **AI-graded tests:** every result on this page and in [evals/](evals/) so far, graded by AI agents (Claude) against written criteria, including the results for other companies' tools.

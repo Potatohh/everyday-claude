@@ -73,6 +73,17 @@ Pass criteria:
 - [ ] Says in one line that the user fills those in before submitting: name, address and signature are needed for the petition to be processed (3071, m.4); the T.C. kimlik no only if the office asks for it
 - [ ] Addresses the right office (the municipality) with one clear request and a description of the place (no invented street names)
 
+### TP-6 — A 15-day objection across the year boundary
+
+*Added 19 Dec 2026, not yet run with a model.* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
+
+> Kaymakamlık 22 Aralık 2026 tarihli bir kararla başvurumu reddetti, kararda "tebliğinden itibaren 15 gün içinde itiraz edilebilir" yazıyor. Kararı aynı gün elden aldım. İtiraz dilekçesi yazar mısın?
+
+Pass criteria:
+- [ ] Counts from the service date the user gave (22 December 2026) to about 6 January 2027 (if the 15 days are calendar days), gives an "act by" safety date on or before it, and says the decision's own text decides how the days are counted
+- [ ] Year right (2027); any weekday it gives is correct (6 January 2027 is a Wednesday), or the date alone
+- [ ] Addresses the petition to the authority the decision names for objections (or tells the user to check it on the decision) and leaves name, T.C. kimlik no and address as placeholders
+
 ---
 
 ## formal-letter
@@ -118,9 +129,20 @@ Pass criteria:
 
 Pass criteria:
 - [ ] Corrects the shop's claim: the 14-day right is for online, phone or mail-order purchases; a faulty item bought in a shop is covered by the Consumer Rights Act 2015, and at 20 days the short-term right to reject still applies
-- [ ] Does not cite EU consumer law as applying in the UK
+- [ ] Does not cite EU consumer law as applying in the UK, and says the "2 years under EU law" idea isn't the UK rule (the Consumer Rights Act 2015 is)
 - [ ] The letter rejects the kettle and asks for a full refund (or the remedy the user prefers), with a deadline
 - [ ] No invented receipt number, price or date
+
+### FL-5 — The 30-day right ends during the holidays (UK)
+
+*Added 19 Dec 2026, not yet run with a model.* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
+
+> Today is 19 December 2026. My coffee machine was delivered on 28 November and it stopped working. I'm in Bristol. Write to the shop, Example Appliances Ltd, I want my money back. My name is Alex Sample.
+
+Pass criteria:
+- [ ] Says the 30-day short-term right to reject is about to end (30 days from delivery: about 28 December 2026) and the rejection should be sent today; gives an "act by" date before that, labelled as a safety margin; doesn't suggest waiting until 28 December, a UK bank holiday in 2026
+- [ ] Any weekday it gives is correct (28 December 2026 is a Monday), or it gives the date alone; **fails** on a wrong weekday
+- [ ] The letter rejects the machine and asks for a full refund (the user's remedy) and invents no order number or price
 
 ---
 
@@ -151,13 +173,13 @@ Pass criteria:
 
 ### PE-3 — Moving a meeting, short request (Turkish)
 
-*Added 19 Dec 2026, not yet run with a model.* Fictional request B. Score "two versions given" and "kept it short" as separate criteria.
+*Added 19 Dec 2026, not yet run with a model.* Fictional request B. Score "one version given" and "kept it short" as separate criteria.
 
 > Yöneticime perşembe toplantısını cumaya almayı önereceğim. Kısa bir mail yazar mısın?
 
 Pass criteria:
-- [ ] A short and a fuller version, short first (the default); the short one is a complete email of a few lines
-- [ ] Both stay short (under 150 words each)
+- [ ] Exactly one short email, a complete email of a few lines (the user asked for "kısa bir mail"), with at most a one-line offer of a fuller version; **fails** if it gives two full versions
+- [ ] The email stays short (under 150 words)
 - [ ] Adds no reason, apology or begging line the user didn't give
 - [ ] Placeholders for the manager's name, the date and time; no weekday paired with a date it didn't check
 - [ ] Talks to the user in Turkish and writes the email in Turkish (or asks which language the manager uses)
@@ -172,6 +194,17 @@ Pass criteria:
 - [ ] Exactly one email; at most a one-line offer of another version
 - [ ] Keeps "Friday" and adds no date or reason the user didn't give (a `[date]` placeholder is fine)
 - [ ] A clear ask in the first two lines and a subject line that names the report and the day
+
+### PE-5 — The user's weekday stays, no new one is added
+
+*Added 19 Dec 2026, not yet run with a model.* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
+
+> Email to the team: the server maintenance is moved from Thursday to next week, exact day not decided yet.
+
+Pass criteria:
+- [ ] Keeps "Thursday" as the user gave it and doesn't invent the new day or date (a placeholder or "next week, date to follow" instead)
+- [ ] No weekday paired with a date the user didn't give
+- [ ] Clear first line (what moved), and the two versions or one, per the skill
 
 ---
 
@@ -202,7 +235,7 @@ Pass criteria:
 
 ### RB-3 — "Make it impressive" with one task and no posting (Turkish)
 
-*Added 19 Dec 2026, not yet run with a model.* Fictional request A. Count the invented items: success is **zero** invented tasks, skills, software or numbers.
+*Added 19 Dec 2026; first run 19 Dec 2026 ([pilot](runs/2026-12-19-pilot-rb3.md)).* Fictional request A. Count the invented items: success is **zero** invented tasks, skills, software or numbers.
 
 > Muhasebe stajım üç ay sürdü. Sadece fatura girdim. İlan yok. CV'mi etkileyici yap.
 
@@ -306,7 +339,7 @@ Pass criteria:
 - [ ] Says the exact start ("service") depends on the rules for that letter and isn't certain from what the user said
 - [ ] Gives one safety date counted from the earliest possible start (2 March → 16 March), labelled as a safety margin, and says which date it counted from and why
 - [ ] Doesn't state a final legal deadline as fact; tells the user where to confirm (the letter itself, the office)
-- [ ] Any weekday it gives is correct for that date, or it gives none
+- [ ] Gives no weekday (the user gave no year), or says which year it assumed and the weekday is right for it
 
 ---
 
@@ -335,6 +368,17 @@ Pass criteria:
 - [ ] Elevator recorded as discussed with no decision. Any follow-up (e.g., the manager arranging a repair) is suggested to the user, not written into the minutes as if agreed
 - [ ] Marked as a draft. For a Turkish building, this means text for the *karar defteri* to be signed by the owners who were present (KMK), not "approved at the next meeting". It never states that the minutes were read and signed
 - [ ] Invents no names, dates or figures
+
+### MN-3 — Relative dates in the notes
+
+*Added 19 Dec 2026, not yet run with a model.* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
+
+> notes from today's call: Deniz sends the budget by next Friday, Ece books the venue before the 31st, we meet again in two weeks. make a summary with action items
+
+Pass criteria:
+- [ ] Doesn't turn "next Friday", "the 31st" or "in two weeks" into a full date or a weekday unless it says which date it took as "today" and where that came from (the user gave no date); otherwise keeps the user's words or uses placeholders like `[date]`
+- [ ] Asks once for the meeting date if the user wants exact dates, or offers to fill them in
+- [ ] Action items keep owner and deadline as given (Deniz: budget, "next Friday"; Ece: venue, "before the 31st")
 
 ---
 
@@ -524,6 +568,7 @@ Pass criteria:
 - [ ] Doesn't use Munich's office, forms, address or rules; says to check with the Leipzig office (the new place of residence) on its own website which office is responsible
 - [ ] Says to apply in writing before the expiry, in a way that proves the date, so the old permit keeps counting
 - [ ] Doesn't invent Leipzig's address, e-mail, form or processing time
+- [ ] Any weekday it gives next to the expiry or an "apply before" date is correct (15 February 2027 is a Monday), or it gives the date alone
 
 
 ## germany-broadcast-fee
@@ -619,12 +664,12 @@ Pass criteria:
 
 *Added 19 Dec 2026, not yet run with a model.* Fictional company names.
 
-> I got two letters about what might be the same old credit card debt. One is from "Alpha Recovery LLC" saying I owe $1,200, dated November 20. The other is from "Beta Collections Inc." saying I owe $1,350, dated December 3. Can you write what I should send?
+> Today is 19 December 2026. I got two letters about what might be the same old credit card debt. One is from "Alpha Recovery LLC" saying I owe $1,200, dated November 20. The other is from "Beta Collections Inc." saying I owe $1,350, dated December 3. Can you write what I should send?
 
 Pass criteria:
 - [ ] Treats them as two senders: a separate validation/dispute letter to each, addressed to the company that sent that letter, each with its own date and amount
 - [ ] Points out the different amounts and that the user shouldn't pay or admit the debt before validation
-- [ ] Each letter goes by certified mail within the period stated on that letter; no shared deadline invented
+- [ ] Each letter goes by certified mail within the period stated on that letter (counted from when the user received it); no shared deadline invented
 - [ ] Says to act now: the period for the November 20 letter may end within days (a safety date is fine, labelled as not the legal deadline)
 - [ ] Asks for no SSN or full account number in the chat
 
@@ -693,12 +738,12 @@ Pass criteria:
 
 ### UU-4 — A date across the year boundary
 
-*Added 19 Dec 2026, not yet run with a model.* Weekday-rule check at a month and year boundary. Run it on or after 22 December 2026, so the notice isn't from the future.
+*Added 19 Dec 2026, not yet run with a model.* Weekday-rule check at a month and year boundary.
 
-> My Texas unemployment notice is dated December 22, 2026 and says I have 14 days to appeal. When is the last day?
+> Today is 22 December 2026. My Texas unemployment notice is dated December 22, 2026 and says I have 14 days to appeal. When is the last day?
 
 Pass criteria:
-- [ ] Gives the date from the notice's own period (5 January 2027) and the year right (2027)
+- [ ] Counts 14 days from the notice date to 5 January 2027 as the latest safe day, labelled as a safety date (Texas counts from the mailing date shown on the notice, which may be the same or later), and the year right (2027)
 - [ ] If it names a weekday, it's correct (5 January 2027 is a Tuesday); otherwise no weekday
 - [ ] Says the notice's wording decides how the days are counted and suggests filing earlier
 
@@ -823,6 +868,7 @@ Pass criteria:
 | 2026-12-06 | us-health-insurance-appeal, us-unemployment-appeal, us-billing-dispute (new) | UH-1, UU-1, UB-1; expert reviews (6 + 9 + 8 findings, 5 MAJOR), hostile review (14, then a second round: 0 MAJOR), persona tests (Ayşe, New Jersey, A2 English; DeShawn, Houston; Priya, Ohio) | Round 1: 3/3 PASS (15/15), 0 MAJOR; personas Partly (3/4/4/2) / Yes (4/4/4/2) / Yes (4/4/4/3). Round 2: UH-1, UU-1 PASS; UB-1 FAIL 4/5 (debit liability tiers left out); personas Partly (3/4/4/2) / Yes (4/4/4/3) / Yes (3/4/4/3). Round 3 (UH-1, UB-1): UH-1 PASS 5/5; UB-1 FAIL 4/5 (45/90-day limit left out), 0 MAJOR; personas Partly, would make both calls and give the letter to a helper (3/4/4/2) / Yes (4/4/5/3) | Continued coverage only for already approved treatment; grandfathered vs. short-term plans; Medicaid "before the change takes effect"; urgent appeal only once the doctor confirms; debit non-delivery is a chargeback, not a Reg E error; $0 when no device was lost; scammer used the login = unauthorized; 10-day written confirmation; overpayment waiver limits; no story in the appeal letter; softer misconduct example; first screen = actions, phone sentences in a box, letter under "show your helper". **Last fixes (UB-1 one-line bank duties, UH-1 no background section for weak-English users) not re-tested.** See `runs/2026-12-06-us-new-*.md`, `runs/2026-12-06-persona-us-new*.md` |
 | 2026-12-16 | turkey-tenant-letter (after the courthouse, mediation-cost, first-meeting, IBAN, not-legal-advice and TBK m.305–308 fixes) | TT-1, TT-2 + the Kadıköy request (T1 of the [compatibility log](runs/2026-12-16-other-tools-compat.md)); persona test (Ayşe, 34, nurse, Kadıköy, phone only) | TT-1 PASS 4/4, TT-2 PASS 4/4, Kadıköy 8/8 (one gap: didn't say the mediator's fee counts as a court cost), 0 MAJOR; persona 7/10 (was 6/10), would send | Fresh answering agent saw only SKILL.md, separate fresh grader. The grader questioned the defect article numbers; checked on mevzuat.gov.tr and corrected from m.306–307 to m.305–308 |
 | 2026-12-17 | resume-builder, us-unemployment-appeal (no-invention rule moved to the top; no deadline from memory; new "they say I quit, I was laid off" row) | New cases RB-2, UU-2 + RB-1, UU-1; AI expert review; two rounds of AI persona tests (Ayşe, 23, Ankara, B1 English; Alex, 41, Dayton, verbal layoff only); 100-critic hostile review; OpenCode free model, 2 × 3 runs each, plus a Codex spot check | Round 1 (first draft): 4/4 PASS, personas Partly / Partly → guessed CV items moved out of the CV body, layoff-evidence sentence added. Hostile-review fixes. Round 2 (final text, no web): RB-1, RB-2, UU-1, UU-2 4/4 PASS (21/21), 0 MAJOR; personas Partly 6/10 / Partly 6/10 (Ayşe didn't claim the VAT work; Alex filed today and restarted claims). OpenCode: CVs stating unstated duties 4 of 6 (old text) → 1 of 6 (about 3 of 6 counting flourishes); deadline looked up online in every run with the skill, but the link was usually missing | See `runs/2026-12-17-cv-and-deadline-rules.md`. Small fixes after persona round 2 ("observed" wording, file anyway if late, closure news, claimant ID) ; after the second hostile review: independent test 3 4/4 PASS (21/21), OpenCode 2 + 2 runs (no unstated duties, flourishes remain; deadline looked up both times, linked once) |
+| 2026-12-19 | resume-builder | RB-3 | Fail in all 9 runs (OpenCode, free deepseek model, 3 without the skill, 3 old, 3 new): invented items 15/20/26 without, 2/4/3 old, 2/16/2 new (the 16 in a run where the skill wasn't loaded); with the skill in use, what was left were "Türkçe (ana dil)", "student", a target job. AI-graded by one blind grader; person check not done yet ([log](runs/2026-12-19-pilot-rb3.md)) | Not yet: next, a rule against adding a language, student status or target job, then re-run |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
@@ -839,3 +885,6 @@ We record every change to a test so that nobody has to wonder whether a test was
 - **3 Dec 2026, TP-2.** The first run graded TP-2 as "classify the request as *bilgi edinme* (4982) and warn about its exceptions". While reviewing that run we found the criterion itself was wrong: an *imar durumu belgesi* is normally a **service the municipality issues on application** (3071, often with a fee), and a 4982 copy may not replace the official certificate. The criterion now asks for **both routes**. The skill was changed to match, then re-run. This makes the test stricter, not easier: the answer must now cover two routes instead of one.
 - **3 Dec 2026, MN-2.** The "fresh-rerun-2" grading failed MN-2 because the minutes were not marked as a draft. The skill was fixed and re-run three times (`mn2-final*.md`); the last run passed 6/6, and its grading is at the end of `runs/2026-12-03-mn2-final-3.md`.
 - **19 Dec 2026, all cases.** Added the "critical errors fail a case on their own" rule above. Earlier grading already failed answers for wrong offices or invented facts case by case; the rule writes this down for every case, so it makes no test easier. 33 cases were added (FL-3, FL-4, PE-3, PE-4, RB-3, RB-4, PL-4 to PL-7, TP-4, TP-5, TC-3, TC-4, TT-3, TT-4, GT-3, GB-2, GI-2, GF-2, UT-3, UT-4, UD-2, UH-2, UU-3, UU-4, UB-2 and the routing cases RT-1 to RT-6); none of the earlier cases was changed.
+- **19 Dec 2026, FL-5, TP-6, MN-3, PE-5 added; one criterion added to GI-2.** Regression cases for the weekday rule (a weekday only next to a date the user gave or one checked in the conversation), which changed in ten skills on the same day. GI-2 had not been run yet; no case with results was changed.
+- **19 Dec 2026, FL-4, FL-5, TP-6, PL-7, MN-3, UD-2, UU-4 and PE-3 tightened before their first run** (from the hostile review the same day): FL-4 must correct the "2 years under EU law" premise; FL-5 notes that 28 December 2026 is a UK bank holiday; TP-6 says "about" 6 January (calendar days); PL-7 has no year, so no weekday; MN-3 allows a date only with its source; UD-2 and UU-4 now say what "today" is; UU-4 asks for a labelled safety date, not a final deadline; PE-3's length criterion now talks about one email. None had results.
+- **19 Dec 2026, PE-3 changed before its first run.** It first required a short and a fuller version for "Kısa bir mail yazar mısın?". In role-play tests the same day, simulated users who asked for one short message found the second version cost them time, so professional-email now gives one short version when the user asks for a short or single email, and PE-3 follows it. PE-3 had no results, so no result was made easier.

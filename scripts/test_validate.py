@@ -9,6 +9,7 @@ that the unbroken copy passes, so a check that rejects good files is caught
 too.
 """
 
+import hashlib
 import json
 import os
 import re
@@ -22,6 +23,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 IGNORE = shutil.ignore_patterns(".git", "_drafts", "__pycache__", "dist")
+
+
+
+def must_sub(pattern, repl, text, count=0, flags=0):
+    """re.sub that fails if nothing changed, so a test can't pass by editing nothing."""
+    new = re.sub(pattern, repl, text, count=count, flags=flags)
+    if new == text:
+        raise AssertionError(f"pattern no longer matches, the test would check nothing: {pattern}")
+    return new
 
 
 class Copy:
@@ -101,7 +111,7 @@ class ValidateTests(unittest.TestCase):
 
     def test_leading_zero_case_id_fails(self):
         self.copy.edit("evals/test-cases.md", "### TP-2 — ", "### TP-02 — ")
-        self.assertFails("TP")
+        self.assertFails("heading '### TP-02 — ")
 
     def test_link_to_existing_heading_passes(self):
         self.copy.edit("guides/00-start-here.md", "\n", "\nSee [tests](../README.md#how-we-test-the-skills) "
@@ -177,41 +187,41 @@ class ValidateTests(unittest.TestCase):
     # --- 5. README states the wrong number of cases ------------------------
     def test_readme_count_wrong(self):
         text = self.copy.read("README.md")
-        self.copy.write("README.md", re.sub(r"\*\*\d+ written test cases", "**999 written test cases", text))
+        self.copy.write("README.md", must_sub(r"\*\*\d+ written test cases", "**999 written test cases", text))
         self.assertFails("README.md: says 999 written test cases")
 
     def test_readme_count_sentence_removed(self):
         text = self.copy.read("README.md")
-        self.copy.write("README.md", re.sub(r"\*\*\d+ written test cases covering all \d+ skills\*\*", "some test cases", text))
+        self.copy.write("README.md", must_sub(r"\*\*\d+ written test cases covering all \d+ skills\*\*", "some test cases", text))
         self.assertFails("the sentence '**N written test cases covering all M skills**' is missing")
 
     def test_readme_not_run_count_wrong(self):
         text = self.copy.read("README.md")
-        self.copy.write("README.md", re.sub(r"\((\d+) of them were added", "(1 of them were added", text, count=1))
+        self.copy.write("README.md", must_sub(r"(\*\*\d+ written test cases covering all \d+ skills\*\* \()\d+( of them)", r"\g<1>1\2", text, count=1))
         self.assertFails("cases have not been run, evals/test-cases.md marks")
 
     # --- YAML front matter parsed by hand ----------------------------------
     def test_quoted_description_with_colon_passes(self):
         text = self.copy.read("skills/meeting-notes/SKILL.md")
-        new = re.sub(r"^description: (.*)$",
+        new = must_sub(r"^description: (.*)$",
                      lambda m: 'description: "Note: ' + m.group(1).replace('"', "'") + '"', text, count=1, flags=re.M)
         self.copy.write("skills/meeting-notes/SKILL.md", new)
         self.assertPasses()
 
     def test_unquoted_colon_fails(self):
         text = self.copy.read("skills/meeting-notes/SKILL.md")
-        self.copy.write("skills/meeting-notes/SKILL.md", re.sub(r"^description: ", "description: Note: ", text, count=1, flags=re.M))
+        self.copy.write("skills/meeting-notes/SKILL.md", must_sub(r"^description: ", "description: Note: ", text, count=1, flags=re.M))
         self.assertFails("the description contains ': ' or ' #'")
 
     def test_unclosed_quote_fails(self):
         text = self.copy.read("skills/meeting-notes/SKILL.md")
-        self.copy.write("skills/meeting-notes/SKILL.md", re.sub(r"^description: ", 'description: "', text, count=1, flags=re.M))
+        self.copy.write("skills/meeting-notes/SKILL.md", must_sub(r"^description: ", 'description: "', text, count=1, flags=re.M))
         self.assertFails("opens a quote it doesn't close")
 
     def test_block_description_fails(self):
         text = self.copy.read("skills/meeting-notes/SKILL.md")
         self.copy.write("skills/meeting-notes/SKILL.md",
-                        re.sub(r"^description: .*$", "description: >\n  Turns notes into a summary.", text, count=1, flags=re.M))
+                        must_sub(r"^description: .*$", "description: >\n  Turns notes into a summary.", text, count=1, flags=re.M))
         self.assertFails("write the description on one line")
 
     def test_missing_front_matter_end(self):
@@ -288,10 +298,32 @@ class SkillRuleTests(unittest.TestCase):
                                     f"{skill}: rule /{pattern}/ is not in the first {FIRST_LINES} lines")
 
 
+class WeekdayRuleTests(unittest.TestCase):
+    """A wrong weekday next to a date made users doubt the whole date (Claude app,
+    Kiro and Goose runs, 16-17 Dec 2026). No skill may ask for a weekday by default;
+    every skill with a "[date]" safety-date template says when a weekday may be added.
+    Model behaviour is tested by FL-5, TP-6, MN-3, PE-5, PL-7 and UU-4."""
+
+    def test_no_default_weekday_and_the_rule_is_next_to_the_template(self):
+        for f in sorted((ROOT / "skills").glob("*/SKILL.md")):
+            text = f.read_text(encoding="utf-8")
+            name = f.parent.name
+            with self.subTest(skill=name):
+                self.assertNotRegex(text, r"\[(weekday|day of the week|day name)", f"{name}: a template asks for a weekday")
+                self.assertNotRegex(text, r"include the day of the week", name)
+                # every skill that gives a safety date says when a weekday may be added
+                if re.search(r"\[date\]|safety date|\"act by\"|\"send by\"", text):
+                    self.assertRegex(text, r"weekday only if you checked it|without a weekday unless you have checked",
+                                     f"{name}: gives a safety date but has no weekday rule")
+
+
 class PackageTests(unittest.TestCase):
     def run_package(self, *args):
-        return subprocess.run([sys.executable, str(ROOT / "scripts" / "package.py"), *args],
-                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        result = subprocess.run([sys.executable, str(ROOT / "scripts" / "package.py"), *args],
+                                cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        if args[0] == "build":
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return result
 
     def test_build_is_reproducible_and_matches_source(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -302,6 +334,42 @@ class PackageTests(unittest.TestCase):
             result = self.run_package("compare", "--ref", "HEAD", "--zips", str(a))
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("0 text equal, bytes differ", result.stdout)
+
+    def test_sha256sums_match_the_zips_and_catch_a_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "zips"
+            self.run_package("build", "--ref", "HEAD", "--out", str(out))
+            raw = (out / "SHA256SUMS.txt").read_bytes()
+            self.assertNotIn(b"\r", raw, "SHA256SUMS.txt must use LF on every computer")
+            lines = raw.decode("utf-8").splitlines()
+            self.assertEqual(len(lines), len(skill_names()))
+            for line in lines:  # the format sha256sum -c expects
+                digest, name = line.split("  ")
+                self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest)
+            ok = self.run_package("verify", "--zips", str(out))
+            self.assertEqual(ok.returncode, 0, ok.stdout)
+            # Upper-case hex is valid (sha256sum accepts it); a second line for one ZIP is not.
+            sums = out / "SHA256SUMS.txt"
+            upper = "".join(d.upper() + "  " + n + "\n" for d, n in (l.split("  ") for l in lines))
+            sums.write_bytes(upper.encode("utf-8"))
+            self.assertEqual(self.run_package("verify", "--zips", str(out)).returncode, 0)
+            sums.write_bytes(("0" * 64 + "  formal-letter.zip\n").encode("utf-8") + raw)
+            dup = self.run_package("verify", "--zips", str(out))
+            self.assertEqual(dup.returncode, 1, dup.stdout)
+            self.assertIn("formal-letter.zip: listed more than once", dup.stdout)
+            sums.write_bytes(raw)
+            # One changed byte, one missing file, one unlisted file: each must fail.
+            target = out / "meeting-notes.zip"
+            data = bytearray(target.read_bytes())
+            data[-1] ^= 1
+            target.write_bytes(bytes(data))
+            (out / "plain-language.zip").unlink()
+            (out / "extra.zip").write_bytes(b"x")
+            bad = self.run_package("verify", "--zips", str(out))
+            self.assertEqual(bad.returncode, 1, bad.stdout)
+            self.assertIn("meeting-notes.zip: CHECKSUM DIFFERS", bad.stdout)
+            self.assertIn("plain-language.zip: listed but missing", bad.stdout)
+            self.assertIn("extra.zip: not listed in SHA256SUMS.txt", bad.stdout)
 
     def test_compare_separates_line_endings_from_text_changes(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -387,6 +455,50 @@ def guide_blocks(lang):
         raise AssertionError(f"guide 11: expected 4 {lang} blocks, the first downloading main.zip; "
                              f"found {len(blocks)}. Update InstallGuideTests if the guide changed on purpose.")
     return dict(zip(["download", "all", "one", "move"], blocks))
+
+
+class CommunityHealthTests(unittest.TestCase):
+    """scripts/community_health.py on made-up API data (no network)."""
+
+    def test_definitions(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:
+            import community_health as ch
+        finally:
+            sys.path.pop(0)
+        from datetime import datetime, timezone
+        u = lambda login, kind="User": {"login": login, "type": kind}
+        pulls = [
+            {"number": 1, "merged_at": "2026-11-01T10:00:00Z", "user": u("old-friend")},   # before the window
+            {"number": 2, "merged_at": "2026-12-10T10:00:00Z", "user": u("old-friend")},   # returning
+            {"number": 3, "merged_at": "2026-12-11T10:00:00Z", "user": u("newcomer")},     # first-time
+            {"number": 4, "merged_at": "2026-12-12T10:00:00Z", "user": u("newcomer")},     # repeat
+            {"number": 5, "merged_at": "2026-12-13T10:00:00Z", "user": u("Potatohh")},     # maintainer
+            {"number": 6, "merged_at": "2026-12-14T10:00:00Z", "user": u("dependabot[bot]", "Bot")},
+            {"number": 7, "merged_at": None, "user": u("closed-unmerged")},
+            {"number": 8, "merged_at": "2027-03-05T10:00:00Z", "user": u("later")},        # after the window
+            {"number": 9, "merged_at": "2026-12-15T10:00:00Z", "user": u("ghost")},        # deleted account
+            {"number": 10, "merged_at": "2026-12-16T10:00:00Z", "user": u("side-branch"),
+             "base": {"ref": "draft-work"}},                                                # not the default branch
+        ]
+        issues = [
+            {"created_at": "2026-12-05T00:00:00Z", "closed_at": "2026-12-06T00:00:00Z", "state_reason": "completed", "user": u("reader")},
+            {"created_at": "2026-12-07T00:00:00Z", "closed_at": "2026-12-08T00:00:00Z", "state_reason": "not_planned", "user": u("reader")},
+            {"created_at": "2026-12-09T00:00:00Z", "closed_at": None, "state_reason": None, "user": u("reader")},
+            {"created_at": "2026-12-09T00:00:00Z", "closed_at": None, "pull_request": {}, "user": u("reader")},  # a PR, not an issue
+            {"created_at": "2026-12-10T00:00:00Z", "closed_at": None, "user": u("Potatohh")},  # the maintainer's own
+        ]
+        since = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        until = datetime(2027, 3, 3, tzinfo=timezone.utc)
+        m = ch.measure(pulls, issues, since, until)
+        self.assertEqual(m["merged_prs"], 3)
+        self.assertEqual(m["contributors"], ["newcomer", "old-friend"])
+        self.assertEqual(m["first_time"], ["newcomer"])
+        self.assertEqual(m["returning"], ["old-friend"])
+        self.assertEqual(m["repeat_in_window"], ["newcomer"])
+        self.assertEqual((m["corrections_opened"], m["corrections_fixed"], m["corrections_not_planned"]), (3, 1, 1))
+        self.assertEqual(m["contributors_12_months"], 2)
+        self.assertIn("| Distinct external contributors | 2 | @newcomer, @old-friend |", ch.report(m))
 
 
 class ZipServer:

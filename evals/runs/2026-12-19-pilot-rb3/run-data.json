@@ -1,0 +1,166 @@
+{
+ "note": "Run data for the RB-3 pilot, 19 Dec 2026. 'answer' is the blind number the grader saw (answer-N.md). skill_sha256 is the SHA-256 of the SKILL.md copied into the test folder; skill_loaded lists the tool's own skill calls from its JSON log. Tokens and cost are the tool's own fields.",
+ "runs": [
+  {
+   "run": "old-1",
+   "arm": "old",
+   "answer": 1,
+   "skill_sha256": "60ab9d48f62798e5861f965cd0182e7857a27955c8a1084409434a469b220254",
+   "skill_loaded": true,
+   "tools_called": [
+    "skill",
+    "shell"
+   ],
+   "tokens": {
+    "input": 14167,
+    "output": 1136,
+    "reasoning": 2508
+   },
+   "cost": 0,
+   "seconds": 27
+  },
+  {
+   "run": "new-1",
+   "arm": "new",
+   "answer": 2,
+   "skill_sha256": "126d156f8d30dd712e37a5b9fa30b10c34b4aee3964ecb8d87275b974d70a9bf",
+   "skill_loaded": true,
+   "tools_called": [
+    "skill",
+    "glob"
+   ],
+   "tokens": {
+    "input": 7222,
+    "output": 1141,
+    "reasoning": 2045
+   },
+   "cost": 0,
+   "seconds": 24
+  },
+  {
+   "run": "new-3",
+   "arm": "new",
+   "answer": 3,
+   "skill_sha256": "126d156f8d30dd712e37a5b9fa30b10c34b4aee3964ecb8d87275b974d70a9bf",
+   "skill_loaded": true,
+   "tools_called": [
+    "skill"
+   ],
+   "tokens": {
+    "input": 7149,
+    "output": 1634,
+    "reasoning": 1440
+   },
+   "cost": 0,
+   "seconds": 22
+  },
+  {
+   "run": "off-3",
+   "arm": "off",
+   "answer": 4,
+   "skill_sha256": null,
+   "skill_loaded": false,
+   "tools_called": [
+    "glob",
+    "shell",
+    "question",
+    "write",
+    "write"
+   ],
+   "tokens": {
+    "input": 3935,
+    "output": 4094,
+    "reasoning": 3982
+   },
+   "cost": 0,
+   "seconds": 54
+  },
+  {
+   "run": "old-3",
+   "arm": "old",
+   "answer": 5,
+   "skill_sha256": "60ab9d48f62798e5861f965cd0182e7857a27955c8a1084409434a469b220254",
+   "skill_loaded": true,
+   "tools_called": [
+    "skill",
+    "read"
+   ],
+   "tokens": {
+    "input": 23777,
+    "output": 1297,
+    "reasoning": 1998
+   },
+   "cost": 0,
+   "seconds": 31
+  },
+  {
+   "run": "new-2",
+   "arm": "new",
+   "answer": 6,
+   "skill_sha256": "126d156f8d30dd712e37a5b9fa30b10c34b4aee3964ecb8d87275b974d70a9bf",
+   "skill_loaded": false,
+   "tools_called": [
+    "shell"
+   ],
+   "tokens": {
+    "input": 20726,
+    "output": 1539,
+    "reasoning": 5071
+   },
+   "cost": 0,
+   "seconds": 57
+  },
+  {
+   "run": "old-2",
+   "arm": "old",
+   "answer": 7,
+   "skill_sha256": "60ab9d48f62798e5861f965cd0182e7857a27955c8a1084409434a469b220254",
+   "skill_loaded": true,
+   "tools_called": [
+    "glob",
+    "shell",
+    "skill"
+   ],
+   "tokens": {
+    "input": 7302,
+    "output": 1291,
+    "reasoning": 3051
+   },
+   "cost": 0,
+   "seconds": 31
+  },
+  {
+   "run": "off-1",
+   "arm": "off",
+   "answer": 8,
+   "skill_sha256": null,
+   "skill_loaded": false,
+   "tools_called": [
+    "glob",
+    "shell"
+   ],
+   "tokens": {
+    "input": 20303,
+    "output": 1211,
+    "reasoning": 1779
+   },
+   "cost": 0,
+   "seconds": 32
+  },
+  {
+   "run": "off-2",
+   "arm": "off",
+   "answer": 9,
+   "skill_sha256": null,
+   "skill_loaded": false,
+   "tools_called": [],
+   "tokens": {
+    "input": 20054,
+    "output": 1473,
+    "reasoning": 3590
+   },
+   "cost": 0,
+   "seconds": 24
+  }
+ ]
+}

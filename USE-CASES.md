@@ -35,9 +35,11 @@ Three kinds of evidence, kept apart on purpose. Last updated 19 December 2026.
 
 | Kind | What there is | What it can't tell us |
 | --- | --- | --- |
-| 🤖 **Made-up tests, graded by AI** | All results so far: [63 written cases](evals/test-cases.md) (33 not yet run), AI agents playing users, and tests in [Claude and 11 other AI tools](README.md#use-with-other-ai-tools) (verified in 9 of them) | Whether real people get a draft they can use |
+| 🤖 **Made-up tests, graded by AI** | All results so far: [67 written cases](evals/test-cases.md) (36 not yet run), AI agents playing users, and tests in [Claude and 13 other AI tools](README.md#use-with-other-ai-tools) (verified in 9 of them) | Whether real people get a draft they can use |
 | 👥 **Reports from real users** | None confirmed yet | — |
 | ⚖️ **Checks by local experts** | None yet ([help](REVIEWING.md)) | — |
+
+**Contributors over time** are counted by hand every three months with `python scripts/community_health.py` (merged pull requests, first-time, returning and repeat contributors, `correction` issues fixed). The first full window runs from 3 December 2026 to 3 March 2027; until then there is no three-month figure to report.
 
 **Downloads are not users.** On 19 December 2026 the files in all [releases](https://github.com/Potatohh/everyday-claude/releases) had been downloaded 286 times. That counts files, not people: one person can download several skills or the same one twice, automated tools download too, and 17 of those downloads were our own check of the v0.13.0 files that day. We don't report downloads as users.
 
@@ -47,7 +49,7 @@ Used a skill for something real? Fill in the [usage report](https://github.com/P
 
 ### Small tasks for volunteers (no coding)
 
-Each task uses made-up material only. Report the result in a new issue (blank issue is fine; start the title with the task's name); we count every report, including "I got stuck".
+Each task uses made-up material only. Report the result in a new issue (blank issue is fine; start the title with the task's name); we count every report, including "I got stuck". Issues are public: describe what the screen said in your own words, and never paste a real letter, a name, an address or an account screen.
 
 | Task | Time | What you do | Done when |
 | --- | --- | --- | --- |

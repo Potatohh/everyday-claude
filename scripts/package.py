@@ -5,6 +5,7 @@ No packages needed (Python 3.9+ and git). Run from the repo root:
     python scripts/package.py versions --ref HEAD
     python scripts/package.py build    --ref v0.13.0 --out dist
     python scripts/package.py compare  --ref v0.13.0 --zips path/to/downloaded/zips
+    python scripts/package.py verify   --zips dist
 
 versions: checks that plugin.json, marketplace.json and the newest CHANGELOG
          heading at <ref> name the same version, and, if <ref> is a tag like
@@ -12,11 +13,17 @@ versions: checks that plugin.json, marketplace.json and the newest CHANGELOG
 build:   one ZIP per skill folder at <ref>, made from the committed files (git
          blobs, so line endings are the repository's LF, whatever your
          computer uses), with fixed timestamps and file order. The same <ref>
-         always gives byte-identical ZIPs. Also writes SHA256SUMS.txt.
+         gives byte-identical ZIPs (checked with the same Python and zlib;
+         another zlib version may compress differently, so compare's text
+         check is the one to trust across computers). Also writes
+         SHA256SUMS.txt.
 compare: for each ZIP, checks the file list against the skill folder at
          <ref>, then each file twice: raw bytes (identical?) and text with
          line endings normalised (same words?). A ZIP that differs only in
          CRLF/LF is reported as "text equal, bytes differ", not as equal.
+verify:  checks every ZIP in a folder against the SHA256SUMS.txt in it
+         (listed but missing, changed, not listed, or listed twice).
+         Stricter than `sha256sum -c`, which only checks the listed files.
 """
 
 import argparse
@@ -95,9 +102,50 @@ def build(ref, out):
         data = buf.getvalue()
         (out / f"{skill}.zip").write_bytes(data)
         sums.append(f"{hashlib.sha256(data).hexdigest()}  {skill}.zip")
-    (out / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
+    # write_bytes, not write_text: text mode would turn \n into \r\n on Windows,
+    # and the file would no longer be the same on every computer.
+    (out / "SHA256SUMS.txt").write_bytes(("\n".join(sums) + "\n").encode("utf-8"))
     print(f"Built {len(sums)} ZIPs for version {version} from {ref} in {out}")
     print("\n".join(sums))
+
+
+def verify(zips_dir):
+    """Check every ZIP in zips_dir against zips_dir/SHA256SUMS.txt: changed,
+    missing, unlisted or twice-listed ZIPs are problems (stricter than
+    `sha256sum -c`, which ignores unlisted files). Returns the exit code."""
+    zips_dir = Path(zips_dir)
+    sums_file = zips_dir / "SHA256SUMS.txt"
+    if not sums_file.is_file():
+        print(f"{sums_file}: not found")
+        return 1
+    expected, problems = {}, []
+    for n, line in enumerate(sums_file.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        match = re.fullmatch(r"([0-9a-fA-F]{64}) [ *]([^/\\]+\.zip)", line.strip())
+        if not match:
+            problems.append(f"SHA256SUMS.txt line {n}: not '<64 hex digits>  <name>.zip'")
+            continue
+        name, digest = match.group(2), match.group(1).lower()
+        if name in expected:
+            problems.append(f"{name}: listed more than once in SHA256SUMS.txt")
+            continue
+        expected[name] = digest
+    for name, digest in sorted(expected.items()):
+        path = zips_dir / name
+        if not path.is_file():
+            problems.append(f"{name}: listed but missing")
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            problems.append(f"{name}: CHECKSUM DIFFERS (the file was changed or damaged)")
+        else:
+            print(f"{name}: OK")
+    for path in sorted(zips_dir.glob("*.zip")):
+        if path.name not in expected:
+            problems.append(f"{path.name}: not listed in SHA256SUMS.txt")
+    for p in problems:
+        print(p)
+    print(f"\n{len(expected)} listed, {len(problems)} problem(s).")
+    return 1 if problems or not expected else 0
 
 
 def normalise(data):
@@ -165,11 +213,15 @@ def main():
     c.add_argument("--zips", required=True)
     v = sub.add_parser("versions")
     v.add_argument("--ref", default="HEAD")
+    s = sub.add_parser("verify")
+    s.add_argument("--zips", required=True)
     args = parser.parse_args()
     if args.command == "build":
         build(args.ref, args.out)
     elif args.command == "compare":
         sys.exit(compare(args.ref, args.zips))
+    elif args.command == "verify":
+        sys.exit(verify(args.zips))
     else:
         print(f"All versions match: {check_versions(args.ref)}")
 

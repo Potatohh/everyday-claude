@@ -85,7 +85,7 @@ When you check one of these, update its row in your pull request.
 
 1. Open the skill's `SKILL.md` and click the pencil icon (✏️). GitHub will ask you to fork the repository: that's normal.
 2. Correct anything that is wrong, if you like. Otherwise leave the text as it is.
-3. At the end of the file, replace the **"Not yet reviewed…"** sentence with one line, for example:
+3. At the end of the file, replace only the bold **"Not yet reviewed…"** sentence (keep "Skill written by…" and the rest of the line), for example:
    `Reviewed by @your-name (tenant attorney, California), December 2026: California sections checked.`
 4. Click **Commit changes… → Propose changes → Create pull request.** In the description, list what you checked and anything you weren't sure about.
 

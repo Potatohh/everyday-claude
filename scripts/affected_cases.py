@@ -55,9 +55,10 @@ def default_base():
 
 
 def changed_files(base):
-    files = set(git("diff", "--name-only", base).stdout.split())
-    files |= set(git("ls-files", "--others", "--exclude-standard").stdout.split())
-    return sorted(files)
+    # -z: names with spaces or non-ASCII letters (translations) come through unquoted
+    files = set(git("diff", "--name-only", "--no-renames", "-z", base).stdout.split("\0"))
+    files |= set(git("ls-files", "--others", "--exclude-standard", "-z").stdout.split("\0"))
+    return sorted(f for f in files if f)
 
 
 def changed_lines(base, path):
@@ -66,7 +67,7 @@ def changed_lines(base, path):
         return [l for l in (ROOT / path).read_text(encoding="utf-8").splitlines()]
     diff = git("diff", "-U0", base, "--", path).stdout
     return [l[1:] for l in diff.splitlines()
-            if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+            if l[:1] in ("+", "-") and not l.startswith(("+++ ", "--- "))]
 
 
 def case_blocks(text):

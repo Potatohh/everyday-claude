@@ -6,12 +6,16 @@ The skill ZIP links in the README always point to the latest release.
 ## Unreleased (in `main`, not in a release yet)
 
 - **Skills:** the rules that AI tools most often skipped in our tests now sit near the top of five skills:
-  - professional-email: give a short and a fuller version, unless the user asks for one;
+  - professional-email: give a short and a fuller version, but only the short one when the user asks for one email or a short one;
   - resume-builder: ask for the job posting once, never add anything the user didn't say;
   - formal-letter: lead with the remedy the user chose;
   - plain-language: open with "In one sentence:", and list only numbers that are in the document;
   - turkey-tenant-letter: WhatsApp is easy to send but weak proof; ask for the monthly rent before checking the three months' rent cap.
-- **Tests:** 63 written test cases (were 30; the README said 28). 33 are new and haven't been run with a model yet, among them 6 routing cases (does the right skill, or none, get picked?). New [pilot plan](evals/pilot-plan.md) for the next model run, and `scripts/affected_cases.py`, which lists the cases a change touches.
+- **Tests:** 67 written test cases (were 30; the README said 28). 37 are new, among them 6 routing cases (does the right skill, or none, get picked?); 36 haven't been run with a model yet. RB-3 ran first, in a 9-answer [pilot](evals/runs/2026-12-19-pilot-rb3.md) (one free model, 3 runs per arm, AI-graded): all 9 answers failed. The runs that used the skill had fewer invented items (2–4 per answer) than those without it (15–26); one run had the skill installed but never loaded it (16). New [pilot plan](evals/pilot-plan.md) for the next model run, and `scripts/affected_cases.py`, which lists the cases a change touches.
+- **Weekdays:** ten skills no longer ask for a weekday next to a safety date ("act by [date]"), and every skill that gives a safety date (16 of 17) now says a weekday is added only if it was checked in the conversation, or the user gave it. Wrong weekdays (e.g. "Monday 22nd" for a Tuesday) were the most common date slip in our tool tests. The three Turkish skills now move a safety date that falls on a weekend or holiday to the working day before, as the German ones already did. The legal counting rules didn't change.
+- **Contributing and privacy:** CONTRIBUTING explains how to add a test case and what to do when a check finds nothing to change; TASKS has 10-minute checks; the correction form, USE-CASES and SECURITY.md warn against posting real documents or personal details, and say what to do if it happened.
+- **resume-builder:** a placeholder never carries a claim (`[what you did there]`, not "Created [materials]"), and an end date the user didn't give is `[end date]`, not "Present".
+- **Start here:** the README opens with three questions that lead to the right skill without knowing its name, and one example (download, add, first request) side by side.
 - **README:** the tool table has a "Tested version · model" column and, for each verified tool, how closely the answers followed the skill (AI-graded); a "Who checked what" list keeps AI tests, real users and experts apart; the demo picture has a text version.
 - **Checks:** `scripts/validate.py` now also checks:
   - test-case numbering and the README counts;
@@ -19,7 +23,7 @@ The skill ZIP links in the README always point to the latest release.
   - the changelog version;
   - real user folders and e-mail addresses.
 
-  `scripts/test_validate.py` breaks a copy of the repo on purpose to prove each check works. It also runs guide 11's install, update and remove commands in a temporary folder. `scripts/package.py` builds the release ZIPs the same way every time and compares them with a release.
+  `scripts/test_validate.py` breaks a copy of the repo on purpose to prove each check works. It also runs guide 11's install, update and remove commands in a temporary folder. `scripts/package.py` builds the release ZIPs the same way every time (with a `SHA256SUMS.txt` that now has the same bytes on Windows too), checks ZIPs against it (`verify`), and compares them with a release. `scripts/community_health.py` counts merged pull requests, first-time, returning and repeat contributors, and fixed corrections for any three-month window (read-only).
 - **Guide 11:** the PowerShell name check is now case-sensitive, like the Mac/Linux one: `Resume-Builder` used to pass and move the `resume-builder` folder. New notes on installing a fixed version, and on keeping your own changes when you update.
 - **Weekly link check:** sites that refuse the robot (403, 429) are listed as "couldn't check automatically" instead of counted as working, and the check updates its open issue instead of opening a new one.
 - **Trust:** a [register of claims that change over time](REVIEWING.md#claims-that-change-over-time), a 10-minute one-claim check, a [usage report form](https://github.com/Potatohh/everyday-claude/issues/new?template=usage-report.yml), and [what we know about real use](USE-CASES.md#what-we-know-about-real-use) (so far no confirmed real-user or expert report).

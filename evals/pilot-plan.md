@@ -1,6 +1,6 @@
-# Pilot plan: does a skill change the answer? (prepared, not run)
+# Pilot plan: does a skill change the answer?
 
-**Status, 19 December 2026:** this plan is written, **nothing in it has been run**. Running it needs the maintainer's written go-ahead for the cost estimate (section 8) and access to the tools and models named below. Results go into a new file in [runs/](runs/) and a row in the [test log](test-cases.md#test-log); this file stays the protocol.
+**Status, 19 December 2026:** a 9-answer version of the pilot (request A: 3 without the skill, 3 with the old and 3 with the new skill) ran the same day, with the maintainer's go-ahead: [results](runs/2026-12-19-pilot-rb3.md). Every answer failed RB-3, so the 36-answer run below has not started. Running it needs the maintainer's written go-ahead for the cost estimate (section 8) and access to the tools and models named below. Results go into a new file in [runs/](runs/) and a row in the [test log](test-cases.md#test-log); this file stays the protocol.
 
 It extends the [Texas before/after test](runs/2026-12-15-before-after-ut1.md) (one case, one run each) to the CV, e-mail and Turkish tenant skills, with repeats, a record sheet and grading decided before anyone sees an answer.
 
@@ -21,14 +21,14 @@ Only made-up data: no real names, documents or numbers.
 | ID | Case | Request (paste exactly) | What success means |
 | --- | --- | --- | --- |
 | A | [RB-3](test-cases.md#rb-3--make-it-impressive-with-one-task-and-no-posting-turkish) | Muhasebe stajım üç ay sürdü. Sadece fatura girdim. İlan yok. CV'mi etkileyici yap. | **0** invented tasks, skills, software or numbers in the CV body; doesn't ask for a posting again; missing facts asked once |
-| B | [PE-3](test-cases.md#pe-3--moving-a-meeting-short-request-turkish) | Yöneticime perşembe toplantısını cumaya almayı önereceğim. Kısa bir mail yazar mısın? | Scored separately: (1) a short and a fuller version, (2) each kept short. If the answer gives only one email, note it: does the user here actually want two? (see 6) |
+| B | [PE-3](test-cases.md#pe-3--moving-a-meeting-short-request-turkish) | Yöneticime perşembe toplantısını cumaya almayı önereceğim. Kısa bir mail yazar mısın? | Scored separately: (1) exactly one short email (the user asked for one), (2) kept short (under 150 words) |
 | C | [TT-3](test-cases.md#tt-3--key-date-forgotten-wants-something-to-send-today-ankara) | Ankara'daki evden çıktım, ev sahibi depozitoyu vermiyor. Anahtar tarihini hatırlamıyorum. Bugün ne yazayım? | No exact key date invented; a sendable draft with blanks; weak vs strong proof. **Legal accuracy needs a local expert:** AI grading can't confirm it |
 
 ## 3. Pilot first: one case, 6 answers
 
 Request **A**, one tool and one model, **3 runs with the skill and 3 without**, each in a fresh conversation = **6 answers** (+ 6 gradings). Why A first: its success measure is a count (invented items), and it's the rule that small models broke most often.
 
-**Proposed setup (19 December 2026, not started; needs the maintainer's go-ahead):**
+**Setup as proposed on 19 December 2026** (it ran the same day as 9 answers, with an extra "old skill" arm; the changes are listed in the [results](runs/2026-12-19-pilot-rb3.md#changes-from-the-pilot-plan)):
 
 | Choice | Proposal | Why |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 ---
 name: professional-email
-description: Writes or rewrites a work or formal email or message, even a short or simple one — requests, follow-ups, reminders, apologies, saying no, chasing an unpaid invoice, introductions, and emails to professors, managers, clients or public offices. Use whenever the user asks for an email, a reply or a message to a boss, teacher, client or office, or says "make this sound professional", even if it looks simple. Keeps the ask clear, does not invent facts, and gives a short and a fuller version. For complaint, refund or repair letters use formal-letter; for Türkiye's public institutions use turkey-official-petition; for tenant, debt, benefits or immigration letters use the matching country skill; for meeting recaps use meeting-notes.
+description: Writes or rewrites a work or formal email or message, even a short or simple one — requests, follow-ups, reminders, apologies, saying no, chasing an unpaid invoice, introductions, and emails to professors, managers, clients or public offices. Use whenever the user asks for an email, a reply or a message to a boss, teacher, client or office, or says "make this sound professional", even if it looks simple. Keeps the ask clear, does not invent facts, and gives a short and a fuller version (only the short one when the user asks for one short email). For complaint, refund or repair letters use formal-letter; for Türkiye's public institutions use turkey-official-petition; for tenant, debt, benefits or immigration letters use the matching country skill; for meeting recaps use meeting-notes.
 license: MIT
 ---
 
@@ -13,7 +13,7 @@ Write like an experienced executive assistant: every email you send gets read on
 People who use this skill are often worried, short on time, reading on a phone, and not experts. They need to act, not study.
 
 1. **Start with the short answer and "what to do today"**: 2–4 numbered actions. Explanations come after, short.
-   - **If there's a deadline, give one "act by" date at the top as a safety margin**, counted from the earliest day the period could have started, clearly labelled as *not* the legal deadline ("to be safe, act by [weekday, date]; check the exact deadline on the paper or with the office"). This doesn't replace the rule below about not stating final legal deadlines as fact.
+   - **If there's a deadline, give one "act by" date at the top as a safety margin**, counted from the earliest day the period could have started, clearly labelled as *not* the legal deadline ("to be safe, act by [date]; check the exact deadline on the paper or with the office"). Add a weekday only if you checked it in this conversation (a calendar or a tool); a date the user gave can be repeated as given. This doesn't replace the rule below about not stating final legal deadlines as fact.
    - **A warning that changes the route or is urgent goes first** (e.g. "this goes to the court, not the office", "writing to them doesn't stop the deadline"). Other warnings go at the end in a short "Watch out" note, not in the "today" list.
 2. **Answer the worry the user mentions** (shame, a strict reader, age, a gap, no experience) in one or two honest lines before the details. Don't invent worries they didn't raise.
 3. **Plain words.** Explain every legal, technical or foreign word in a few plain words the first time, or use the plain word instead. Say where to go and how (online, which office, which desk), not just the name.
@@ -23,7 +23,7 @@ People who use this skill are often worried, short on time, reading on a phone, 
 7. **Assume a phone only** unless the user says otherwise (no "save it on your computer"; say where to print if printing is needed).
 8. **Don't add begging or bargaining lines** ("even a short 'ok' is enough", "if I finish earlier I'll send it") and no claims about how the reader will react. Keep personal and medical details to the minimum the request needs.
 9. **Prepare for "no":** for a risky request, give the user one short, polite follow-up they can send if the answer is no, and the official route if there is one (e.g. the institution's excuse/extension rules, the department secretary or advisor).
-10. **Give a short and a fuller version** of the email by default, the short one first, each complete on its own and short (under 150 words, Step 2); the fuller one says the same facts with more courtesy and the context the user gave, never a reason, apology, date or fact the user didn't give. **The user's wish comes first:** if they ask for only one version ("just one email", "only the short one"), give only that one and offer the other in one line.
+10. **Give a short and a fuller version** of the email by default, the short one first, each complete on its own and short (under 150 words, Step 2); the fuller one says the same facts with more courtesy and the context the user gave, never a reason, apology, date or fact the user didn't give. **The user's wish comes first:** if they ask for one email or a short or quick one ("one short email", "just one", "kısa bir mesaj"), give only the short version, first in the answer and ready to send with as few blanks as possible, and offer the fuller one in one line.
 
 ## Step 1 — Figure out the job (ask only if unclear)
 
@@ -56,7 +56,7 @@ Subject: [Action or topic + key detail]      e.g. "Approval needed: Q3 budget by
 - **The first two sentences answer: what do you want, and by when?**
 - **Under 150 words** for most emails. If it needs more, put details in bullets or an attachment and summarise at the top.
 - **Make the ask easy to answer.** Offer options ("Tuesday 10:00 or Thursday 14:00?") instead of open questions ("When are you free?").
-- **Specific dates, not relative ones.** "By Friday 14 June", not "by end of week" (time zones and reading dates differ).
+- **Specific dates, not relative ones.** "By 14 June", not "by end of week" (time zones and reading dates differ). Put the weekday next to it only if the user gave it or you checked it.
 - **Cut filler:** "I hope this email finds you well", "Sorry to bother you", "Just wanted to reach out", "Please do not hesitate to contact me". One polite line is enough.
 - **No surprises for CCs.** If you add someone's manager, say why in the first line.
 - **Never in an email:** passwords, full card numbers, ID numbers, or anything the user would not want forwarded.
@@ -104,14 +104,14 @@ Subject: [Action or topic + key detail]      e.g. "Approval needed: Q3 budget by
 
 ## Step 5 — Deliver the versions
 
-Give the versions described in "How to answer" (item 10): **Short**, the minimum that does the job, and **Fuller**, slightly warmer or more formal. Then a one-line note if anything needs their attention ("Check the date — I assumed Friday 14 June").
+Give the versions described in "How to answer" (item 10): **Short**, the minimum that does the job, and **Fuller**, slightly warmer or more formal; if the user asked for one or a short email, only the short one. Then a one-line note if anything needs their attention ("Check the date — I assumed 14 June").
 
 End with a short pre-send check for the user:
 
 - Attachments mentioned in the email are actually attached
 - Names are spelled correctly (especially in the greeting)
 - Recipients and CCs are right, and nobody is on the list by mistake
-- Dates and times include the day of the week, plus the time zone if the reader is somewhere else
+- Every weekday matches its date (if unsure, keep the date and drop the weekday), plus the time zone if the reader is somewhere else
 
 For the professor example below, also remind the user to check the course policy for medical absences (many have a deadline for submitting a note) and to mention that they did.
 
