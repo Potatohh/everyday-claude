@@ -278,7 +278,10 @@ FIRST_LINES = 45
 EARLY_RULES = [
     ("professional-email", [r"short and a fuller version|short version and a fuller", r"asks? for (only )?one (version|email)|only one version"]),
     ("resume-builder", [r"job posting", r"(no posting|there is no posting|says there isn't one|there's no posting)", r"(don't|do not) ask (for it )?again",
-                        r"every (line|bullet).{0,80}(user's own words|the user said)"]),
+                        r"every (line|bullet).{0,80}(user's own words|the user said)",
+                        # RB-3 pilot, 19 Dec 2026: "Türkçe (ana dil)", "öğrencisi" and a target job were added in 8 of 9 answers
+                        r"no language or level \(not even the native language\), student status or target job",
+                        r"no target job or objective on the CV", r"doesn't answer, the draft keeps the placeholders"]),
     ("formal-letter", [r"strongest right", r"remedy the user (chose|wants)", r"(not|never) (as )?(the trader's|the company's|the seller's) (choice|decision)"]),
     ("plain-language", [r"in one sentence", r"only (the )?(numbers|figures) (that are )?in the document", r"no (deadlines|numbers)"]),
     ("turkey-tenant-letter", [r"WhatsApp", r"(easy|quick) to send", r"(weak|little) proof",
@@ -296,6 +299,54 @@ class SkillRuleTests(unittest.TestCase):
                 with self.subTest(skill=skill, rule=pattern):
                     self.assertTrue(re.search(pattern, head, re.I),
                                     f"{skill}: rule /{pattern}/ is not in the first {FIRST_LINES} lines")
+
+
+class ResumeTemplateTests(unittest.TestCase):
+    def test_template_shows_no_example_language_or_level(self):
+        # The template used to say "Languages: English (C1), Turkish (native)"; with the
+        # skill in use, all 5 first-pilot answers then wrote "Türkçe (ana dil)" unasked.
+        text = (ROOT / "skills" / "resume-builder" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotRegex(text, r"Languages: [A-Z][a-z]+ \((native|C1|B2|fluent)", "a filled-in language example in the CV template")
+
+
+class TurkishHolidayRuleTests(unittest.TestCase):
+    """19 Dec 2026: one line ("on a weekend or holiday, use the working day before") was
+    applied to every Turkish procedure. Now each skill keeps the safety date apart from
+    the legal deadline and cites only rules checked on mevzuat.gov.tr. Cases TP-7, TC-5."""
+
+    LAWS = {"turkey-official-petition": "İYUK m.8", "turkey-consumer-complaint": "HMK m.93",
+            "turkey-tenant-letter": "TBK m.93"}
+
+    def test_safety_date_and_legal_deadline_are_kept_apart(self):
+        for name, law in self.LAWS.items():
+            text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=name):
+                self.assertNotIn("(including bayram days), use the working day before it.", text, "the old one-size rule")
+                self.assertIn("**The safety date is a day the user can act on, not the legal deadline.**", text)
+                self.assertIn("**Never use a holiday to give a later date.**", text)
+                self.assertIn("don't promise extra days", text)
+                self.assertIn(law, text)
+                sources = text.split("## Sources", 1)[1]
+                self.assertIn("1.5.2429.pdf", sources, "Law 2429 (holidays) must be in the sources")
+                article = law.split()[1]
+                self.assertRegex(sources, re.escape(article) + r" \(", f"{law} is cited but not in the sources")
+
+
+class ModelRunRuleTests(unittest.TestCase):
+    """Rules added after the free-model runs of 19 Dec 2026 (evals/test-cases.md, test log)."""
+    RULES = [
+        ("meeting-notes", r"Relative dates .{0,80}stay in the user's words", "MN-3: 'Wed 31 Dec' for a Thursday"),
+        ("meeting-notes", r"add a weekday only if you checked it with a calendar or a tool", "MN-3"),
+        ("professional-email", r"Neither version adds a reason, promise", "an unasked 'I'll hand over my work'"),
+        ("professional-email", r"No promise, offer or reason the user didn't give", "checklist line: still added in 2 of 3 reruns"),
+        ("formal-letter", r"faulty product is usually not a billing error", "60-day billing rule given as the deadline for a broken machine"),
+    ]
+
+    def test_rules_are_present(self):
+        for skill, pattern, why in self.RULES:
+            text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=skill, why=why):
+                self.assertRegex(text, pattern)
 
 
 class WeekdayRuleTests(unittest.TestCase):

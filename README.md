@@ -161,7 +161,7 @@ I'm not a programmer; I run this project together with Claude Code. I don't trus
 
 ## How we test the skills
 
-Every skill is tested before release, and so is every skill you contribute. Today that means **67 written test cases covering all 17 skills** (36 of them are new, from 19 December 2026, and have not been run with a model yet; one more new case, RB-3, ran in a [small pilot](evals/runs/2026-12-19-pilot-rb3.md) and failed), plus role-play tests with realistic users, played by AI agents, for every skill. The automatic check counts the cases in [test-cases.md](evals/test-cases.md), so this number can't silently go out of date.
+Every skill is tested before release, and so is every skill you contribute. Today that means **69 written test cases covering all 17 skills** (32 of them are new, from 19 December 2026, and have not been run with a model yet; seven more new ones ran with one free model on 19 December: RB-3 failed in a [small pilot](evals/runs/2026-12-19-pilot-rb3.md) and passed in 3 of 3 runs after the fix in a [second one](evals/runs/2026-12-19-pilot-rb3-2.md), and of six date cases run once each, [four passed and two failed](evals/runs/2026-12-19-date-cases.md)), plus role-play tests with realistic users, played by AI agents, for every skill. The automatic check counts the cases in [test-cases.md](evals/test-cases.md), so this number can't silently go out of date.
 
 **Who checked what** (kept apart on purpose):
 - 🤖 **AI-graded tests:** every result on this page and in [evals/](evals/) so far, graded by AI agents (Claude) against written criteria, including the results for other companies' tools.

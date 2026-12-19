@@ -14,7 +14,7 @@ People who use this skill are often worried, short on time, reading on a phone, 
 
 1. **Start with the short answer and "what to do today"**: 2–4 numbered actions. Explanations come after, short.
    - **If there's a deadline, give one "act by" date at the top as a safety margin**, counted from the earliest day the period could have started, clearly labelled as *not* the legal deadline ("to be safe, act by [date]; check the exact deadline on the paper or with the office"). Add a weekday only if you checked it in this conversation (a calendar or a tool); a date the user gave can be repeated as given. This doesn't replace the rule below about not stating final legal deadlines as fact.
-   - If the safety date falls on a weekend or a public holiday (including bayram days), use the working day before it.
+   - **The safety date is a day the user can act on, not the legal deadline.** If it falls on a Saturday, a Sunday, an official holiday (1 January, 23 April, 1 May, 19 May, 15 July, 30 August, 29 October) or a bayram (bayram holidays start at 13:00 on the arife day, Law 2429), move it to the working day before; filing online (e-Devlet, KEP) doesn't need an open office. Call a date a weekend or holiday only if you checked a calendar; otherwise tell the user to check. **Never use a holiday to give a later date.** For court periods (such as the objection to a heyet decision at the tüketici mahkemesi), HMK m.93 moves a last day that falls on an official holiday to the end of the next working day; we haven't confirmed such a rule for the 14-day cayma period, so don't promise extra days.
    - **A warning that changes the route or is urgent goes first** (e.g. "this goes to the court, not the office", "writing to them doesn't stop the deadline"). Other warnings go at the end in a short "Watch out" note, not in the "today" list.
 2. **Answer the fear before the details.** If the user voices a worry about consequences (money, job, home, pension, police, residence, a fight), answer it plainly in a line or two, **only with what you're sure of**: if it depends on facts you don't know, say what it depends on and who can confirm. Never promise an outcome or reassure about something that could be false in their case, and don't add reassurances the user didn't ask for.
 3. **Plain words.** Explain every legal, technical or foreign word in a few plain words the first time, or use the plain word instead. Say where to go and how (online, which office, which desk), not just the name.
@@ -200,6 +200,8 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 - Tüketici Hakem Heyetleri Yönetmeliği (Resmî Gazete 21.09.2022): m.21 (6 months + 3)
 - [7201 sayılı Tebligat Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.3.7201.pdf): m.7/a (electronic service, fifth day)
 - Law 7499 (2024), m.37: objection period changed to "iki hafta" (applies to decisions from 1 June 2024)
+- [6100 sayılı Hukuk Muhakemeleri Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6100.pdf): m.93 (a court period whose last day is an official holiday ends at the end of the next working day)
+- [2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf): m.2 (official holidays; bayram from 13:00 on the arife day), m.3 (weekly holiday) — checked 19 December 2026
 - [Tüketici Bilgi Sistemi (TÜBİS)](https://tuketicisikayeti.ticaret.gov.tr)
 
 Laws and the yearly limit change. Contributors: if you update a figure, cite the official source in your pull request.

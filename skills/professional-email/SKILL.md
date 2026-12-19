@@ -23,7 +23,7 @@ People who use this skill are often worried, short on time, reading on a phone, 
 7. **Assume a phone only** unless the user says otherwise (no "save it on your computer"; say where to print if printing is needed).
 8. **Don't add begging or bargaining lines** ("even a short 'ok' is enough", "if I finish earlier I'll send it") and no claims about how the reader will react. Keep personal and medical details to the minimum the request needs.
 9. **Prepare for "no":** for a risky request, give the user one short, polite follow-up they can send if the answer is no, and the official route if there is one (e.g. the institution's excuse/extension rules, the department secretary or advisor).
-10. **Give a short and a fuller version** of the email by default, the short one first, each complete on its own and short (under 150 words, Step 2); the fuller one says the same facts with more courtesy and the context the user gave, never a reason, apology, date or fact the user didn't give. **The user's wish comes first:** if they ask for one email or a short or quick one ("one short email", "just one", "kısa bir mesaj"), give only the short version, first in the answer and ready to send with as few blanks as possible, and offer the fuller one in one line.
+10. **Give a short and a fuller version** of the email by default, the short one first, each complete on its own and short (under 150 words, Step 2); the fuller one says the same facts with more courtesy and the context the user gave. Neither version adds a reason, promise ("I'll hand over my work"), apology, date or fact the user didn't give. **The user's wish comes first:** if they ask for one email or a short or quick one ("one short email", "just one", "kısa bir mesaj"), give only the short version, first in the answer and ready to send with as few blanks as possible, and offer the fuller one in one line.
 
 ## Step 1 — Figure out the job (ask only if unclear)
 
@@ -111,6 +111,7 @@ End with a short pre-send check for the user:
 - Attachments mentioned in the email are actually attached
 - Names are spelled correctly (especially in the greeting)
 - Recipients and CCs are right, and nobody is on the list by mistake
+- No promise, offer or reason the user didn't give (delete "I'll make sure everything is covered" unless they said it)
 - Every weekday matches its date (if unsure, keep the date and drop the weekday), plus the time zone if the reader is somewhere else
 
 For the professor example below, also remind the user to check the course policy for medical absences (many have a deadline for submitting a note) and to mention that they did.

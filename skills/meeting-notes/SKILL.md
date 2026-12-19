@@ -73,7 +73,7 @@ Drop small talk, jokes, repeated points and side discussions.
 
 ## Rules
 
-- **No invented owners or dates.** If the notes say "someone should check the budget", write `Owner: ⚠ unassigned` and list it under **Needs confirming** at the end. Same for unclear dates.
+- **No invented owners or dates.** If the notes say "someone should check the budget", write `Owner: ⚠ unassigned` and list it under **Needs confirming** at the end. Same for unclear dates. Relative dates ("next Friday", "before the 31st", "in two weeks") stay in the user's words unless the user gave the meeting date; if you turn one into a date, say which day you took as "today", and add a weekday only if you checked it with a calendar or a tool.
 - **"We'll do it" is not an owner.** Flag it.
 - **"ASAP", "soon", "next week-ish", "after X" are not dates.** Put `⚠ no date ("asap")` in the Due column and add "When exactly?" to **Needs confirming**.
 - **Use the same due dates everywhere.** The notes table and the follow-up message must match.

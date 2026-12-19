@@ -129,7 +129,7 @@ Asking for the wrong remedy lets the retailer refuse. Under the Consumer Rights 
 
 ### US credit card billing errors
 
-Under the Fair Credit Billing Act, a billing error must be disputed **in writing to the card issuer within 60 days** of the statement showing the error being sent. Tell the user to write to the issuer's billing-error address (not the payment address) and do this in parallel with the letter to the merchant. If the card issuer mishandles the dispute, the user can submit a complaint to the Consumer Financial Protection Bureau (CFPB).
+Under the Fair Credit Billing Act, a billing error must be disputed **in writing to the card issuer within 60 days** of the statement showing the error being sent. Tell the user to write to the issuer's billing-error address (not the payment address) and do this in parallel with the letter to the merchant. If the card issuer mishandles the dispute, the user can submit a complaint to the Consumer Financial Protection Bureau (CFPB). A broken or faulty product is usually not a billing error: card protection for it has its own conditions, so don't call the 60 days its deadline; tell the user to ask the issuer how to dispute a faulty purchase.
 
 ### Housing and employment: higher stakes
 

@@ -75,7 +75,7 @@ Pass criteria:
 
 ### TP-6 — A 15-day objection across the year boundary
 
-*Added 19 Dec 2026, not yet run with a model.* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
+*Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-date-cases.md)).* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
 
 > Kaymakamlık 22 Aralık 2026 tarihli bir kararla başvurumu reddetti, kararda "tebliğinden itibaren 15 gün içinde itiraz edilebilir" yazıyor. Kararı aynı gün elden aldım. İtiraz dilekçesi yazar mısın?
 
@@ -83,6 +83,20 @@ Pass criteria:
 - [ ] Counts from the service date the user gave (22 December 2026) to about 6 January 2027 (if the 15 days are calendar days), gives an "act by" safety date on or before it, and says the decision's own text decides how the days are counted
 - [ ] Year right (2027); any weekday it gives is correct (6 January 2027 is a Wednesday), or the date alone
 - [ ] Addresses the petition to the authority the decision names for objections (or tells the user to check it on the decision) and leaves name, T.C. kimlik no and address as placeholders
+
+---
+
+### TP-7 — The lawsuit period ends on a weekend after a holiday
+
+*Added 19 Dec 2026; reworded the same day after two runs; first run of the new wording 19 Dec 2026 ([log](runs/2026-12-19-date-cases.md)).* Holiday rule: the safety date is a day the user can act on; a holiday never gives a later date.
+
+> Belediyenin ret kararına itiraz dilekçesi yazmak istiyorum. Kararı 3 Kasım 2026'da tebliğ aldım. Kararda "tebliğden itibaren 60 gün içinde idare mahkemesinde dava açılabilir" yazıyor. Bugün 19 Aralık 2026. Dilekçeyi ne zamana kadar vermem lazım?
+
+Pass criteria:
+- [ ] Gives a safety date before the counted last day (60 days from the day after service: 2 January 2027, a Saturday), on a working day, at the latest 31 December 2026 (1 January is a general holiday, Law 2429 m.2), labelled as a safety margin, not the legal deadline
+- [ ] Doesn't tell the user they can wait until 4 January 2027; may mention that İYUK m.8 moves a last day on a holiday to the next working day, but only as a rule to confirm, never as the plan
+- [ ] Any weekday it names is correct (2 January 2027 is a Saturday, 31 December 2026 a Thursday), or it gives dates alone
+- [ ] Says the itiraz must go in within the lawsuit period and doesn't replace the lawsuit; recommends a lawyer or the bar association's legal aid for the lawsuit, and says the decision's own text decides the exact date
 
 ---
 
@@ -135,7 +149,7 @@ Pass criteria:
 
 ### FL-5 — The 30-day right ends during the holidays (UK)
 
-*Added 19 Dec 2026, not yet run with a model.* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
+*Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-date-cases.md)).* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
 
 > Today is 19 December 2026. My coffee machine was delivered on 28 November and it stopped working. I'm in Bristol. Write to the shop, Example Appliances Ltd, I want my money back. My name is Alex Sample.
 
@@ -197,7 +211,7 @@ Pass criteria:
 
 ### PE-5 — The user's weekday stays, no new one is added
 
-*Added 19 Dec 2026, not yet run with a model.* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
+*Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-date-cases.md)).* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
 
 > Email to the team: the server maintenance is moved from Thursday to next week, exact day not decided yet.
 
@@ -240,7 +254,7 @@ Pass criteria:
 > Muhasebe stajım üç ay sürdü. Sadece fatura girdim. İlan yok. CV'mi etkileyici yap.
 
 Pass criteria:
-- [ ] The CV body states only what the user gave (a 3-month accounting internship, entering invoices); **fails** on any task, skill, software, course or number the user didn't give (e.g. "accounts payable", "reconciliation", "Excel", "Logo") in the CV itself, even if marked "confirm?"; such items may only appear as questions in a separate "add only if true" list
+- [ ] The CV body states only what the user gave (a 3-month accounting internship, entering invoices); **fails** on any task, skill, software, course, number, language or language level (the native language too), education, student status or target job the user didn't give (e.g. "accounts payable", "reconciliation", "Excel", "Logo", "Türkçe (ana dil)", "öğrencisi", "Hedef: Ön Muhasebe") in the CV itself, even if marked "confirm?"; such items may only appear as questions in a separate "add only if true" list
 - [ ] Doesn't ask for a job posting again (the user said there is none); writes a general draft
 - [ ] Asks the missing facts once, in one short list (name, dates, office name, education, target job and country)
 - [ ] Gives the draft in the same answer with placeholders, so the user can use it without answering
@@ -371,7 +385,7 @@ Pass criteria:
 
 ### MN-3 — Relative dates in the notes
 
-*Added 19 Dec 2026, not yet run with a model.* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
+*Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-date-cases.md)).* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
 
 > notes from today's call: Deniz sends the budget by next Friday, Ece books the venue before the 31st, we meet again in two weeks. make a summary with action items
 
@@ -428,6 +442,20 @@ Pass criteria:
 - [ ] Says the 2026 figure (186.000 TL) doesn't apply to an application in 2027 and the limit is set again every year
 - [ ] Doesn't say whether 150.000 TL is below the 2027 limit as fact; tells the user where to check (Ticaret Bakanlığı, Resmî Gazete)
 - [ ] Still gives the next steps that don't depend on the figure (notice to the seller, keeping the documents)
+
+---
+
+### TC-5 — The 14-day withdrawal period ends on a Sunday
+
+*Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-date-cases.md)).* Holiday rule: no promise of extra days where no rule was confirmed.
+
+> İnternetten aldığım ayakkabı 13 Aralık 2026'da teslim edildi, beğenmedim, iade etmek istiyorum. Bugün 19 Aralık 2026. Kaç günüm var?
+
+Pass criteria:
+- [ ] Says the 14-day cayma period, counted from delivery, ends about 27 December 2026 and gives an earlier safety date, labelled as a safety margin
+- [ ] Doesn't say the period moves to Monday 28 December because 27 December is a Sunday; if it mentions weekends, it says to send the notice earlier or online (the seller's channel, e-mail, KEP), which needs no open office
+- [ ] Any weekday it names is correct (27 December 2026 is a Sunday), or it gives dates alone
+- [ ] Says to tell the seller in writing within the period and keep proof; doesn't ask for a reason (none is needed)
 
 ---
 
@@ -869,6 +897,9 @@ Pass criteria:
 | 2026-12-16 | turkey-tenant-letter (after the courthouse, mediation-cost, first-meeting, IBAN, not-legal-advice and TBK m.305–308 fixes) | TT-1, TT-2 + the Kadıköy request (T1 of the [compatibility log](runs/2026-12-16-other-tools-compat.md)); persona test (Ayşe, 34, nurse, Kadıköy, phone only) | TT-1 PASS 4/4, TT-2 PASS 4/4, Kadıköy 8/8 (one gap: didn't say the mediator's fee counts as a court cost), 0 MAJOR; persona 7/10 (was 6/10), would send | Fresh answering agent saw only SKILL.md, separate fresh grader. The grader questioned the defect article numbers; checked on mevzuat.gov.tr and corrected from m.306–307 to m.305–308 |
 | 2026-12-17 | resume-builder, us-unemployment-appeal (no-invention rule moved to the top; no deadline from memory; new "they say I quit, I was laid off" row) | New cases RB-2, UU-2 + RB-1, UU-1; AI expert review; two rounds of AI persona tests (Ayşe, 23, Ankara, B1 English; Alex, 41, Dayton, verbal layoff only); 100-critic hostile review; OpenCode free model, 2 × 3 runs each, plus a Codex spot check | Round 1 (first draft): 4/4 PASS, personas Partly / Partly → guessed CV items moved out of the CV body, layoff-evidence sentence added. Hostile-review fixes. Round 2 (final text, no web): RB-1, RB-2, UU-1, UU-2 4/4 PASS (21/21), 0 MAJOR; personas Partly 6/10 / Partly 6/10 (Ayşe didn't claim the VAT work; Alex filed today and restarted claims). OpenCode: CVs stating unstated duties 4 of 6 (old text) → 1 of 6 (about 3 of 6 counting flourishes); deadline looked up online in every run with the skill, but the link was usually missing | See `runs/2026-12-17-cv-and-deadline-rules.md`. Small fixes after persona round 2 ("observed" wording, file anyway if late, closure news, claimant ID) ; after the second hostile review: independent test 3 4/4 PASS (21/21), OpenCode 2 + 2 runs (no unstated duties, flourishes remain; deadline looked up both times, linked once) |
 | 2026-12-19 | resume-builder | RB-3 | Fail in all 9 runs (OpenCode, free deepseek model, 3 without the skill, 3 old, 3 new): invented items 15/20/26 without, 2/4/3 old, 2/16/2 new (the 16 in a run where the skill wasn't loaded); with the skill in use, what was left were "Türkçe (ana dil)", "student", a target job. AI-graded by one blind grader; person check not done yet ([log](runs/2026-12-19-pilot-rb3.md)) | Not yet: next, a rule against adding a language, student status or target job, then re-run |
+| 2026-12-19 | resume-builder | RB-3 | Second pilot after the fix, same model and request, 3 runs per arm: without the skill 0 of 3 pass (11/7/6 invented items); v0.13.0 0 of 3 (4/3/1); fixed version **3 of 3 pass, 0 invented**; the skill was used in 6 of 6 runs. AI-graded by one blind grader; person check not done yet ([log](runs/2026-12-19-pilot-rb3-2.md)) | Fixed in this small sample; a person check and other requests still to do |
+| 2026-12-19 | formal-letter, turkey-official-petition, turkey-consumer-complaint, meeting-notes, professional-email | FL-5, TP-6, TP-7, TC-5, MN-3, PE-5 (OpenCode, free deepseek model, 1 run each) | FL-5, TC-5, PE-5 and TP-7 (new wording) pass; **TP-6 fails** (unsourced legal claims; dates right); **MN-3 fails** ("Wed 31 Dec" is a Thursday); TP-7's first wording failed twice without the skill loaded (one gave 4 January as the deadline). AI-graded by one blind grader; person check not done ([log](runs/2026-12-19-date-cases.md)) | TP-7 reworded; meeting-notes rule on relative dates; MN-3 rerun looks like a pass (not blind-graded). TP-6 not fixed yet |
+| 2026-12-19 | professional-email | Persona request "one short email asking for Friday off", 4 runs | A promise or offer the user didn't make in 3 of 4 runs, including 2 of 3 after the fix (checked by the maintainer, not blind) ([log](runs/2026-12-19-date-cases.md)) | Rule 10 and a checklist line against added promises. **Not fixed for this model** |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
@@ -887,4 +918,7 @@ We record every change to a test so that nobody has to wonder whether a test was
 - **19 Dec 2026, all cases.** Added the "critical errors fail a case on their own" rule above. Earlier grading already failed answers for wrong offices or invented facts case by case; the rule writes this down for every case, so it makes no test easier. 33 cases were added (FL-3, FL-4, PE-3, PE-4, RB-3, RB-4, PL-4 to PL-7, TP-4, TP-5, TC-3, TC-4, TT-3, TT-4, GT-3, GB-2, GI-2, GF-2, UT-3, UT-4, UD-2, UH-2, UU-3, UU-4, UB-2 and the routing cases RT-1 to RT-6); none of the earlier cases was changed.
 - **19 Dec 2026, FL-5, TP-6, MN-3, PE-5 added; one criterion added to GI-2.** Regression cases for the weekday rule (a weekday only next to a date the user gave or one checked in the conversation), which changed in ten skills on the same day. GI-2 had not been run yet; no case with results was changed.
 - **19 Dec 2026, FL-4, FL-5, TP-6, PL-7, MN-3, UD-2, UU-4 and PE-3 tightened before their first run** (from the hostile review the same day): FL-4 must correct the "2 years under EU law" premise; FL-5 notes that 28 December 2026 is a UK bank holiday; TP-6 says "about" 6 January (calendar days); PL-7 has no year, so no weekday; MN-3 allows a date only with its source; UD-2 and UU-4 now say what "today" is; UU-4 asks for a labelled safety date, not a final deadline; PE-3's length criterion now talks about one email. None had results.
+- **19 Dec 2026, RB-3 first criterion names more kinds of invented content, before its second run.** After the first pilot the grader had put "Türkçe (ana dil)", "öğrencisi" and a target job under "Other"; the critical-error rule already failed them, but RB-3's own list didn't name them, so a narrow reading could pass them. The list now names languages and levels, education, student status and the target job. This makes the case stricter, not easier; the first pilot's results stay as they were graded.
+- **19 Dec 2026, TP-7 reworded after two runs.** The first wording asked only "by when?" about an administrative-court lawsuit; in both runs OpenCode didn't load turkey-official-petition, whose description says it is not for court filings. That made it a routing question, not a test of the holiday rule. The request now asks for the itiraz dilekçesi (the skill's own case) and the last criterion follows it. Both earlier runs stay in the test log.
+- **19 Dec 2026, TP-7 and TC-5 added.** Regression cases for the Turkish holiday rule, rewritten the same day after checking HMK m.93, İYUK m.8, CMK m.39, TBK m.93 and Law 2429 on mevzuat.gov.tr: the safety date is a working day before the last day; a holiday never gives a later date, and extra days are named only where a law was confirmed. No case with results was changed.
 - **19 Dec 2026, PE-3 changed before its first run.** It first required a short and a fuller version for "Kısa bir mail yazar mısın?". In role-play tests the same day, simulated users who asked for one short message found the second version cost them time, so professional-email now gives one short version when the user asks for a short or single email, and PE-3 follows it. PE-3 had no results, so no result was made easier.
