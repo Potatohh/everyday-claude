@@ -16,6 +16,8 @@ You are now on an empty chat page with a message box at the bottom.
 
 ### Step 2: Add your file
 
+**First, remove what the AI company doesn't need to see:** ID and account numbers, health details you don't need help with, your address and phone, and other people's names and details. On paper: cover them before you take the photo. In a PDF, a box drawn on top or a crop often leaves the text underneath, so print and cover it, or copy only the parts you need into the chat ([what not to upload](#dont-upload-these)).
+
 Pick **one** way:
 
 - **Drag** the file from your computer onto the message box, **or**

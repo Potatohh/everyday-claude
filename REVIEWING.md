@@ -35,6 +35,48 @@ Open the skill file and read it as if a worried, non-expert person in your count
 6. **Sources.** Do the official links still work and say what the skill says?
 7. **Out of date.** Has a law, amount or form changed recently?
 
+## Short on time? Check one claim (10 minutes)
+
+Pick one row from the table below. Open the source, find the sentence that supports the claim, and tell us in the [Review a skill](https://github.com/Potatohh/everyday-claude/issues/new?template=skill-review.yml) form (put it in "What did you check and find correct", or in "What is wrong"):
+
+- **The claim** you checked, as it appears in the skill.
+- **The source** you used: link, section or article number, and date or version.
+- **Your answer:** "right", "wrong, it should say …", or "can't tell from this source".
+- **Your background**, if you like (for example "tenant advisor, Berlin").
+
+One checked claim is a real contribution: we record it in the table, with your name if you tick the credit box.
+
+## Claims that change over time
+
+These are the claims most likely to go out of date. **A link that opens is not the same as a claim that is right**, so the table tracks them separately.
+
+| Claim (as in the skill) | Skill | Source the skill cites | Link opens? | Claim checked by an expert? | Check again |
+| --- | --- | --- | --- | --- | --- |
+| Consumer arbitration (*Tüketici Hakem Heyeti*) for disputes "less than 186.000 TL", applications in 2026 | turkey-consumer-complaint | Ticaret Bakanlığı tebliği, Resmî Gazete 23.12.2025, sayı 33116 (no link in the skill) | No link to check in the skill (that day's Resmî Gazete page answered a one-off check on 19 Dec 2026) | No (the tebliğ says "altındaki": exactly 186.000 TL is not below it; test case TC-3) | When the 2027 figure is published, usually in late December |
+| A deposit can't be more than three months' rent (TBK m.342/1) | turkey-tenant-letter | 6098 sayılı TBK, mevzuat.gov.tr | Answered a one-off check, 19 Dec 2026 | No | When the skill changes |
+| Broadcast fee 18.36 € a month in 2026 | germany-broadcast-fee | **None for the amount** (the sources cover exemptions and enforcement) | — | No | Before 2027; a source for the amount is needed |
+| Bürgergeld became Grundsicherungsgeld from 1 July 2026 | germany-benefits-objection | Bundesregierung press page | Answered a one-off check, 19 Dec 2026 | No | When the skill changes |
+| California: deposit back within 21 days; cap of one month's rent for deposits from 1 July 2024 | us-tenant-letter | Cal. Civil Code § 1950.5 (leginfo) | **Not checked automatically**: the site may refuse robots (403); check in a browser | No | When the skill changes |
+| Florida deposit rules (15/30 days) | us-tenant-letter | Florida Statutes § 83.49, **2026 edition** link | Answered a one-off check, 19 Dec 2026 | No | When the 2027 edition is online (update the link) |
+| CFPB complaint rules changed in 2026 | us-billing-dispute, us-debt-credit-letter | CFPB complaint portal | **Not checked automatically**: the site refuses robots (403) | No | When the skill changes, in a browser |
+
+A "one-off check" means the page answered an HTTP request (status 200) on that day, made by the maintainer's AI assistant; nobody read the page. It doesn't show the claim is right.
+
+### Official sites checked by hand
+
+These sites refuse automated link checks, so the weekly check skips them ([links.yml](.github/workflows/links.yml)). A person opens them in a browser instead.
+
+| Site | Used in | Last checked by hand (as recorded in links.yml) | Who checks | Check again |
+| --- | --- | --- | --- | --- |
+| consumer.ftc.gov | formal-letter, us-billing-dispute, us-debt-credit-letter | 15 Dec 2026 | Maintainer | When one of these skills changes |
+| ilga.gov | us-tenant-letter | 15 Dec 2026 | Maintainer | Same |
+| tuketici.ticaret.gov.tr, tuketicisikayeti.ticaret.gov.tr (reachable only from Türkiye) | turkey-consumer-complaint | 15 Dec 2026 | Maintainer, or a reviewer in Türkiye | Same |
+| bundesgerichtshof.de | germany-tenant-letter | 15 Dec 2026 | Maintainer | Same |
+| gesetze-im-internet.de (39 links) | four Germany skills | 15 Dec 2026 | Maintainer | Same |
+| consumerfinance.gov (CFPB), leginfo.legislature.ca.gov | us-billing-dispute, us-debt-credit-letter, us-tenant-letter | Not yet by hand (the weekly check lists them as "couldn't check" if they refuse it) | Maintainer | Next time one of these skills changes |
+
+When you check one of these, update its row in your pull request.
+
 ## Sending your review
 
 **Easiest, no GitHub knowledge needed:** fill in the [Review a skill](https://github.com/Potatohh/everyday-claude/issues/new?template=skill-review.yml) form. We make the changes and credit you.

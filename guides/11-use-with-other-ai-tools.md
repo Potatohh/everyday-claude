@@ -134,7 +134,7 @@ if (-not $ecSrc -or -not $ecDest -or -not (Test-Path -LiteralPath $ecSrc -PathTy
 
 ```powershell
 $ecName = "resume-builder"
-if (-not $ecSrc -or -not $ecDest -or -not (Test-Path -LiteralPath $ecSrc -PathType Container)) { "Run the download block first, in this same window. Nothing was done." } elseif ($ecName -notmatch '^[a-z0-9-]+$' -or -not (Test-Path -LiteralPath (Join-Path $ecSrc "$ecName\SKILL.md") -PathType Leaf)) { "Skill not found: check the name. Nothing was done." } elseif (Test-Path -LiteralPath (Join-Path $ecDest $ecName)) { "skipped ${ecName}: a folder with this name is already there" } else { New-Item -ItemType Directory -Force -Path $ecDest -ErrorAction Stop | Out-Null; Copy-Item -LiteralPath (Join-Path $ecSrc $ecName) -Destination (Join-Path $ecDest $ecName) -Recurse -ErrorAction Stop; "installed $ecName" }
+if (-not $ecSrc -or -not $ecDest -or -not (Test-Path -LiteralPath $ecSrc -PathType Container)) { "Run the download block first, in this same window. Nothing was done." } elseif ($ecName -cnotmatch '^[a-z0-9-]+$' -or -not (Test-Path -LiteralPath (Join-Path $ecSrc "$ecName\SKILL.md") -PathType Leaf)) { "Skill not found: check the name. Nothing was done." } elseif (Test-Path -LiteralPath (Join-Path $ecDest $ecName)) { "skipped ${ecName}: a folder with this name is already there" } else { New-Item -ItemType Directory -Force -Path $ecDest -ErrorAction Stop | Out-Null; Copy-Item -LiteralPath (Join-Path $ecSrc $ecName) -Destination (Join-Path $ecDest $ecName) -Recurse -ErrorAction Stop; "installed $ecName" }
 ```
 
 ### Mac and Linux (Terminal)
@@ -170,6 +170,8 @@ The temporary download folders aren't deleted; your computer clears its temporar
 **"skipped" for a skill?** You already have a folder with that name. If it's an older copy of our skill, see [Updating](#5-updating-to-a-new-version). If it's a different skill of yours, leave it: our copy wasn't installed.
 
 The download is the current version of the project on GitHub (the `main` branch). It can include small fixes made since the last [release](https://github.com/Potatohh/everyday-claude/releases).
+
+**Want one fixed version instead** (for example, the same one on several computers)? In the download block, change `refs/heads/main.zip` to `refs/tags/v0.13.0.zip`, and every `everyday-claude-main` to `everyday-claude-0.13.0` (once in the Windows block, twice in the Mac/Linux one). Use the version number of the release you want.
 
 ---
 
@@ -208,11 +210,13 @@ The install steps never replace a folder, so to update: **move our old folders o
 
 Before moving, check that the folder is really our skill, not your own skill with the same name: open its `SKILL.md` and compare it with ours. If you moved your own skill by mistake, move it back from the backup folder.
 
+**Did you change our skill yourself?** Your changed copy stays in the backup folder; the new install doesn't contain your changes. Open both `SKILL.md` files side by side and copy your changes into the new one by hand.
+
 **Windows (PowerShell)** (change `resume-builder` to the skill you want):
 
 ```powershell
 $ecName = "resume-builder"
-if (-not $ecSrc -or -not $ecDest -or -not (Test-Path -LiteralPath $ecSrc -PathType Container)) { "Run the download block first, in this same window. Nothing was moved." } elseif ($ecName -notmatch '^[a-z0-9-]+$' -or -not (Test-Path -LiteralPath (Join-Path $ecSrc "$ecName\SKILL.md") -PathType Leaf)) { "Not one of our skills: check the name. Nothing was moved." } elseif (-not (Test-Path -LiteralPath (Join-Path $ecDest "$ecName\SKILL.md") -PathType Leaf) -or -not (Select-String -LiteralPath (Join-Path $ecDest "$ecName\SKILL.md") -Pattern "^name:\s*$ecName\s*$" -Quiet)) { "No installed skill named $ecName in $ecDest. Nothing was moved." } else { $ecBackup = Join-Path (Split-Path $ecDest) ("skills-old-" + (Get-Date -Format yyyyMMdd-HHmmss) + "-" + $ecName); New-Item -ItemType Directory -Path $ecBackup -ErrorAction Stop | Out-Null; Move-Item -LiteralPath (Join-Path $ecDest $ecName) -Destination $ecBackup -ErrorAction Stop; "moved $ecName to $ecBackup" }
+if (-not $ecSrc -or -not $ecDest -or -not (Test-Path -LiteralPath $ecSrc -PathType Container)) { "Run the download block first, in this same window. Nothing was moved." } elseif ($ecName -cnotmatch '^[a-z0-9-]+$' -or -not (Test-Path -LiteralPath (Join-Path $ecSrc "$ecName\SKILL.md") -PathType Leaf)) { "Not one of our skills: check the name. Nothing was moved." } elseif (-not (Test-Path -LiteralPath (Join-Path $ecDest "$ecName\SKILL.md") -PathType Leaf) -or -not (Select-String -LiteralPath (Join-Path $ecDest "$ecName\SKILL.md") -Pattern "^name:\s*$ecName\s*$" -CaseSensitive -Quiet)) { "No installed skill named $ecName in $ecDest. Nothing was moved." } else { $ecBackup = Join-Path (Split-Path $ecDest) ("skills-old-" + (Get-Date -Format yyyyMMdd-HHmmss) + "-" + $ecName); New-Item -ItemType Directory -Path $ecBackup -ErrorAction Stop | Out-Null; Move-Item -LiteralPath (Join-Path $ecDest $ecName) -Destination $ecBackup -ErrorAction Stop; "moved $ecName to $ecBackup" }
 ```
 
 **Mac and Linux (Terminal)** (change `resume-builder` to the skill you want):

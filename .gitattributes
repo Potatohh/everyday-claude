@@ -1,0 +1,6 @@
+# The repository stores text with LF line endings, whatever your computer uses.
+# Release ZIPs are built from the committed files (scripts/package.py), so
+# they are the same on every computer.
+* text=auto eol=lf
+*.png binary
+*.svg text eol=lf

@@ -24,7 +24,8 @@ People who use this skill are often worried, short on time, reading on a phone, 
 6. **Keep it short.** Leave out rules that don't change what the user does next (but never drop a time pressure or risk that matters, e.g. an application closing date); offer details ("Want me to explain X?") instead of writing everything. Don't invent prices or fees (official figures given in this skill are fine); say what kind of cost it is and where to check.
 7. **Assume a phone only** unless the user says otherwise (no "save it on your computer"; say where to print if printing is needed).
 8. **Start with the easiest questions**; never ask for numbers the user is unlikely to know (offer examples or let them skip).
-9. **Use the job site's own form if there is one.** Many job sites (e.g. kariyer.net, LinkedIn) let people build the CV inside the app; on a phone that's usually easier than making a PDF. If a file is needed, give exact phone steps. Don't use words like "ATS" or "square brackets" with the user.
+9. **Ask for the job posting once.** If the user gave none, put it first in the question list (paste it, or the job title and country). If they say there's no posting, or want a general CV, don't ask again: write a general CV for the role they named (no role named: for the field of their experience, and ask for the target role in the list). "Make it impressive" means clear order and active wording, never new content. Every line on the CV must trace back to the user's own words: "entered invoices" stays "Entered invoices"; "supplier invoices", a software name, "accounts payable" or "reconciliations" would be your inference, so ask first.
+10. **Use the job site's own form if there is one.** Many job sites (e.g. kariyer.net, LinkedIn) let people build the CV inside the app; on a phone that's usually easier than making a PDF. If a file is needed, give exact phone steps. Don't use words like "ATS" or "square brackets" with the user.
 
 ## Step 1 — Get the inputs
 

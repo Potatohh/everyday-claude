@@ -3,6 +3,27 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release.
 
+## Unreleased (in `main`, not in a release yet)
+
+- **Skills:** the rules that AI tools most often skipped in our tests now sit near the top of five skills:
+  - professional-email: give a short and a fuller version, unless the user asks for one;
+  - resume-builder: ask for the job posting once, never add anything the user didn't say;
+  - formal-letter: lead with the remedy the user chose;
+  - plain-language: open with "In one sentence:", and list only numbers that are in the document;
+  - turkey-tenant-letter: WhatsApp is easy to send but weak proof; ask for the monthly rent before checking the three months' rent cap.
+- **Tests:** 63 written test cases (were 30; the README said 28). 33 are new and haven't been run with a model yet, among them 6 routing cases (does the right skill, or none, get picked?). New [pilot plan](evals/pilot-plan.md) for the next model run, and `scripts/affected_cases.py`, which lists the cases a change touches.
+- **README:** the tool table has a "Tested version · model" column and, for each verified tool, how closely the answers followed the skill (AI-graded); a "Who checked what" list keeps AI tests, real users and experts apart; the demo picture has a text version.
+- **Checks:** `scripts/validate.py` now also checks:
+  - test-case numbering and the README counts;
+  - links to headings, and empty skill bodies;
+  - the changelog version;
+  - real user folders and e-mail addresses.
+
+  `scripts/test_validate.py` breaks a copy of the repo on purpose to prove each check works. It also runs guide 11's install, update and remove commands in a temporary folder. `scripts/package.py` builds the release ZIPs the same way every time and compares them with a release.
+- **Guide 11:** the PowerShell name check is now case-sensitive, like the Mac/Linux one: `Resume-Builder` used to pass and move the `resume-builder` folder. New notes on installing a fixed version, and on keeping your own changes when you update.
+- **Weekly link check:** sites that refuse the robot (403, 429) are listed as "couldn't check automatically" instead of counted as working, and the check updates its open issue instead of opening a new one.
+- **Trust:** a [register of claims that change over time](REVIEWING.md#claims-that-change-over-time), a 10-minute one-claim check, a [usage report form](https://github.com/Potatohh/everyday-claude/issues/new?template=usage-report.yml), and [what we know about real use](USE-CASES.md#what-we-know-about-real-use) (so far no confirmed real-user or expert report).
+
 ## 0.13.0 (17 December 2026)
 
 - **Use the skills in other AI tools.** Apart from the changes below (turkey-tenant-letter, resume-builder, us-unemployment-appeal, seven YAML descriptions), the skills haven't changed: the same files in `skills/` work in Claude and in other tools that read the open Agent Skills format. New:

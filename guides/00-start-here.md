@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | Ask questions, write letters and emails, understand a document you paste or upload | **The Claude app** (claude.ai, desktop or mobile). Add this project's skills with [guide 8](08-skills-in-the-claude-app.md) | Free plan works |
 | Work with **files and folders on your computer**: tidy up, rename, summarise many PDFs, clean a spreadsheet, build a small web page | **Claude Code** | Paid plan needed |
+| Use the skills in **another AI tool** you already have (Codex, GitHub Copilot, Gemini CLI, Cursor / Grok Build…) | That tool, with [guide 11](11-use-with-other-ai-tools.md) | Depends on the tool |
 
 Not sure? Start with the Claude app. You can add Claude Code later.
 

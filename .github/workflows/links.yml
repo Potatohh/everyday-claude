@@ -33,9 +33,11 @@ jobs:
           # gesetze-im-internet.de times out for GitHub's runners even at low
           # concurrency (all 39 links answered 200 from a normal connection on
           # 15 Dec 2026), so it is checked by hand too.
+          # 403 and 429 are NOT counted as working: the page may be fine, but
+          # nobody checked it. The next step lists them apart from broken links.
           args: >-
             --no-progress --max-retries 3 --timeout 45 --max-concurrency 4
-            --accept 200,202,203,206,403,429
+            --accept 200,202,203,206
             --exclude '^https://consumer\.ftc\.gov/'
             --exclude '^https://(www\.)?ilga\.gov/'
             --exclude '^https://(tuketici|tuketicisikayeti)\.ticaret\.gov\.tr/'
@@ -44,10 +46,48 @@ jobs:
             --exclude-path _drafts --exclude-path evals/runs
             './**/*.md'
           fail: false
-      - name: Open an issue if links are broken
+      - name: List links that refused the robot apart from broken ones
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          python3 - lychee/out.md <<'EOF'
+          import re, sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          if not path.exists():
+              path.parent.mkdir(exist_ok=True)
+              path.write_text("The link check failed before writing a report. See the workflow run.\n", encoding="utf-8")
+              sys.exit(0)
+          kept, refused, broken, where = [], [], 0, ""
+          for line in path.read_text(encoding="utf-8").splitlines():
+              if line.startswith("#"):
+                  where = line.lstrip("# ").strip()
+              if re.match(r"\s*[*-] \[(403|429)\]", line):
+                  refused.append(f"{line.strip()} ({where})")
+                  continue
+              if re.match(r"\s*[*-] \[", line):
+                  broken += 1
+              kept.append(line)
+          head = [f"**Broken:** {broken}. **Couldn't check automatically** (the site refused the robot, 403 or 429): {len(refused)}.", "",
+                  "A refused link may be fine. Open it in a browser and check that the page still says what the skill says "
+                  "(REVIEWING.md, \"Official sites checked by hand\").", ""]
+          tail = ["", "## Couldn't check automatically (403 or 429)", "", *refused] if refused else []
+          path.write_text("\n".join(head + kept + tail) + "\n", encoding="utf-8")
+          EOF
+      - name: Find this check's issue from an earlier week
+        if: steps.lychee.outputs.exit_code != 0
+        id: earlier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Update the open issue instead of opening a new one every Monday.
+        run: |
+          n=$(gh issue list --state open --limit 200 --label correction --author "app/github-actions" --json number,title \
+            --jq '[.[] | select(.title | test("^(Broken links found by the weekly check|Weekly link check: links to look at)$"))][0].number // empty')
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+      - name: Open or update the issue
         if: steps.lychee.outputs.exit_code != 0
         uses: peter-evans/create-issue-from-file@v5
         with:
-          title: Broken links found by the weekly check
+          title: "Weekly link check: links to look at"
           content-filepath: ./lychee/out.md
+          issue-number: ${{ steps.earlier.outputs.number }}
           labels: correction

@@ -23,6 +23,7 @@ People who use this skill are often worried, short on time, reading on a phone, 
 7. **Assume a phone only** unless the user says otherwise (no "save it on your computer"; say where to print if printing is needed).
 8. **Don't add begging or bargaining lines** ("even a short 'ok' is enough", "if I finish earlier I'll send it") and no claims about how the reader will react. Keep personal and medical details to the minimum the request needs.
 9. **Prepare for "no":** for a risky request, give the user one short, polite follow-up they can send if the answer is no, and the official route if there is one (e.g. the institution's excuse/extension rules, the department secretary or advisor).
+10. **Give a short and a fuller version** of the email by default, the short one first, each complete on its own and short (under 150 words, Step 2); the fuller one says the same facts with more courtesy and the context the user gave, never a reason, apology, date or fact the user didn't give. **The user's wish comes first:** if they ask for only one version ("just one email", "only the short one"), give only that one and offer the other in one line.
 
 ## Step 1 — Figure out the job (ask only if unclear)
 
@@ -101,14 +102,9 @@ Subject: [Action or topic + key detail]      e.g. "Approval needed: Q3 budget by
 - Change the subject line if the topic has changed.
 - Use reply-all only if everyone on the thread needs the answer.
 
-## Step 5 — Deliver two versions
+## Step 5 — Deliver the versions
 
-Give the user:
-
-1. **Short** — the minimum that does the job
-2. **Fuller** — slightly warmer or more formal, with a bit more context
-
-Then a one-line note if anything needs their attention ("Check the date — I assumed Friday 14 June").
+Give the versions described in "How to answer" (item 10): **Short**, the minimum that does the job, and **Fuller**, slightly warmer or more formal. Then a one-line note if anything needs their attention ("Check the date — I assumed Friday 14 June").
 
 End with a short pre-send check for the user:
 
@@ -125,11 +121,11 @@ For the professor example below, also remind the user to check the course policy
 
 **Good output (short version):**
 
-> **Subject:** ECON 201 — request to sit the make-up exam (medical absence, Tue 4 June)
+> **Subject:** ECON 201 — request to sit the make-up exam (medical absence, Tue [date])
 >
 > Dear Professor Smith,
 >
-> I missed the ECON 201 midterm on Tuesday 4 June because I was in hospital. I have a doctor's note, which is attached. Could I sit the make-up exam? I'm available any day next week.
+> I missed the ECON 201 midterm on Tuesday [date] because I was in hospital. I have a doctor's note, which is attached. Could I sit the make-up exam? I can take it [days you're free].
 >
 > Kind regards,
 > [Name]

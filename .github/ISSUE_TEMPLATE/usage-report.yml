@@ -1,0 +1,80 @@
+name: Did a skill help? (usage report)
+description: You used one of our skills for something real. Tell us only what kind of task it was and how it went (about 3 minutes).
+title: "Usage: [skill name], [result]"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! This helps us see whether the skills work for real people, not only in our tests.
+
+        **Don't paste your letter, your document or anything from it.** No names, addresses, ID or account numbers, amounts or dates from your case. We only need the kind of task and the result. Reports are public and show your GitHub username. Posted something personal by mistake? See [what to do](https://github.com/Potatohh/everyday-claude/blob/main/SECURITY.md#if-you-posted-a-real-document-or-personal-details-by-mistake).
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill? (or "I don't know")
+      placeholder: "e.g. turkey-tenant-letter"
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: What kind of task was it?
+      options:
+        - A letter or complaint to a company
+        - A letter to a landlord
+        - A petition or letter to a public office
+        - An appeal or objection to a decision
+        - Understanding a document
+        - A work email
+        - A CV or cover letter
+        - Meeting notes
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you use it?
+      options:
+        - Claude app or website
+        - Claude Code
+        - Another AI tool
+        - I'm not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happened?
+      options:
+        - I got a draft and used it (sent, submitted or kept it)
+        - I got a draft but didn't use it
+        - I got stuck before getting a draft
+        - The answer was wrong or risky
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What helped, or where did it go wrong? (optional)
+      description: In your own words, without details from your case. For example "it asked for a date I didn't have" or "I couldn't find where to upload the ZIP".
+  - type: dropdown
+    id: helper
+    attributes:
+      label: Did someone help you set it up? (optional)
+      options:
+        - "No, I did it alone"
+        - "Yes, someone helped"
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: I didn't include my document or any personal details
+          required: true
+        - label: You may quote this report (without my username) on the project's pages
+        - label: You may ask me in about two weeks whether I used a skill again (one short question in this issue)
+  - type: markdown
+    attributes:
+      value: |
+        If the answer was wrong about a rule or a deadline, please also use [Fix or correction](https://github.com/Potatohh/everyday-claude/issues/new?template=fix-or-correction.yml), and if your own deadline is close, don't wait for us: contact a lawyer or a free advice service.

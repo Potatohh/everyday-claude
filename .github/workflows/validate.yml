@@ -19,4 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/validate.py
+      - name: Check skills, plugin list, links, test cases and README counts
+        run: python scripts/validate.py
+      - name: Test the checks themselves (broken copies must fail, the real repo must pass)
+        run: python scripts/test_validate.py

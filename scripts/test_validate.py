@@ -1,0 +1,610 @@
+"""Tests for scripts/validate.py and scripts/package.py (standard library only).
+
+Run from the repo root:  python scripts/test_validate.py
+
+Each test copies the repository into a temporary folder, breaks one thing
+in the copy, runs validate.py there and checks that it fails with the
+expected reason. The real files are never changed. The first test checks
+that the unbroken copy passes, so a check that rejects good files is caught
+too.
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+IGNORE = shutil.ignore_patterns(".git", "_drafts", "__pycache__", "dist")
+
+
+class Copy:
+    def __init__(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name) / "repo"
+        shutil.copytree(ROOT, self.root, ignore=IGNORE)
+
+    def path(self, rel):
+        return self.root / rel
+
+    def read(self, rel):
+        return self.path(rel).read_text(encoding="utf-8")
+
+    def write(self, rel, text):
+        self.path(rel).parent.mkdir(parents=True, exist_ok=True)
+        self.path(rel).write_text(text, encoding="utf-8", newline="\n")
+
+    def edit(self, rel, old, new, count=1):
+        text = self.read(rel)
+        assert old in text, f"test setup: {old!r} not found in {rel}"
+        self.write(rel, text.replace(old, new, count))
+
+    def run(self, *args):
+        return subprocess.run([sys.executable, str(self.root / "scripts" / "validate.py"), *args],
+                              cwd=self.root, capture_output=True, text=True, encoding="utf-8")
+
+    def close(self):
+        self.tmp.cleanup()
+
+
+class ValidateTests(unittest.TestCase):
+    def setUp(self):
+        self.copy = Copy()
+
+    def tearDown(self):
+        self.copy.close()
+
+    def assertFails(self, *expected):
+        result = self.copy.run()
+        self.assertEqual(result.returncode, 1, f"expected a failure, got:\n{result.stdout}{result.stderr}")
+        for text in expected:
+            self.assertIn(text, result.stdout)
+        return result.stdout
+
+    def assertPasses(self):
+        result = self.copy.run()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    # --- the valid repository passes ---------------------------------------
+    def test_valid_repository_passes(self):
+        result = self.copy.run()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("All checks passed", result.stdout)
+
+    # --- 1. skill name doesn't match the folder ----------------------------
+    def test_name_differs_from_folder(self):
+        self.copy.edit("skills/meeting-notes/SKILL.md", "name: meeting-notes", "name: meeting-note")
+        self.assertFails("name 'meeting-note' must equal the folder name 'meeting-notes'")
+
+    # --- 2. local Markdown link to a file that doesn't exist ---------------
+    def test_broken_local_link(self):
+        self.copy.edit("guides/00-start-here.md", "\n", "\nSee [the missing guide](99-missing.md).\n")
+        self.assertFails("guides/00-start-here.md: broken link -> 99-missing.md")
+
+    def test_link_to_missing_heading(self):
+        self.copy.edit("guides/00-start-here.md", "\n", "\nSee [tests](../README.md#no-such-heading).\n")
+        self.assertFails("no heading '#no-such-heading' in README.md")
+
+    def test_link_with_single_quote_title_is_checked(self):
+        self.copy.edit("guides/00-start-here.md", "\n", "\nSee [tests](../README.md#no-such-heading 'Tests').\n")
+        self.assertFails("no heading '#no-such-heading' in README.md")
+
+    def test_link_in_inline_code_is_not_checked(self):
+        self.copy.edit("guides/00-start-here.md", "\n", "\nWrite links like `[x](no-such-file.md)`.\n")
+        self.assertPasses()
+
+    def test_leading_zero_case_id_fails(self):
+        self.copy.edit("evals/test-cases.md", "### TP-2 — ", "### TP-02 — ")
+        self.assertFails("TP")
+
+    def test_link_to_existing_heading_passes(self):
+        self.copy.edit("guides/00-start-here.md", "\n", "\nSee [tests](../README.md#how-we-test-the-skills) "
+                       "and [Türkçe](../translations/tr/README.md).\n")
+        self.assertPasses()
+
+    # --- 3. valid YAML, but nothing (or only headings) after it ------------
+    def test_empty_body(self):
+        text = self.copy.read("skills/plain-language/SKILL.md")
+        header = text[: text.index("\n---", 3) + 4]
+        self.copy.write("skills/plain-language/SKILL.md", header + "\n")
+        self.assertFails("skills/plain-language/SKILL.md: there are no instructions after the front matter")
+
+    def test_body_with_only_headings(self):
+        text = self.copy.read("skills/plain-language/SKILL.md")
+        header = text[: text.index("\n---", 3) + 4]
+        self.copy.write("skills/plain-language/SKILL.md", header + "\n# Plain language\n\n## Step 1\n")
+        self.assertFails("there are no instructions after the front matter")
+
+    # --- 4. test document still there, but cases lost ----------------------
+    def test_all_cases_removed(self):
+        text = self.copy.read("evals/test-cases.md")
+        intro, log = text.split("## turkey-official-petition", 1)[0], text.split("## Test log", 1)[1]
+        self.copy.write("evals/test-cases.md", intro + "## Test log" + log)
+        self.assertFails("no test cases found", "skill 'formal-letter' has no test case")
+
+    def test_one_skills_cases_removed(self):
+        text = self.copy.read("evals/test-cases.md")
+        start = text.index("## germany-broadcast-fee")
+        end = text.index("## us-tenant-letter")
+        self.copy.write("evals/test-cases.md", text[:start] + text[end:])
+        self.assertFails("skill 'germany-broadcast-fee' has no test case")
+
+    def test_duplicate_case_id(self):
+        self.copy.edit("evals/test-cases.md", "### TP-2 — Information request", "### TP-1 — Information request")
+        self.assertFails("case ID TP-1 is used twice", "TP cases are missing number(s) [2]")
+
+    def test_gap_in_case_ids(self):
+        self.copy.edit("evals/test-cases.md", "### TP-3 — ", "### TP-4 — ")
+        self.assertFails("TP cases are missing number(s) [3]")
+
+    def test_case_under_unknown_skill(self):
+        self.copy.edit("evals/test-cases.md", "## formal-letter\n", "## formal-letters\n")
+        self.assertFails("FL-1 is under '## formal-letters', which is not a skill folder name")
+
+    def test_case_without_request(self):
+        self.copy.edit("evals/test-cases.md",
+                       "> Belediyeden evimin olduğu parselin imar durumu belgesini istemek istiyorum, nasıl yazarım?",
+                       "Belediyeden evimin olduğu parselin imar durumu belgesini istemek istiyorum.")
+        self.assertFails("TP-2 has no request")
+
+    def test_case_without_criteria(self):
+        text = self.copy.read("evals/test-cases.md")
+        start = text.index("### PL-2 — ")
+        end = text.index("### PL-3 — ")
+        block = re.sub(r"^- \[ \] .*\n", "", text[start:end], flags=re.M)
+        self.copy.write("evals/test-cases.md", text[:start] + block + text[end:])
+        self.assertFails("PL-2 has no pass criteria")
+
+    def test_test_log_headings_are_not_cases(self):
+        self.copy.edit("evals/test-cases.md", "## Test log\n",
+                       "## Test log\n\n### TP-9 — not a case, a log note\n\n> quoted log line\n\n- [ ] log item\n")
+        self.assertPasses()
+
+    def test_list_cases_matches_headings(self):
+        result = self.copy.run("--list-cases")
+        listed = json.loads(result.stdout)
+        region = self.copy.read("evals/test-cases.md").split("## Test log")[0]
+        headings = re.findall(r"^### ([A-Z]{2,3}-\d+) — ", region, re.M)
+        self.assertEqual([c["id"] for c in listed], headings)
+        self.assertTrue(all(c["criteria"] > 0 for c in listed))
+
+    # --- 5. README states the wrong number of cases ------------------------
+    def test_readme_count_wrong(self):
+        text = self.copy.read("README.md")
+        self.copy.write("README.md", re.sub(r"\*\*\d+ written test cases", "**999 written test cases", text))
+        self.assertFails("README.md: says 999 written test cases")
+
+    def test_readme_count_sentence_removed(self):
+        text = self.copy.read("README.md")
+        self.copy.write("README.md", re.sub(r"\*\*\d+ written test cases covering all \d+ skills\*\*", "some test cases", text))
+        self.assertFails("the sentence '**N written test cases covering all M skills**' is missing")
+
+    def test_readme_not_run_count_wrong(self):
+        text = self.copy.read("README.md")
+        self.copy.write("README.md", re.sub(r"\((\d+) of them were added", "(1 of them were added", text, count=1))
+        self.assertFails("cases have not been run, evals/test-cases.md marks")
+
+    # --- YAML front matter parsed by hand ----------------------------------
+    def test_quoted_description_with_colon_passes(self):
+        text = self.copy.read("skills/meeting-notes/SKILL.md")
+        new = re.sub(r"^description: (.*)$",
+                     lambda m: 'description: "Note: ' + m.group(1).replace('"', "'") + '"', text, count=1, flags=re.M)
+        self.copy.write("skills/meeting-notes/SKILL.md", new)
+        self.assertPasses()
+
+    def test_unquoted_colon_fails(self):
+        text = self.copy.read("skills/meeting-notes/SKILL.md")
+        self.copy.write("skills/meeting-notes/SKILL.md", re.sub(r"^description: ", "description: Note: ", text, count=1, flags=re.M))
+        self.assertFails("the description contains ': ' or ' #'")
+
+    def test_unclosed_quote_fails(self):
+        text = self.copy.read("skills/meeting-notes/SKILL.md")
+        self.copy.write("skills/meeting-notes/SKILL.md", re.sub(r"^description: ", 'description: "', text, count=1, flags=re.M))
+        self.assertFails("opens a quote it doesn't close")
+
+    def test_block_description_fails(self):
+        text = self.copy.read("skills/meeting-notes/SKILL.md")
+        self.copy.write("skills/meeting-notes/SKILL.md",
+                        re.sub(r"^description: .*$", "description: >\n  Turns notes into a summary.", text, count=1, flags=re.M))
+        self.assertFails("write the description on one line")
+
+    def test_missing_front_matter_end(self):
+        text = self.copy.read("skills/meeting-notes/SKILL.md")
+        self.copy.write("skills/meeting-notes/SKILL.md", text.replace("\n---\n", "\n", 1))
+        self.assertFails("skills/meeting-notes/SKILL.md: missing front matter")
+
+    # --- versions -----------------------------------------------------------
+    def test_changelog_version_differs(self):
+        self.copy.edit("CHANGELOG.md", "\n## ", "\n## 9.9.9 (1 January 2027)\n\n- Test.\n\n## ")
+        self.assertFails("CHANGELOG.md: the newest version heading is 9.9.9")
+
+    # --- privacy scan -------------------------------------------------------
+    def test_real_user_folder_fails(self):
+        self.copy.edit("evals/runs/2026-12-17-cv-and-deadline-rules.md", "\n", "\nLog: C:\\Users\\ayse\\Desktop\\run.txt\n")
+        self.assertFails("looks like a real local user folder")
+
+    def test_turkish_and_uppercase_user_folders_fail(self):
+        for name in ["Şükrü", "Ömer Öz", "KAAN"]:
+            with self.subTest(name=name):
+                copy = Copy()
+                try:
+                    copy.edit("evals/runs/2026-12-17-cv-and-deadline-rules.md", "\n", f"\nLog: C:\\Users\\{name}\\Desktop\\run.txt\n")
+                    r = copy.run()
+                    self.assertNotEqual(r.returncode, 0, r.stdout)
+                    self.assertIn("looks like a real local user folder", r.stdout)
+                finally:
+                    copy.close()
+
+    def test_user_folder_in_a_shell_script_fails(self):
+        self.copy.write("scripts/example.sh", "cp x /home/ayse/skills\n")
+        self.assertFails("looks like a real local user folder")
+
+    def test_placeholder_user_folder_passes(self):
+        self.copy.edit("evals/runs/2026-12-17-cv-and-deadline-rules.md", "\n",
+                       "\nLog: C:\\Users\\YOUR-NAME\\run.txt and /home/<you>/x\n")
+        self.assertPasses()
+
+    def test_email_fails_but_example_passes(self):
+        self.copy.edit("USE-CASES.md", "\n", "\nContact ali.veli@gmail.com or name@example.com\n")
+        out = self.assertFails("e-mail address ali.veli@gmail.com")
+        self.assertNotIn("name@example.com;", out)
+
+
+
+# Rules that tools broke even with the skill loaded (Codex CLI run, 17 Dec 2026,
+# evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026).
+# Codex read only the first 45 lines of professional-email, so each rule must
+# be stated, short and specific, in the part of the file read first. These
+# tests don't run a model: they only stop the rule from being moved down or
+# deleted. Whether a model follows it is tested with the cases in
+# evals/test-cases.md (FL-3, PL-4, PE-3, RB-3, RB-4, TT-3, TT-4).
+FIRST_LINES = 45
+EARLY_RULES = [
+    ("professional-email", [r"short and a fuller version|short version and a fuller", r"asks? for (only )?one (version|email)|only one version"]),
+    ("resume-builder", [r"job posting", r"(no posting|there is no posting|says there isn't one|there's no posting)", r"(don't|do not) ask (for it )?again",
+                        r"every (line|bullet).{0,80}(user's own words|the user said)"]),
+    ("formal-letter", [r"strongest right", r"remedy the user (chose|wants)", r"(not|never) (as )?(the trader's|the company's|the seller's) (choice|decision)"]),
+    ("plain-language", [r"in one sentence", r"only (the )?(numbers|figures) (that are )?in the document", r"no (deadlines|numbers)"]),
+    ("turkey-tenant-letter", [r"WhatsApp", r"(easy|quick) to send", r"(weak|little) proof",
+                              r"three months' rent", r"(monthly rent|the rent).{0,60}(unknown|isn't known|not known|ask)"]),
+]
+
+
+class SkillRuleTests(unittest.TestCase):
+    def test_critical_rules_are_in_the_first_lines(self):
+        for skill, patterns in EARLY_RULES:
+            lines = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8").splitlines()
+            body_start = lines.index("---", 1) + 1  # the description doesn't count: it's a summary
+            head = "\n".join(lines[body_start:FIRST_LINES])
+            for pattern in patterns:
+                with self.subTest(skill=skill, rule=pattern):
+                    self.assertTrue(re.search(pattern, head, re.I),
+                                    f"{skill}: rule /{pattern}/ is not in the first {FIRST_LINES} lines")
+
+
+class PackageTests(unittest.TestCase):
+    def run_package(self, *args):
+        return subprocess.run([sys.executable, str(ROOT / "scripts" / "package.py"), *args],
+                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+
+    def test_build_is_reproducible_and_matches_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a", Path(tmp) / "b"
+            self.assertEqual(self.run_package("build", "--ref", "HEAD", "--out", str(a)).returncode, 0)
+            self.assertEqual(self.run_package("build", "--ref", "HEAD", "--out", str(b)).returncode, 0)
+            self.assertEqual((a / "SHA256SUMS.txt").read_text(), (b / "SHA256SUMS.txt").read_text())
+            result = self.run_package("compare", "--ref", "HEAD", "--zips", str(a))
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("0 text equal, bytes differ", result.stdout)
+
+    def test_compare_separates_line_endings_from_text_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "zips"
+            self.run_package("build", "--ref", "HEAD", "--out", str(out))
+            for name, change in (("meeting-notes", lambda d: d.replace(b"\n", b"\r\n")),
+                                 ("plain-language", lambda d: d.replace(b"plain", b"plane", 1))):
+                zpath = out / f"{name}.zip"
+                with zipfile.ZipFile(zpath) as z:
+                    data = z.read(f"{name}/SKILL.md")
+                with zipfile.ZipFile(zpath, "w") as z:
+                    z.writestr(f"{name}/SKILL.md", change(data))
+            result = self.run_package("compare", "--ref", "HEAD", "--zips", str(out))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("meeting-notes/SKILL.md: text equal, bytes differ (line endings)", result.stdout)
+            self.assertIn("plain-language/SKILL.md: TEXT DIFFERS", result.stdout)
+
+
+
+class AffectedCasesTests(unittest.TestCase):
+    """scripts/affected_cases.py in a throw-away git repository."""
+
+    def setUp(self):
+        self.copy = Copy()
+        r = self.copy.root
+        for args in (["init", "-q"], ["add", "-A"],
+                     ["-c", "user.name=test", "-c", "user.email=test@example.com", "commit", "-q", "-m", "base"]):
+            subprocess.run(["git", *args], cwd=r, check=True, capture_output=True)
+
+    def tearDown(self):
+        self.copy.close()
+
+    def affected(self):
+        out = subprocess.run([sys.executable, str(self.copy.root / "scripts" / "affected_cases.py"), "--base", "HEAD", "--json"],
+                             cwd=self.copy.root, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return json.loads(out.stdout)
+
+    def test_docs_only_change_needs_no_model_run(self):
+        self.copy.edit("guides/00-start-here.md", "\n", "\nA small wording change.\n")
+        result = self.affected()
+        self.assertEqual(result["cases"], [])
+        self.assertIn("guides/00-start-here.md", result["no_model_run_needed"])
+
+    def test_one_skill_change_selects_its_cases_run_first_first(self):
+        self.copy.edit("skills/resume-builder/SKILL.md", "## Step 1 — Get the inputs", "## Step 1 — Get the inputs\n\nA new rule only here, long enough to count as a rule.")
+        ids = [c["id"] for c in self.affected()["cases"]]
+        self.assertEqual(ids[0], "RB-2")
+        self.assertTrue(all(i.startswith("RB-") for i in ids), ids)
+
+    def test_shared_rule_change_widens_to_every_skill_with_that_line(self):
+        shared = "7. **Assume a phone only** unless the user says otherwise"
+        users = [p.parent.name for p in (self.copy.root / "skills").glob("*/SKILL.md")
+                 if shared in p.read_text(encoding="utf-8")]
+        self.assertGreater(len(users), 5)
+        self.copy.edit("skills/formal-letter/SKILL.md", shared, "7. **Assume a phone only** unless the user clearly says otherwise")
+        result = self.affected()
+        sections = {c["id"].split("-")[0] for c in result["cases"]}
+        self.assertIn("FL", sections)
+        self.assertGreater(len(sections), 5, sections)
+        self.assertTrue(any("shared rule changed" in w for c in result["cases"] for w in c["why"]))
+
+    def test_description_change_adds_routing_cases(self):
+        text = self.copy.read("skills/meeting-notes/SKILL.md")
+        self.copy.write("skills/meeting-notes/SKILL.md", text.replace("description: Turns", "description: Quickly turns", 1))
+        ids = [c["id"] for c in self.affected()["cases"]]
+        self.assertIn("RT-1", ids)
+        self.assertIn("MN-1", ids)
+
+
+GUIDE_11 = ROOT / "guides" / "11-use-with-other-ai-tools.md"
+MAIN_ZIP_URL = "https://github.com/Potatohh/everyday-claude/archive/refs/heads/main.zip"
+# Spaces and Turkish letters, like a real Windows user folder (C:\Users\Gülşen Öz\...).
+ODD_NAME = "Test Klasörü ğüşıöç"
+
+
+def guide_blocks(lang):
+    """The fenced blocks of one language in guide 11, in order:
+    download, install all (2a), install one (2b), move (update/remove)."""
+    text = GUIDE_11.read_text(encoding="utf-8")
+    blocks = re.findall(rf"^```{lang}\n(.*?)^```", text, re.S | re.M)
+    if len(blocks) != 4 or MAIN_ZIP_URL not in blocks[0]:
+        raise AssertionError(f"guide 11: expected 4 {lang} blocks, the first downloading main.zip; "
+                             f"found {len(blocks)}. Update InstallGuideTests if the guide changed on purpose.")
+    return dict(zip(["download", "all", "one", "move"], blocks))
+
+
+class ZipServer:
+    """Serves main.zip (built from the working tree's skills/) and a cut-off copy
+    on 127.0.0.1, so the guide's download commands run unchanged except for the URL."""
+
+    def __init__(self, folder):
+        import http.server
+        import threading
+        folder = Path(folder)
+        good = folder / "main.zip"
+        with zipfile.ZipFile(good, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in sorted((ROOT / "skills").rglob("*")):
+                if f.is_file():
+                    z.write(f, "everyday-claude-main/" + f.relative_to(ROOT).as_posix())
+        data = good.read_bytes()
+        (folder / "cut.zip").write_bytes(data[: len(data) // 2])  # an interrupted download
+
+        class Quiet(http.server.SimpleHTTPRequestHandler):
+            def __init__(self, *a, **k):
+                super().__init__(*a, directory=str(folder), **k)
+
+            def log_message(self, *a):
+                pass
+
+        self.httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
+        self.base = f"http://127.0.0.1:{self.httpd.server_address[1]}/"
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+
+
+def skill_names():
+    return sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
+
+
+class InstallGuideTests(unittest.TestCase):
+    """Runs guide 11's own install, update and remove blocks in a temporary
+    home folder whose name has spaces and Turkish letters. Only the download
+    URL and the skills folder are swapped; the real ~/.agents/skills is never used.
+    Skipped where the shell (or unzip for bash) isn't installed."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name) / ODD_NAME
+        self.home = base / "home"
+        self.temp = base / "temp"
+        self.temp.mkdir(parents=True)
+        self.dest = self.home / ".agents" / "skills"
+        self.server = ZipServer(Path(self.tmp.name))
+
+    def tearDown(self):
+        self.server.close()
+        self.tmp.cleanup()
+
+    def installed(self):
+        return sorted(p.parent.name for p in self.dest.glob("*/SKILL.md"))
+
+    def backups(self):
+        return sorted(p.name for p in self.dest.parent.glob("skills-old-*"))
+
+    # -- running the blocks -------------------------------------------------
+
+    def run_ps(self, steps, zip_name="main.zip"):
+        exe = shutil.which("pwsh") or shutil.which("powershell")
+        if not exe:
+            self.skipTest("PowerShell not installed")
+        b = guide_blocks("powershell")
+        dest = str(self.dest).replace("'", "''")
+        script = ["$ErrorActionPreference = 'Continue'"]
+        for step in steps:
+            code = b[step[0]]
+            if step[0] == "download":
+                code = code.replace(MAIN_ZIP_URL, self.server.base + (step[1] if len(step) > 1 else zip_name))
+                code = code.replace('$ecDest = "$HOME\\.agents\\skills"', f"$ecDest = '{dest}'")
+                self.assertIn(f"$ecDest = '{dest}'", code, "guide 11 changed how $ecDest is set")
+            if len(step) > 1 and step[0] != "download":  # a different skill name for 2b / move
+                code = code.replace('$ecName = "resume-builder"', f'$ecName = "{step[1]}"')
+            script += [f"'--- {step[0]}'", code]
+        ps1 = Path(self.tmp.name) / "steps.ps1"
+        ps1.write_text("\n".join(script), encoding="utf-8-sig")  # BOM: Windows PowerShell 5.1 reads it as UTF-8
+        env = dict(os.environ, TMP=str(self.temp), TEMP=str(self.temp), TMPDIR=str(self.temp))
+        r = subprocess.run([exe, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(ps1)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=180)
+        return r.stdout + r.stderr
+
+    def unzip_stand_in(self):
+        """Git Bash on Windows has no unzip. Put a tiny stand-in on PATH that does
+        what the guide asks of unzip (-q FILE -d DIR, non-zero exit on a broken
+        file). Only used when real unzip is missing; CI on Linux uses the real one."""
+        folder = Path(self.tmp.name) / "unzip-stand-in"
+        folder.mkdir()
+        (folder / "unzip.py").write_text(
+            "import sys, zipfile\n"
+            "a = sys.argv[1:]\n"
+            "if a[:1] != ['-q'] or len(a) != 4 or a[2] != '-d':\n"
+            "    sys.exit('unzip stand-in: only -q FILE -d DIR is supported')\n"
+            "try:\n"
+            "    zipfile.ZipFile(a[1]).extractall(a[3])\n"
+            "except Exception as e:\n"
+            "    sys.exit('unzip: ' + str(e))\n", encoding="utf-8")
+        py = Path(sys.executable).as_posix()
+        if os.name == "nt":
+            py = re.sub(r"^([A-Za-z]):", lambda m: "/" + m.group(1).lower(), py)
+        sh = folder / "unzip"
+        sh.write_text(f'#!/bin/sh\nexec "{py}" "$(dirname "$0")/unzip.py" "$@"\n', encoding="utf-8", newline="\n")
+        sh.chmod(0o755)
+        p = folder.as_posix()
+        if os.name == "nt":
+            p = re.sub(r"^([A-Za-z]):", lambda m: "/" + m.group(1).lower(), p)
+        return p
+
+    def run_sh(self, steps, zip_name="main.zip"):
+        bash = shutil.which("bash")
+        if not bash or subprocess.run([bash, "-c", "command -v curl"], capture_output=True).returncode != 0:
+            self.skipTest("bash or curl not installed")
+        extra_path = ""
+        if subprocess.run([bash, "-c", "command -v unzip"], capture_output=True).returncode != 0:
+            if os.name != "nt":
+                self.skipTest("unzip not installed")
+            if not hasattr(self, "_unzip_path"):
+                self._unzip_path = self.unzip_stand_in()
+            extra_path = self._unzip_path
+        b = guide_blocks("bash")
+        script = []
+        for step in steps:
+            code = b[step[0]]
+            if step[0] == "download":
+                code = code.replace(MAIN_ZIP_URL, self.server.base + (step[1] if len(step) > 1 else zip_name))
+                new = 'EC_DEST="$EC_TEST_DEST"'
+                code = code.replace('EC_DEST="$HOME/.agents/skills"', new)
+                self.assertIn(new, code, "guide 11 changed how EC_DEST is set")
+            if len(step) > 1 and step[0] != "download":
+                code = code.replace("EC_NAME=resume-builder", f"EC_NAME={step[1]}")
+            script += [f"echo '--- {step[0]}'", code]
+        sh = Path(self.tmp.name) / "steps.sh"
+        sh.write_text("\n".join(script) + "\n", encoding="utf-8", newline="\n")
+        dest = self.dest.as_posix()
+        if os.name == "nt":  # Git Bash: C:/x -> /c/x
+            dest = re.sub(r"^([A-Za-z]):", lambda m: "/" + m.group(1).lower(), dest)
+        env = dict(os.environ, EC_TEST_DEST=dest, TMPDIR=self.temp.as_posix())
+        if extra_path:  # prepended inside bash, so Git Bash reads it as a POSIX path
+            script_path = f'PATH="{extra_path}:$PATH" '
+        else:
+            script_path = ""
+        r = subprocess.run([bash, "-c", f'{script_path}exec bash "$0"', sh.as_posix()], capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", env=env, timeout=180)
+        return r.stdout + r.stderr
+
+    # -- the same checks for both shells ------------------------------------
+
+    def check_install_update_remove(self, run):
+        names = skill_names()
+        out = run([("download",), ("all",)])
+        self.assertEqual(self.installed(), names, out)
+        self.assertEqual(out.count("installed "), len(names), out)
+
+        # Running it again never overwrites.
+        mine = self.dest / "resume-builder" / "SKILL.md"
+        mine.write_text(mine.read_text(encoding="utf-8") + "\nMY OWN NOTE\n", encoding="utf-8")
+        out = run([("download",), ("all",)])
+        self.assertEqual(out.count("skipped "), len(names), out)
+        self.assertIn("MY OWN NOTE", mine.read_text(encoding="utf-8"))
+
+        # A name that isn't ours, or tries to leave the folder, does nothing.
+        for bad in ["../evil", "Resume-Builder", "not-a-skill"]:
+            out = run([("download",), ("one", bad), ("move", bad)])
+            self.assertIn("Skill not found", out, out)
+            self.assertIn("Not one of our skills", out, out)
+        self.assertEqual(self.backups(), [])
+
+        # Update: move one skill to a backup (the edited copy is kept), install it again.
+        out = run([("download",), ("move", "resume-builder"), ("one", "resume-builder")])
+        self.assertIn("moved resume-builder", out, out)
+        self.assertIn("installed resume-builder", out, out)
+        backups = self.backups()
+        self.assertEqual(len(backups), 1, out)
+        kept = self.dest.parent / backups[0] / "resume-builder" / "SKILL.md"
+        self.assertIn("MY OWN NOTE", kept.read_text(encoding="utf-8"))
+        self.assertNotIn("MY OWN NOTE", mine.read_text(encoding="utf-8"))
+
+        # A different skill of the user's with one of our names is not moved.
+        own = self.dest / "plain-language" / "SKILL.md"
+        own.write_text("---\nname: Plain-Language\ndescription: mine\n---\n\nMine.\n", encoding="utf-8")
+        out = run([("download",), ("move", "plain-language")])
+        self.assertIn("No installed skill named plain-language", out, out)
+        self.assertTrue(own.exists())
+
+        # Remove = move without installing again.
+        out = run([("download",), ("move", "formal-letter")])
+        self.assertIn("moved formal-letter", out, out)
+        self.assertNotIn("formal-letter", self.installed())
+
+    def check_cut_download(self, run):
+        out = run([("download",), ("all",)])
+        before = self.installed()
+        # Every block after a cut-off download must refuse, and change nothing.
+        out = run([("download",), ("download", "cut.zip"), ("all",), ("one", "resume-builder"), ("move", "resume-builder")])
+        self.assertIn("Download failed", out, out)
+        # The good download earlier in the same window must not be used.
+        self.assertEqual(out.count("Run the download block first"), 3, out)
+        self.assertEqual(self.installed(), before)
+        self.assertEqual(self.backups(), [])
+
+    def test_powershell_install_update_remove(self):
+        self.check_install_update_remove(self.run_ps)
+
+    def test_powershell_cut_download_changes_nothing(self):
+        self.check_cut_download(self.run_ps)
+
+    def test_bash_install_update_remove(self):
+        self.check_install_update_remove(self.run_sh)
+
+    def test_bash_cut_download_changes_nothing(self):
+        self.check_cut_download(self.run_sh)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

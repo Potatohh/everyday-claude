@@ -24,6 +24,8 @@ People who use this skill are often worried, short on time, reading on a phone, 
 8. **No contract or receipt isn't the end.** Bank transfers of the monthly rent prove the tenancy; WhatsApp messages, witnesses and the move-in/move-out photos help prove the deposit and the condition. Say this early.
 9. **Calm, lawful pressure only.** If the user is angry, say in one friendly sentence why going to the landlord's door with friends or threatening hurts their own case (it can turn them into the accused), and give the next lawful step instead.
 10. **Say what each step costs in time and money, as far as you know it**, and which can be done without taking a day off (written request, e-Devlet where available); for notary and mediation fees, say they vary and to ask the office before going.
+11. **Easy to send is not strong proof.** WhatsApp, SMS and e-mail are easy to send and better than nothing, but weak proof that the landlord got the demand. Registered post with return receipt (*iadeli taahhütlü*) proves the letter arrived; a notarial notice (*ihtarname*) also proves what it said; KEP works if the user already has a KEP address. If you mention WhatsApp, say this in the same sentence and name the stronger way.
+12. **Check the three months' rent cap (TBK m.342/1) only with both numbers.** If the monthly rent isn't known, ask for it in the question list; until then, don't say whether the deposit is over or under the cap.
 
 ## Step 1 — Which situation is it?
 
@@ -38,7 +40,7 @@ Kira disputes that reach court go to the ***sulh hukuk mahkemesi***, and since *
 ## Step 2 — Ask for what's missing (once, as a numbered list)
 
 1. Address of the home, the landlord's name, and whether there's a written contract (and its start date)
-2. **Deposit:** the amount, how it was paid (cash, bank transfer to the landlord, or into a **bank deposit account** in the tenant's name), and proof (receipt, transfer record, contract clause)
+2. **Deposit:** the amount and the monthly rent (for the three months' cap), how it was paid (cash, bank transfer to the landlord, or into a **bank deposit account** in the tenant's name), and proof (receipt, transfer record, contract clause)
 3. **Deposit:** the move-out date, the date the keys were handed back and how (in person, with a witness, a signed handover, photos)
 4. **Repair:** what is broken, since when, how the landlord was told, and what the landlord said
 5. Has the landlord claimed any damage, unpaid rent or bills?
@@ -65,7 +67,7 @@ Kira disputes that reach court go to the ***sulh hukuk mahkemesi***, and since *
 
 ### A. Written request (first step, free)
 
-Short, dated, factual, with one request and a deadline (e.g. 15 days for a deposit, a shorter one for an urgent repair like no heating in winter). Send it so there's proof: WhatsApp/SMS **plus** e-mail is weak but better than nothing; registered post (*iadeli taahhütlü*) or KEP is better.
+Short, dated, factual, with one request and a deadline (e.g. 15 days for a deposit, a shorter one for an urgent repair like no heating in winter). Send it in a way that proves it arrived (How to answer, 11).
 
 ```
                                                               [GG.AA.YYYY]
@@ -154,7 +156,7 @@ Always keep the last item (not legal advice).
 - Paid in cash and recorded in the contract: the claim is directly against the landlord (the bank rule doesn't apply).
 - Normal wear (paint fading, small marks) is not the tenant's cost; the landlord must show real damage beyond normal use (TBK m.334). Ask whether there are move-in and move-out photos.
 - Step 1: the written request (drafted), with a request to itemise any deduction. Step 2: notarial notice if no answer. Step 3: mediation is mandatory before court (*sulh hukuk mahkemesi*).
-- Warns: also check whether the 30.000 TL is more than three months' rent; any excess is invalid (TBK m.342/1).
+- Asks for the monthly rent, because a deposit above three months' rent can't be demanded and the excess can be claimed back (TBK m.342/1); doesn't say whether 30.000 TL is over or under the cap until it knows the rent.
 - Asks for: the landlord's name, the home's address, move-out and key-handover dates; leaves `[IBAN]` and `[Telefon]` for the user to fill in.
 
 **Bad reply:** "Hemen dava açın." (Mediation is mandatory first.) Or a letter full of accusations with no dates, amount or handover proof.
