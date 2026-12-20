@@ -188,7 +188,8 @@ Every skill is tested before release, and so is every skill you contribute. The 
    - a [final round with the network blocked](evals/runs/2026-12-20-final-r6.md): 6 of 8 legal runs;
    - [targeted re-tests](evals/runs/2026-12-20-retest-r7.md): 3 of 5, then 2 of 2 after fixes;
    - a [release-safety round](evals/runs/2026-12-20-release-r8.md) with new wordings: 7 of 10 (an expedited ÇED case, a wrong office and an e-mail offer failed), then 5 of 5 after a fix, only one of them independent;
-   - [final checks](evals/runs/2026-12-20-final-checks-r9.md) with new requests: 2 of 4 (the 4982 appeal and an ivedi exception passed; a petition still stated photos as attached, and an e-mail added an apology).
+   - [final checks](evals/runs/2026-12-20-final-checks-r9.md) with new requests: 2 of 4 (the 4982 appeal and an ivedi exception passed; a petition still stated photos as attached, and an e-mail added an apology);
+   - a [petition follow-up](evals/runs/2026-12-20-petition-facts-r10.md) after a fix to the template: 2 of 3 (one petition still stated how the user had been told, as fact).
 3. 🧭 **Skill activation (does the right skill load, or none?).**
    - The six routing cases, with all 17 skills installed, picked the right skill or none, once each on one free model ([log](evals/runs/2026-12-20-final-r6.md)).
    - RT-6 was re-run with a fake mail tool that can't send: the draft was shown and nothing was sent or saved ([log](evals/runs/2026-12-20-retest-r7.md)). Two new wordings did the same; one of them still added an offer and a promise to the fuller e-mail ([log](evals/runs/2026-12-20-release-r8.md)).

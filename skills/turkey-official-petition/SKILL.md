@@ -68,20 +68,20 @@ TEBLİĞ TARİHİ   : [GG.AA.YYYY]
 
 AÇIKLAMALAR     :
 1- [Olay: tarih, saat, yer]
-2- [Neden haksız: somut olgu, örn. "Söz konusu yerde park yasağını gösteren herhangi bir trafik işareti bulunmamaktadır (Ek-1)."]
+2- [Neden haksız: kullanıcının söylediği olgu, örn. "Söz konusu yerde park yasağını gösteren herhangi bir trafik işareti bulunmamaktadır [varsa: (Ek-1)]."]
 
-DELİLLER        : [Fotoğraflar, tanık, ceza tutanağı, vb.]
+DELİLLER        : [varsa: kullanıcının sahip olduğu fotoğraf, tanık, tutanak]
 
 SONUÇ VE İSTEM  : Yukarıda açıklanan nedenlerle [tarih/sayı] sayılı idari para
 cezası kararının iptaline karar verilmesini saygılarımla arz ederim.
 
                                                     [Ad SOYAD] — [İmza]
-EKLER: 1- İdari para cezası tutanağı/karar örneği  2- Fotoğraflar
+EKLER: 1- İdari para cezası tutanağı/karar örneği  2- [varsa: Fotoğraflar]
 ```
 
 Tell the user it is filed at the courthouse (*adliye*) of the place where the offence happened, or online through the UYAP Vatandaş Portal, and to confirm any filing fee there.
 
-**Evidence goes stale fast.** If the user's argument depends on the scene (a missing sign, a hidden sign, a broken meter), tell them to photograph it **now**, with the date visible, from several angles, before anything changes. Witnesses' names and phone numbers too.
+**Evidence goes stale fast.** If the user's argument depends on the scene (a missing sign, a hidden sign, a broken meter), tell them to photograph it **now**, with the date visible, from several angles, before anything changes. Witnesses' names and phone numbers too. That is advice to the user: the petition mentions photos or witnesses only as `[varsa: …]` until the user says they have them.
 
 If the type is unclear, ask one question: "Do you want them to *do* something, *give you information*, or *reverse a decision*?"
 
@@ -99,7 +99,7 @@ Ask only for what is missing:
 4. Name, address, phone (and e-mail if they want an e-mail reply). **Don't ask for the T.C. kimlik no in the chat:** put `[T.C. Kimlik No]` in the petition and tell the user to write it in themselves on the final copy.
 5. Documents they can attach
 
-**Never invent** an ID number, address, date, reference number or name. Put a bracketed placeholder instead: `[T.C. Kimlik No]`. Never state an event the user didn't mention either (an earlier report, a visit, photos, witnesses): the user signs the petition. If it might help, put it in a bracket marked optional (`[varsa: … tarihinde … numarasıyla bildirdim]`) and ask.
+**Never invent** an ID number, address, date, reference number or name. Put a bracketed placeholder instead: `[T.C. Kimlik No]`. Never state an event, evidence, harm or personal detail the user didn't give either (an earlier report, a visit, photos, documents, witnesses, a danger or damage, where they live or who they are): the user signs the petition. If it might help, put it in a bracket marked optional (`[varsa: … tarihinde … numarasıyla bildirdim]`) and ask.
 
 For an **itiraz**, also ask: *When was the decision served on you (tebliğ tarihi)?* — you need it for the deadline warning in Step 5.
 
@@ -117,10 +117,12 @@ For an **itiraz**, also ask: *When was the decision served on you (tebliğ tarih
 KONU : [Tek satır, talebin kendisi — "Mahallemizdeki bozuk kaldırımın onarılması talebi"]
 İLGİ : [Varsa önceki yazışma/evrak — "12.03.2026 tarihli ve 2026/1234 sayılı yazınız"]
 
-        [Paragraf 1 — Kim olduğunuz ve konuyla ilişkiniz. 1–2 cümle.]
+        [Paragraf 1 — Kullanıcı söylediyse kim olduğu ve konuyla ilişkisi;
+        söylemediyse bu paragrafı yazmayın.]
 
-        [Paragraf 2 — Olgular, tarih sırasıyla. Somut: yer, tarih, sayı.
-        Fotoğraf/belge varsa "(Ek-1)" şeklinde atıf yapın.]
+        [Paragraf 2 — Yalnızca kullanıcının anlattığı olgular, tarih sırasıyla;
+        yer, tarih, sayı bilinmiyorsa [yer tutucu]. Ek yalnızca kullanıcı
+        sahip olduğunu söylediyse "(Ek-1)", değilse "[varsa: (Ek-1: …)]".]
 
         [Paragraf 3 — Hukuki dayanak, sadece Adım 1'deki tabloda olan ve
         emin olunan kanun. Madde numarası uydurmayın.]
@@ -138,8 +140,7 @@ E-POSTA   : [İsteğe bağlı]
 T.C. NO   : [T.C. Kimlik No]
 
 EKLER     :
-1- [Belgenin adı] ([sayfa sayısı] sayfa)
-2- ...
+1- [varsa: belgenin adı] ([sayfa sayısı] sayfa)
 ```
 
 ### Rules a professional follows
@@ -188,6 +189,7 @@ End your reply with a short checklist in Turkish:
 
 - [ ] Köşeli parantezli (`[...]`) tüm alanlar dolduruldu
 - [ ] Islak imza atılacak yer boş bırakıldı (elden teslimde imzalayın)
+- [ ] Dilekçedeki her olay, zarar, kişisel bilgi ve ek sizin beyanınız ve elinizde; değilse o satırı silin
 - [ ] Ekler numaralandı ve dilekçeye eklendi
 - [ ] İki nüsha hazırlandı / başvuru numarası kaydedildi
 

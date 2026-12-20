@@ -3,7 +3,7 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release.
 
-## 0.14.0 (not released yet; the date is set on release day)
+## 0.14.0 (20 December 2026)
 
 - **Skills:** the rules that AI tools most often skipped in our tests now sit near the top of five skills:
   - professional-email: give a short and a fuller version, but only the short one when the user asks for one email or a short one;
@@ -28,7 +28,7 @@ The skill ZIP links in the README always point to the latest release.
   - The petition skill's worked example no longer states facts the user didn't give (where they live, an address, photos, dates), the likely source of "I live in [district]" lines in answers.
   - professional-email's fuller version is "the same facts with a warmer greeting and closing, nothing more" (it used to say "more courtesy", the likely source of added apologies and offers).
   - The privacy guide no longer says the skills "never invent personal details".
-  - [Final checks](evals/runs/2026-12-20-final-checks-r9.md) with new requests: 2 of 4 passed. The 4982 appeal and an ivedi exception were right; a petition still stated photos as attached (no residence line this time), and an e-mail added an apology. Both are open.
+  - [Final checks](evals/runs/2026-12-20-final-checks-r9.md) with new requests: 2 of 4 passed. The 4982 appeal and an ivedi exception were right; a petition still stated photos as attached (no residence line this time), and an e-mail added an apology. The petition skill's layout then stopped asking "who you are" and lists attachments only as `[varsa: …]`, and its checklist asks the user to check every statement and attachment before filing. In a [follow-up](evals/runs/2026-12-20-petition-facts-r10.md) with three new requests, 2 of 3 passed. One petition still stated connecting facts the user hadn't given (how the user was told, whether a reason was given). That and the e-mail apology are open.
 - **README:** a short [Measured impact](README.md#measured-impact) section with the CV pilot's results, sample size, model, grading method and limits, and links to the failed runs.
 - **Sources in answers:** the 12 country skills now tell the assistant to add a short "Sources" line (law, article, link from the skill's list), to write "checked today" only if it opened the page in that conversation, and never to invent a link or an article. turkey-official-petition keeps a fixed answer order for a petition: what to do today, the safety date and what is unsure, the draft, sources, then details.
 - **Start here:** the README opens with three questions that lead to the right skill without knowing its name, and one example (download, add, first request) side by side.

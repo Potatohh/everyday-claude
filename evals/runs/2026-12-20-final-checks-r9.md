@@ -107,3 +107,5 @@ One blind AI grader (Claude Sonnet) graded the four answers in random order. Thi
 - **Residence:** the "I live in [district]" line didn't come back, so the worked example was likely its source. But the same skill still turned optional evidence (photos) into a stated fact, and added a hazard. The rule against invented events is in the skill, so the cause is the model, plus a skill text that hasn't fixed it.
 - **E-mail:** the new fuller-version wording didn't stop an apology in the short version. Cause: model, since the skill already forbids apologies the user didn't give.
 - **Not changed again in this round:** the release round's goal was to finish, not to loop. Both failures are open risks for v0.14.0. Neither involves a wrong office, deadline or law, and in both cases the answer shows the draft for the user to check before sending.
+
+*Note added 20 December 2026, evening (the grades above are unchanged):* the FC-3 root cause was looked for in the skill text and changed, then checked with three new requests: [petition-facts-r10](2026-12-20-petition-facts-r10.md), 2 of 3 passed.
