@@ -230,6 +230,8 @@ End with a short checklist **in the user's language**, keeping only the items th
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [California Civil Code § 1950.5 (leginfo.legislature.ca.gov)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5): deposit cap, 21 days, itemization, receipts, photos, bad-faith penalty; [§ 1942](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942): repair-and-deduct; [§ 1942.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.5): retaliation
 - [New York General Obligations Law § 7-108 (nysenate.gov)](https://www.nysenate.gov/legislation/laws/GOB/7-108): one-month cap, 14-day itemized statement, penalty
 - [Texas Property Code ch. 92 (statutes.capitol.texas.gov)](https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm): §§ 92.103, 92.104, 92.107, 92.108, 92.109 (deposit), § 92.0561 (repair-and-deduct), § 92.331 (retaliation)

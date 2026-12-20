@@ -202,6 +202,8 @@ End your reply with a short checklist **in the user's language**, keeping only t
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [BGB § 551, gesetze-im-internet.de](https://www.gesetze-im-internet.de/bgb/__551.html): deposit cap (3 months' rent excluding utility advances), instalments, separate account, interest belongs to the tenant, no waiver
 - [BGB § 543](https://www.gesetze-im-internet.de/bgb/__543.html) and [§ 569](https://www.gesetze-im-internet.de/bgb/__569.html): (2) Nr. 3 / (3) Nr. 1–2, termination without notice for rent arrears and the two-month grace payment
 - [BGB § 566a](https://www.gesetze-im-internet.de/bgb/__566a.html): deposit when the house is sold

@@ -170,6 +170,8 @@ Always keep the last item (not legal advice).
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [6098 sayılı Türk Borçlar Kanunu, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6098.pdf): m.93 (a deadline ending on a holiday moves to the next day that isn't one, unless agreed otherwise), m.301 (landlord's duty to maintain), m.305–308 (defects that appear later: repair, termination, rent reduction, compensation), m.317 (tenant's small maintenance), m.334 (return of the home, normal wear), m.342 (deposit: three-month cap, bank account, three-month rule)
 - [6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6325.pdf): mandatory mediation for tenancy disputes, added by Law 7445, in force since 1 September 2023 (m.18/B-1/a); m.18/A-11 (a side that skips the first meeting); m.18/A-13 (who pays the mediator when there's no agreement)
 - [6100 sayılı Hukuk Muhakemeleri Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6100.pdf): m.4 (tenancy disputes at the sulh hukuk mahkemesi), m.93 (a court period whose last day is an official holiday ends at the end of the next working day)

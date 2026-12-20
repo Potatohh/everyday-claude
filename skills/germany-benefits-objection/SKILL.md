@@ -159,6 +159,8 @@ End with a short checklist **in the user's language**, keeping only the items th
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [SGG § 84](https://www.gesetze-im-internet.de/sgg/__84.html): one-month objection period, where to file
 - [SGG § 64](https://www.gesetze-im-internet.de/sgg/__64.html) (3), [SGB X § 26](https://www.gesetze-im-internet.de/sgb_10/__26.html) (3) and [AO § 108](https://www.gesetze-im-internet.de/ao_1977/__108.html) (3): a period ending on a Saturday, Sunday or public holiday ends on the next working day (checked 19 December 2026)
 - [SGG § 66](https://www.gesetze-im-internet.de/sgg/__66.html): one year if the *Rechtsbehelfsbelehrung* is missing or wrong; [§ 67](https://www.gesetze-im-internet.de/sgg/__67.html): *Wiedereinsetzung*

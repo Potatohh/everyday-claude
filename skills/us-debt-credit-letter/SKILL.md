@@ -193,6 +193,8 @@ End with a short checklist **in the user's language**, keeping only items that f
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - FDCPA (Cornell LII): [15 U.S.C. § 1692c](https://www.law.cornell.edu/uscode/text/15/1692c), [§ 1692e](https://www.law.cornell.edu/uscode/text/15/1692e), [§ 1692g](https://www.law.cornell.edu/uscode/text/15/1692g), [§ 1692k](https://www.law.cornell.edu/uscode/text/15/1692k): contact limits, false threats, validation and disputes, damages
 - [12 CFR Part 1006 (Regulation F, ecfr.gov)](https://www.ecfr.gov/current/title-12/chapter-X/part-1006): § 1006.26(b) time-barred debts, § 1006.30(a) reporting before contact, § 1006.34 validation notice
 - FCRA (Cornell LII): [15 U.S.C. § 1681c](https://www.law.cornell.edu/uscode/text/15/1681c), [§ 1681c-2](https://www.law.cornell.edu/uscode/text/15/1681c-2), [§ 1681i](https://www.law.cornell.edu/uscode/text/15/1681i), [§ 1681s-2](https://www.law.cornell.edu/uscode/text/15/1681s-2): time limits on negative information, identity theft block, bureau investigation, furnisher duties

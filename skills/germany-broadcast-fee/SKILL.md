@@ -165,6 +165,8 @@ End with a short checklist **in the user's language**, keeping only items that f
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [Rundfunkbeitragsstaatsvertrag (RBStV), official text in the Brandenburg state law database](https://bravors.brandenburg.de/vertraege/rbstv): § 2 (per flat), § 4 (exemption, reduction, 3-year backdating, household, hardship), § 4a (second home), § 8 (registration, deregistration), § 10 (Festsetzungsbescheid, enforcement)
 - [rundfunkbeitrag.de: Befreiung oder Ermäßigung beantragen](https://www.rundfunkbeitrag.de/buergerinnen-und-buerger/formulare/befreiung-oder-ermaessigung-beantragen): official online forms
 - [VwGO § 80](https://www.gesetze-im-internet.de/vwgo/__80.html): no suspensive effect for public charges; suspension on application

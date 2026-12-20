@@ -166,6 +166,8 @@ End with a short checklist **in the user's language**, keeping only items that f
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [AufenthG § 81](https://www.gesetze-im-internet.de/aufenthg_2004/__81.html): application, continuing validity when applied for before expiry (para. 4), exceptions, late application, *Fiktionsbescheinigung* (para. 5)
 - [VwGO § 75](https://www.gesetze-im-internet.de/vwgo/__75.html): claim for inaction, generally not before three months
 - [BAMF: Migrationsberatung für Erwachsene (MBE)](https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/BeratungErwachsene/beratung-erwachsene-node.html) and the [BAMF-NAvI search](https://bamf-navi.bamf.de): free counselling near you

@@ -157,6 +157,8 @@ End with a short checklist **in the user's language**, keeping only items that f
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [Social Security Act § 303(a)(3) (ssa.gov)](https://www.ssa.gov/OP_Home/ssact/title03/0303.htm): states must give a fair hearing to claimants whose benefits are denied
 - [U.S. Department of Labor: unemployment insurance](https://www.dol.gov/general/topic/unemployment-insurance) and [state contacts](https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx) (CareerOneStop)
 - [U.S. Department of Labor, UIPL 02-16](https://oui.doleta.gov/dmstree/uipl/uipl2k16/uipl_0216.pdf): states' duty to give meaningful access to people with limited English, including free interpreters

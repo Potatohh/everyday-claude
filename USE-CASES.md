@@ -35,7 +35,7 @@ Three kinds of evidence, kept apart on purpose. Last updated 19 December 2026.
 
 | Kind | What there is | What it can't tell us |
 | --- | --- | --- |
-| 🤖 **Made-up tests, graded by AI** | All results so far: [75 written cases](evals/test-cases.md) (32 not yet run), AI agents playing users, and tests in [Claude and 13 other AI tools](README.md#use-with-other-ai-tools) (verified in 9 of them) | Whether real people get a draft they can use |
+| 🤖 **Made-up tests, graded by AI** | All results so far: [75 written cases](evals/test-cases.md) (26 not yet run), AI agents playing users, and tests in [Claude and 13 other AI tools](README.md#use-with-other-ai-tools) (verified in 9 of them) | Whether real people get a draft they can use |
 | 👥 **Reports from real users** | None confirmed yet | — |
 | ⚖️ **Checks by local experts** | None yet ([help](REVIEWING.md)) | — |
 

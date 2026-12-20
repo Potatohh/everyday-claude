@@ -185,6 +185,8 @@ End with a short checklist **in the user's language**, keeping only items that f
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [45 CFR § 147.136 (ecfr.gov)](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.136): internal appeals and external review for ACA plans
 - [29 CFR § 2560.503-1 (ecfr.gov)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-F/part-2560/section-2560.503-1): claims and appeals for job-based (ERISA) plans
 - [HealthCare.gov: appealing a health plan decision](https://www.healthcare.gov/appeal-insurance-company-decision/): internal appeals and external review in plain words

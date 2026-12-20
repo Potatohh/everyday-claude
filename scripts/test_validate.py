@@ -389,6 +389,23 @@ class ProfessionalEmailExampleTests(unittest.TestCase):
         self.assertIn("the sender does only what the user said they will do", text)
 
 
+class SourceLineTests(unittest.TestCase):
+    """20 Dec 2026: in the online runs almost no answer gave the user a link for what it relied on, and nothing said
+    whether a link was checked. Every country skill now says how to cite its Sources list without faking a check."""
+    SKILLS = ["turkey-official-petition", "turkey-consumer-complaint", "turkey-tenant-letter", "germany-benefits-objection",
+              "germany-broadcast-fee", "germany-immigration-office", "germany-tenant-letter", "us-billing-dispute",
+              "us-debt-credit-letter", "us-health-insurance-appeal", "us-tenant-letter", "us-unemployment-appeal"]
+
+    def test_country_skills_say_how_to_cite_sources(self):
+        for name in self.SKILLS:
+            text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=name):
+                self.assertIn("**When you rely on these in an answer:**", text)
+                self.assertIn('Write "checked today" only if you opened the page in this conversation', text)
+                self.assertIn("Never invent a link, an article or a page", text)
+                self.assertIn("after the draft (outside the letter itself)", text)
+
+
 class ModelRunRuleTests(unittest.TestCase):
     """Rules added after the free-model runs of 19 Dec 2026 (evals/test-cases.md, test log)."""
     RULES = [
@@ -403,6 +420,9 @@ class ModelRunRuleTests(unittest.TestCase):
         ("professional-email", r"No promise to confirm, come back or copy someone in unless the user said so", "PE-1 (20 Dec): 'I'll confirm the exact amount'"),
         ("turkey-official-petition", r"no answer in \*\*30 days\*\*, not 60 since Law 7331", "TP-8 (20 Dec): '60 gün cevap verilmezse' in both runs"),
         ("turkey-official-petition", r"there is \*\*no new 60 days\*\*", "deadline section mixed m.10 and m.11 (review, 20 Dec)"),
+        ("turkey-official-petition", r"Those 30 days are the office's time to answer, not the user's deadline", "TP-8 offline read the 30 days as the user's deadline (r6, 20 Dec)"),
+        ("turkey-official-petition", r"This pause doesn't apply in expedited cases \(\*ivedi yargılama\*, İYUK m\.20/A", "m.11 pause wrongly applied to ivedi cases (review, 20 Dec)"),
+        ("turkey-official-petition", r"For a petition or itiraz, keep this order: \(1\) what to do today, only steps the user can really do today", "TP-8 role-play (Ayşe 5/10): 'hand it in today' before the draft was filled"),
     ]
 
     def test_rules_are_present(self):

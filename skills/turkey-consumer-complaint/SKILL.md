@@ -194,6 +194,8 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [6502 sayılı Tüketicinin Korunması Hakkında Kanun (Ticaret Bakanlığı, güncel metin)](https://tuketici.ticaret.gov.tr/data/6401f7ae13b876ad78bc841c/Kanun%20Son.pdf): m.3 (definitions), m.11 (four rights, 30/60 business days), m.12 (2-year limit), m.15 (faulty services), m.48 (withdrawal), m.56 (warranty), m.68 (limit and where to apply), m.70 (decisions, objection), m.73/A (mediation), m.83 (general rules where the law is silent)
 - [6502 sayılı Kanun, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6502.pdf)
 - 2026 limit: Ticaret Bakanlığı tebliği, Resmî Gazete 23.12.2025, sayı 33116 (değeri 186.000 TL'nin altındaki uyuşmazlıklar)

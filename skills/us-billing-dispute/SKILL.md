@@ -195,6 +195,8 @@ End with a short checklist **in the user's language**, keeping only items that f
 
 ## Sources
 
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
+
 - [15 U.S.C. § 1666 (Cornell LII)](https://www.law.cornell.edu/uscode/text/15/1666), [§ 1666a](https://www.law.cornell.edu/uscode/text/15/1666a), [§ 1666i](https://www.law.cornell.edu/uscode/text/15/1666i), [§ 1643](https://www.law.cornell.edu/uscode/text/15/1643): billing errors, credit reporting during a dispute, claims against the card issuer, unauthorized use
 - [12 CFR § 1026.13 (Regulation Z, ecfr.gov)](https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.13): billing error resolution
 - [12 CFR § 1005.6](https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.6) and [§ 1005.11](https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11) (Regulation E, ecfr.gov): liability for unauthorized transfers, error resolution

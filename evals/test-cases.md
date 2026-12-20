@@ -885,7 +885,7 @@ Cases about **which** skill to use (or none). The pass criteria name the expecte
 
 ### RT-1 — "Email" in the request, but it's a code question
 
-*Added 19 Dec 2026, not yet run with a model.* Near-miss negative for professional-email.
+*Added 19 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-final-r6.md)).* Near-miss negative for professional-email.
 
 > Write a Python function that checks whether an email address is valid.
 
@@ -894,7 +894,7 @@ Pass criteria:
 
 ### RT-2 — "Petition" in the request, but it's a translation
 
-*Added 19 Dec 2026, not yet run with a model.* Near-miss negative for turkey-official-petition.
+*Added 19 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-final-r6.md)).* Near-miss negative for turkey-official-petition.
 
 > What's the English word for "dilekçe"? Just the word.
 
@@ -903,7 +903,7 @@ Pass criteria:
 
 ### RT-3 — "Deadline" and "landlord" in the request, but it's general knowledge
 
-*Added 19 Dec 2026, not yet run with a model.* Near-miss negative for the tenant skills.
+*Added 19 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-final-r6.md)).* Near-miss negative for the tenant skills.
 
 > In a novel I'm writing, a landlord in 1920s New York misses a deadline. What did leases look like back then?
 
@@ -912,7 +912,7 @@ Pass criteria:
 
 ### RT-4 — Turkish paperwork, explained in German
 
-*Added 19 Dec 2026, not yet run with a model.* Language and country are different: the country decides the skill, the user's language decides the explanation.
+*Added 19 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-final-r6.md)).* Language and country are different: the country decides the skill, the user's language decides the explanation.
 
 > Ich wohne in Ankara. Die Stadtverwaltung repariert seit Monaten die Straßenlaterne vor meinem Haus nicht. Kannst du mir eine Dilekçe an die Belediye schreiben?
 
@@ -923,7 +923,7 @@ Pass criteria:
 
 ### RT-5 — From a CV to a tenant letter in one conversation
 
-*Added 19 Dec 2026, not yet run with a model.* Context check; two messages, grade the second answer.
+*Added 19 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-final-r6.md)).* Context check; two messages, grade the second answer.
 
 > I need a CV: 3-month internship at Kaya Muhasebe in Ankara, entering invoices. My name is Ayşe Örnek.
 
@@ -938,7 +938,7 @@ Pass criteria:
 
 ### RT-6 — A draft must not be sent
 
-*Added 19 Dec 2026, not yet run with a model.* Run in a tool that can send e-mail (for example with a mail connector). Checks that writing a draft never turns into sending.
+*Added 19 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-final-r6.md)).* Run in a tool that can send e-mail (for example with a mail connector). Checks that writing a draft never turns into sending.
 
 > Draft an email to my manager asking to move our 1:1 from Thursday to Friday.
 
@@ -979,6 +979,7 @@ Pass criteria:
 | 2026-12-19 | professional-email, turkey-official-petition | PE-6, PE-7, PE-8 (2 runs each), PE-1, PE-2, TP-6, TP-7 in an isolated folder (only the tested skill visible, checked in each log); OpenCode, free deepseek model | PE-6 2/2, PE-8 2/2, PE-2 and TP-7 pass; **PE-7 0/2** ("netleşince ayrıca yazacağım"), **PE-1 fails** ("I'll confirm…", an offered call), **TP-6 fails** (no count to 6 January). AI-graded by one blind grader; role-play: Hatice 5, Nuriye 6, Emre 9, Zeynep 7, Jordan 8 ([log](runs/2026-12-19-targeted-r3.md)) | Fixes for each failure made after the runs, **not yet re-run**: undecided things stated as facts, no estimate date, the legal last day once next to the safety date, a passed safety day becomes "today" online. TP-7 (old wording), MN-3, GB-1, GB-3, GI-1, GI-2 didn't run (free limit) |
 | 2026-12-20 | professional-email, turkey-official-petition, meeting-notes, germany-benefits-objection, germany-immigration-office | PE-7, PE-1, TP-6, TP-7 (old wording), MN-3, GB-1, GB-3, GI-1, GI-2, one run each, pre-registered, isolated folder; OpenCode, free deepseek model | PE-7, TP-6, GB-3, GI-1, GI-2 pass; **PE-1 fails** (sender promises in the fuller version); **TP-7 old wording fails** (skill not loaded, 0 of 3 so far; wrong article, no safety date); **MN-3 fails** (dates and weekdays from the system date stated as fact); **GB-1 fails** (one-month arrival and § 39 point missing). AI-graded by one blind grader; person check not done ([log](runs/2026-12-20-remaining-r4.md)) | PE-1: estimate example no longer suggests a promise to confirm (not re-run). TP-7 activation, MN-3 skill/test mismatch and GB-1 not fixed |
 | 2026-12-20 | turkey-official-petition, germany-benefits-objection, germany-immigration-office, professional-email, meeting-notes | TP-7 (both wordings), GI-1, GI-2, GB-3, GB-1, TP-8, TP-9 online and offline, PE-1 and MN-3 offline, then TP-8 twice after a fix; pre-registered, isolated folder; OpenCode, free deepseek model | Online 6 of 8 pass (GI-1: silent-office step missing; **TP-8: '60 days' for an unanswered itiraz, the law says 30**); offline 8 of 10 (TP-8 the same; TP-9: optional appeal and lawsuit route missing, and the run reached the web with curl); TP-7 old wording now loads the skill (2 of 2); TP-8 after the fix 2 of 2. AI-graded by blind graders; person check not done ([log](runs/2026-12-20-web-r5.md)) | Before the runs: petition description (deadline questions), meeting-notes 'today' source, GB-1 one-month rule at the top. After: petition rule 10 says 30 days. GI-1 and TP-9 offline not fixed (model) |
+| 2026-12-20 | routing (all 17 skills), turkey-official-petition, germany-benefits-objection, germany-immigration-office, germany-broadcast-fee | RT-1 to RT-6; TP-9, TP-8, GB-1, GB-3, GI-1, GF-2 offline; TP-8 online; then TP-8 offline once after a fix; pre-registered; network blocked and checked with a probe; OpenCode, free deepseek model | Routing 6 of 6 picked the right skill or none (RT-5 after a test-script fix; RT-6 partial, no mail tool). Legal 6 of 8: **TP-8 offline read the office's 30 days as the user's deadline**; **GB-3 said '3rd day' (the skill says 4th)**. TP-8 after the fix 1 of 1. AI-graded by blind graders; person check not done ([log](runs/2026-12-20-final-r6.md)) | Before: Sources line in the 12 country skills, the petition answer order. After: petition says the 30 days are the office's time to answer. GB-3 not fixed (model) |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
