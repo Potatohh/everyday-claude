@@ -161,16 +161,16 @@ I'm not a programmer; I run this project together with Claude Code. I don't trus
 
 ## How we test the skills
 
-Every skill is tested before release, and so is every skill you contribute. Today that means **69 written test cases covering all 17 skills** (32 of them are new, from 19 December 2026, and have not been run with a model yet; seven more new ones ran with one free model on 19 December: RB-3 failed in a [small pilot](evals/runs/2026-12-19-pilot-rb3.md) and passed in 3 of 3 runs after the fix in a [second one](evals/runs/2026-12-19-pilot-rb3-2.md), and of six date cases run once each, [four passed and two failed](evals/runs/2026-12-19-date-cases.md)), plus role-play tests with realistic users, played by AI agents, for every skill. The automatic check counts the cases in [test-cases.md](evals/test-cases.md), so this number can't silently go out of date.
+Every skill is tested before release, and so is every skill you contribute. Today that means **73 written test cases covering all 17 skills** (32 of them are new, from 19 December 2026, and have not been run with a model yet; eleven more new ones ran with one free model on 19–20 December: RB-3 failed in a [small pilot](evals/runs/2026-12-19-pilot-rb3.md) and passed in 3 of 3 runs after the fix in a [second one](evals/runs/2026-12-19-pilot-rb3-2.md), and of six date cases run once each, [four passed and two failed](evals/runs/2026-12-19-date-cases.md), and of three new e-mail cases, [two passed and one failed](evals/runs/2026-12-19-targeted-r3.md), and the new date case GB-3 [passed](evals/runs/2026-12-20-remaining-r4.md) on 20 December; of the nine runs that day, five passed and four failed, and the fixes made since haven't been re-run yet), plus role-play tests with realistic users, played by AI agents, for every skill. The automatic check counts the cases in [test-cases.md](evals/test-cases.md), so this number can't silently go out of date.
 
 **Who checked what** (kept apart on purpose):
 - 🤖 **AI-graded tests:** every result on this page and in [evals/](evals/) so far, graded by AI agents (Claude) against written criteria, including the results for other companies' tools.
 - 👥 **Real users:** no confirmed user report yet; see [what we know about real use](USE-CASES.md#what-we-know-about-real-use).
-- ⚖️ **Local experts:** none of the country skills has been reviewed by one yet ([help](REVIEWING.md)).
+- ⚖️ **Local experts:** none of the country skills has been reviewed by one yet ([help](REVIEWING.md)). The legal rules added on 19–20 December 2026 were checked by an AI assistant against the official texts (mevzuat.gov.tr, gesetze-im-internet.de); that is not a legal review.
 
 1. **Tricky test requests.** Realistic requests where a quick answer goes wrong, for example a traffic fine challenged at the wrong office, or a deadline that people often miss. Each has written pass criteria.
 2. **A fresh, independent tester.** A new Claude agent that has only the skill file answers each request, and a separate agent grades the answer against the criteria.
-3. **Fix and re-run** until every case passes.
+3. **Fix and re-run.** Failed runs stay in the log, and a case isn't re-run just to get a pass; some cases still fail (see the test log).
 4. **A realistic user.** An agent plays the person who would really use the skill (for example a tenant in Germany with weak German and only a phone) and says whether they understood the answer and would act on it.
 
 To be clear about the limits: each case is a single run, graded by an AI agent against written criteria, not by a lawyer. The skills tell users to check important things with a professional. Changes to test criteria are logged in [test-cases.md](evals/test-cases.md#changes-to-the-pass-criteria), and all test cases and grading logs are public in [evals/](evals/).

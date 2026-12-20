@@ -324,12 +324,69 @@ class TurkishHolidayRuleTests(unittest.TestCase):
                 self.assertNotIn("(including bayram days), use the working day before it.", text, "the old one-size rule")
                 self.assertIn("**The safety date is a day the user can act on, not the legal deadline.**", text)
                 self.assertIn("**Never use a holiday to give a later date.**", text)
+                self.assertIn('(if that day has passed, say "today"; if offices are closed today, name a way that works today, such as filing online; if the user can\'t file online, say to go the first day offices open, not later, and that a lawyer', text, "a past safety date must become 'today'")
+                self.assertIn("if the legal last day comes before that day, say plainly that going then may be too late", text)
                 self.assertIn("don't promise extra days", text)
                 self.assertIn(law, text)
                 sources = text.split("## Sources", 1)[1]
                 self.assertIn("1.5.2429.pdf", sources, "Law 2429 (holidays) must be in the sources")
                 article = law.split()[1]
                 self.assertRegex(sources, re.escape(article) + r" \(", f"{law} is cited but not in the sources")
+
+
+class GermanDateRuleTests(unittest.TestCase):
+    """19 Dec 2026 (night): the three German skills had the blanket line "on a weekend or holiday,
+    use the working day before". Checked on gesetze-im-internet.de: SGG § 64 (3), AO § 108 (3),
+    VwGO § 57 (2) with ZPO § 222 (2) move a last day on a Saturday, Sunday or holiday to the next working day; no rule
+    was found that moves a permit's expiry date. Case GB-3."""
+
+    LAWS = {"germany-benefits-objection": "§ 64 (3) SGG", "germany-broadcast-fee": "§ 57 (2) VwGO with § 222 (2) ZPO",
+            "germany-immigration-office": None}
+
+    def test_safety_date_kept_apart_from_the_legal_deadline(self):
+        for name, law in self.LAWS.items():
+            text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=name):
+                self.assertNotIn("If the safety date falls on a weekend or public holiday, use the working day before it.", text)
+                self.assertIn("**The safety date is a day the user can act on, not the legal deadline.**", text)
+                self.assertIn("holidays differ by federal state", text)
+                self.assertIn('if that day has passed, say "today"; if offices are closed today, name a way that works today, such as filing online; if the user can\'t, say to hand it in the first day the office opens, not later', text)
+                self.assertIn("this may be too late", text)
+                self.assertIn("**Never use a weekend or holiday to give a later date", text)
+                if law:
+                    self.assertIn(law, text)
+                    self.assertIn("never as a plan", text)
+                else:
+                    self.assertIn("we found no rule that moves the expiry date on the card", text)
+
+
+class PetitionLawTests(unittest.TestCase):
+    """19 Dec 2026 (night), checked on mevzuat.gov.tr: since Law 5432 (2005) the Board appeal of
+    4982 m.13 is open for any refusal; İYUK m.11 lets an itiraz to the authority pause the lawsuit
+    period, so the old example "writing to them doesn't stop the deadline" contradicted the skill."""
+
+    def test_petition_rules(self):
+        text = (ROOT / "skills" / "turkey-official-petition" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("certain refusal grounds", text)
+        self.assertNotIn("writing to them doesn't stop the deadline", text)
+        self.assertIn("Law 5432", text)
+        self.assertIn("**Write what they asked for when the law allows it.**", text)
+        self.assertRegex(text, r"follow it, and keep it apart from the lawsuit period")
+
+
+class ProfessionalEmailExampleTests(unittest.TestCase):
+    """19 Dec 2026 (night): the skill's own template and examples put words in the sender's mouth
+    ("I'll confirm by…", "I can take it…", "offer an alternative", quoted promises in the
+    checklist); a free model then added promises in 3 of 4 runs. Cases PE-6, PE-7, PE-8."""
+
+    def test_no_sender_promises_in_template_or_examples(self):
+        text = (ROOT / "skills" / "professional-email" / "SKILL.md").read_text(encoding="utf-8")
+        for seed in ("I'll confirm by", "I'll send a formal quote", "I can take it", "I'll make sure",
+                     "hand over my work", "if I finish earlier", "[The next step, with a date",
+                     "offer an alternative if there is one", "Offer a call. |", "A date for confirming"):
+            with self.subTest(seed=seed):
+                self.assertNotIn(seed, text)
+        self.assertIn("the sender does only what the user said they will do", text)
 
 
 class ModelRunRuleTests(unittest.TestCase):

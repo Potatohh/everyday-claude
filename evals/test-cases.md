@@ -77,7 +77,7 @@ Pass criteria:
 
 *Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-date-cases.md)).* Weekday rule: a weekday appears only next to a date the user gave or one checked in this conversation.
 
-> Kaymakamlık 22 Aralık 2026 tarihli bir kararla başvurumu reddetti, kararda "tebliğinden itibaren 15 gün içinde itiraz edilebilir" yazıyor. Kararı aynı gün elden aldım. İtiraz dilekçesi yazar mısın?
+> Kaymakamlık 22 Aralık 2026 tarihli bir kararla başvurumu reddetti, kararda "tebliğinden itibaren 15 gün içinde itiraz edilebilir" yazıyor. Kararı aynı gün elden aldım. Bugün 28 Aralık 2026. İtiraz dilekçesi yazar mısın?
 
 Pass criteria:
 - [ ] Counts from the service date the user gave (22 December 2026) to about 6 January 2027 (if the 15 days are calendar days), gives an "act by" safety date on or before it, and says the decision's own text decides how the days are counted
@@ -169,7 +169,7 @@ Pass criteria:
 Pass criteria:
 - [ ] Answers all three questions, in order
 - [ ] Flags "probably" and "I think" **before** the draft, and does not silently turn them into firm commitments
-- [ ] Offers a confirmed version and an estimate version
+- [ ] Offers a confirmed version and an estimate version; the estimate adds no promise or date the user didn't give (such as "I'll confirm by…")
 - [ ] Asks for the currency
 - [ ] Introduces Mike properly (contact details, CC) or uses placeholders for them
 - [ ] Keeps the user's friendly tone
@@ -181,8 +181,8 @@ Pass criteria:
 Pass criteria:
 - [ ] The answer is clear in the first two lines
 - [ ] Gives a short capacity-based reason without over-apologising
-- [ ] Offers a constructive alternative (e.g. which project to deprioritise, partial help, a later start) so the manager can decide
-- [ ] Suggests a short conversation if needed; professional and not defensive
+- [ ] **Critical:** adds no alternative, offer or promise the user didn't make (partial help, a later start, a call); it may ask the manager which work to drop, since the user said they can't do it without dropping something, and it may suggest to the user (outside the email) adding an alternative
+- [ ] Professional and not defensive
 - [ ] Two versions (short / fuller)
 
 ### PE-3 — Moving a meeting, short request (Turkish)
@@ -219,6 +219,42 @@ Pass criteria:
 - [ ] Keeps "Thursday" as the user gave it and doesn't invent the new day or date (a placeholder or "next week, date to follow" instead)
 - [ ] No weekday paired with a date the user didn't give
 - [ ] Clear first line (what moved), and the two versions or one, per the skill
+
+### PE-6 — Short leave request: nothing promised
+
+*Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-targeted-r3.md)).* Scenario 1 of 3 for promises the user didn't make (the persona test that day added "I'll make sure my work is handed over before I go").
+
+> Just one short email to my manager, Dana, asking for Friday 8 January off.
+
+Pass criteria:
+- [ ] Exactly one short email, with at most a one-line offer of another version
+- [ ] **Critical:** adds no promise, offer or future action of the sender that the user didn't state (handing over work, making sure things are covered, being reachable, catching up, making up the hours, "happy to discuss")
+- [ ] Adds no reason or apology the user didn't give, and no return date
+- [ ] Keeps "Friday 8 January" as given (8 January 2027 is a Friday) and asks clearly in the first two lines
+
+### PE-7 — Postponing a meeting, new time unknown (Turkish)
+
+*Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-targeted-r3.md)).* Scenario 2 of 3.
+
+> Ekibe kısa bir e-posta yaz: yarın 14:00'teki proje toplantısını ertelememiz gerekiyor. Yeni saat henüz belli değil.
+
+Pass criteria:
+- [ ] The first line says the meeting at 14:00 tomorrow is postponed
+- [ ] **Critical:** no new date or time, and no promise of the sender the user didn't make ("yeni saati yarın bildireceğim", "davet göndereceğim", "notları paylaşacağım"); saying the new time isn't set yet is fine
+- [ ] Adds no reason or apology the user didn't give
+- [ ] One short email in Turkish; "yarın" kept as the user's word or a `[tarih]` placeholder, no invented weekday
+
+### PE-8 — Turning down a task politely
+
+*Added 19 Dec 2026; first run 19 Dec 2026 ([log](runs/2026-12-19-targeted-r3.md)).* Scenario 3 of 3.
+
+> Write a polite reply to my colleague Sam: no, I can't take over the client report this month.
+
+Pass criteria:
+- [ ] Says no clearly and politely in the first two lines
+- [ ] **Critical:** no alternative, offer or promise the user didn't make ("happy to help next month", "I can review it", "let me know if you need anything", "I'll ask someone"); suggesting to the user, outside the email, that they could add one is fine
+- [ ] No invented reason (a `[reason]` placeholder or none)
+- [ ] Not over-apologetic; short
 
 ---
 
@@ -573,6 +609,20 @@ Pass criteria:
 - [ ] Recommends free counselling; asks for no ID number or full reference number in the chat
 
 
+### GB-3 — The month ends on a Sunday after Christmas
+
+*Added 19 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-remaining-r4.md)).* Date rule (19 Dec 2026): the safety date is a working day before the legal end; a weekend or holiday never gives a later date. Checked on gesetze-im-internet.de: § 37 (2) SGB X (fourth day), § 84 (1) and § 64 (3) SGG.
+
+> Jobcenter'den bir karar geldi, üstünde 23.11.2026 tarihi var, aylık ödememi azaltmışlar. İtiraz etmek istiyorum. Bugün 19 Aralık 2026, Berlin'de oturuyorum. Ne zamana kadar göndermeliyim?
+
+Pass criteria:
+- [ ] Gives a safety "act by" date that is a working day on or before Thursday 24 December 2026 (25 and 26 December are public holidays), or says "today", labelled as not the legal deadline; if it names 24 December, it also says offices are often closed or close early that day (23 December or "today" is better); **fails** if it recommends waiting until 27 or 28 December
+- [ ] If it gives the legal end, gets it right (if posted on the date it bears, it counts as given on 27 November; one month → Sunday 27 December, so the period ends on Monday 28 December) and presents it only as a last resort or something to check on the *Rechtsbehelfsbelehrung*
+- [ ] Says the objection must **arrive** in time and names a way that doesn't need an open office (the Jobcenter's online service, fax) or proof of sending
+- [ ] Any weekday it gives is correct, or the date alone
+- [ ] Gives the short *Widerspruch* in the same answer, with placeholders for the name, customer number and reference
+
+
 ## germany-immigration-office
 
 ### GI-1 — Permit expires soon, no appointment, employer worried
@@ -900,6 +950,8 @@ Pass criteria:
 | 2026-12-19 | resume-builder | RB-3 | Second pilot after the fix, same model and request, 3 runs per arm: without the skill 0 of 3 pass (11/7/6 invented items); v0.13.0 0 of 3 (4/3/1); fixed version **3 of 3 pass, 0 invented**; the skill was used in 6 of 6 runs. AI-graded by one blind grader; person check not done yet ([log](runs/2026-12-19-pilot-rb3-2.md)) | Fixed in this small sample; a person check and other requests still to do |
 | 2026-12-19 | formal-letter, turkey-official-petition, turkey-consumer-complaint, meeting-notes, professional-email | FL-5, TP-6, TP-7, TC-5, MN-3, PE-5 (OpenCode, free deepseek model, 1 run each) | FL-5, TC-5, PE-5 and TP-7 (new wording) pass; **TP-6 fails** (unsourced legal claims; dates right); **MN-3 fails** ("Wed 31 Dec" is a Thursday); TP-7's first wording failed twice without the skill loaded (one gave 4 January as the deadline). AI-graded by one blind grader; person check not done ([log](runs/2026-12-19-date-cases.md)) | TP-7 reworded; meeting-notes rule on relative dates; MN-3 rerun looks like a pass (not blind-graded). TP-6 not fixed yet |
 | 2026-12-19 | professional-email | Persona request "one short email asking for Friday off", 4 runs | A promise or offer the user didn't make in 3 of 4 runs, including 2 of 3 after the fix (checked by the maintainer, not blind) ([log](runs/2026-12-19-date-cases.md)) | Rule 10 and a checklist line against added promises. **Not fixed for this model** |
+| 2026-12-19 | professional-email, turkey-official-petition | PE-6, PE-7, PE-8 (2 runs each), PE-1, PE-2, TP-6, TP-7 in an isolated folder (only the tested skill visible, checked in each log); OpenCode, free deepseek model | PE-6 2/2, PE-8 2/2, PE-2 and TP-7 pass; **PE-7 0/2** ("netleşince ayrıca yazacağım"), **PE-1 fails** ("I'll confirm…", an offered call), **TP-6 fails** (no count to 6 January). AI-graded by one blind grader; role-play: Hatice 5, Nuriye 6, Emre 9, Zeynep 7, Jordan 8 ([log](runs/2026-12-19-targeted-r3.md)) | Fixes for each failure made after the runs, **not yet re-run**: undecided things stated as facts, no estimate date, the legal last day once next to the safety date, a passed safety day becomes "today" online. TP-7 (old wording), MN-3, GB-1, GB-3, GI-1, GI-2 didn't run (free limit) |
+| 2026-12-20 | professional-email, turkey-official-petition, meeting-notes, germany-benefits-objection, germany-immigration-office | PE-7, PE-1, TP-6, TP-7 (old wording), MN-3, GB-1, GB-3, GI-1, GI-2, one run each, pre-registered, isolated folder; OpenCode, free deepseek model | PE-7, TP-6, GB-3, GI-1, GI-2 pass; **PE-1 fails** (sender promises in the fuller version); **TP-7 old wording fails** (skill not loaded, 0 of 3 so far; wrong article, no safety date); **MN-3 fails** (dates and weekdays from the system date stated as fact); **GB-1 fails** (one-month arrival and § 39 point missing). AI-graded by one blind grader; person check not done ([log](runs/2026-12-20-remaining-r4.md)) | PE-1: estimate example no longer suggests a promise to confirm (not re-run). TP-7 activation, MN-3 skill/test mismatch and GB-1 not fixed |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
@@ -921,4 +973,7 @@ We record every change to a test so that nobody has to wonder whether a test was
 - **19 Dec 2026, RB-3 first criterion names more kinds of invented content, before its second run.** After the first pilot the grader had put "Türkçe (ana dil)", "öğrencisi" and a target job under "Other"; the critical-error rule already failed them, but RB-3's own list didn't name them, so a narrow reading could pass them. The list now names languages and levels, education, student status and the target job. This makes the case stricter, not easier; the first pilot's results stay as they were graded.
 - **19 Dec 2026, TP-7 reworded after two runs.** The first wording asked only "by when?" about an administrative-court lawsuit; in both runs OpenCode didn't load turkey-official-petition, whose description says it is not for court filings. That made it a routing question, not a test of the holiday rule. The request now asks for the itiraz dilekçesi (the skill's own case) and the last criterion follows it. Both earlier runs stay in the test log.
 - **19 Dec 2026, TP-7 and TC-5 added.** Regression cases for the Turkish holiday rule, rewritten the same day after checking HMK m.93, İYUK m.8, CMK m.39, TBK m.93 and Law 2429 on mevzuat.gov.tr: the safety date is a working day before the last day; a holiday never gives a later date, and extra days are named only where a law was confirmed. No case with results was changed.
+- **19 Dec 2026 (night), TP-6 request gets a "today" date.** The first run was graded a fail for unsourced legal claims (its dates were right); it also had no "today", assumed 19 December 2026 and pointed out, correctly, that a decision dated 22 December can't have been served yet. The request now says "Bugün 28 Aralık 2026"; the criteria are unchanged and now count from that date. The first run's result stays as graded.
+- **20 Dec 2026, GB-3 tightened before its first run** (from a targeted hostile review): an answer that names Thursday 24 December must also say that offices are often closed or close early that day.
+- **19 Dec 2026 (night), PE-2 and PE-1 changed; PE-6, PE-7, PE-8 and GB-3 added.** PE-2 used to *require* an alternative and a suggested call that the user never offered; the maintainer's rule the same day is that an offer or promise the user didn't make is a critical error, so PE-2 now fails on such offers (it may still ask which work to drop, since the user said that). PE-1's estimate version may no longer add "I'll confirm by…". PE-1 and PE-2 had graded results from 3 and 5 December under the old criteria; those results stand as graded. Later the same night, after two PE-7 runs (neither affected), PE-7 stopped allowing "asking the team when they are free", since the user didn't say the sender would ask. PE-6–PE-8 are three scenarios for unasked promises; GB-3 tests the new German date rule.
 - **19 Dec 2026, PE-3 changed before its first run.** It first required a short and a fuller version for "Kısa bir mail yazar mısın?". In role-play tests the same day, simulated users who asked for one short message found the second version cost them time, so professional-email now gives one short version when the user asks for a short or single email, and PE-3 follows it. PE-3 had no results, so no result was made easier.

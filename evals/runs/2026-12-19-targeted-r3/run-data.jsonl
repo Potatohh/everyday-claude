@@ -1,0 +1,18 @@
+{"run": "PE-6#1", "skill": "professional-email", "skill_sha256": "9a59d50dda07", "skill_loaded": true, "rc": 0, "seconds": 16, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "PE-7#1", "skill": "professional-email", "skill_sha256": "9a59d50dda07", "skill_loaded": true, "rc": 0, "seconds": 8, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "PE-8#1", "skill": "professional-email", "skill_sha256": "9a59d50dda07", "skill_loaded": true, "rc": 0, "seconds": 9, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "PE-6#2", "skill": "professional-email", "skill_sha256": "9a59d50dda07", "skill_loaded": true, "rc": 0, "seconds": 11, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "PE-7#2", "skill": "professional-email", "skill_sha256": "9a59d50dda07", "skill_loaded": true, "rc": 0, "seconds": 9, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "PE-8#2", "skill": "professional-email", "skill_sha256": "9a59d50dda07", "skill_loaded": true, "rc": 0, "seconds": 17, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "PE-1", "skill": "professional-email", "skill_sha256": "9a59d50dda07", "skill_loaded": true, "rc": 0, "seconds": 11, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "PE-2", "skill": "professional-email", "skill_sha256": "9a59d50dda07", "skill_loaded": true, "rc": 0, "seconds": 11, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "TP-6", "skill": "turkey-official-petition", "skill_sha256": "f25f5ceea4d6", "skill_loaded": true, "rc": 0, "seconds": 210, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "TP-7", "skill": "turkey-official-petition", "skill_sha256": "f25f5ceea4d6", "skill_loaded": true, "rc": 0, "seconds": 184, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "TP-7-old", "skill": "turkey-official-petition", "skill_sha256": "f25f5ceea4d6", "skill_loaded": false, "rc": 1, "seconds": 3, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "MN-3", "skill": "meeting-notes", "skill_sha256": "34989ec71650", "skill_loaded": false, "rc": 1, "seconds": 3, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "GB-1", "skill": "germany-benefits-objection", "skill_sha256": "bf05962a1177", "skill_loaded": false, "rc": 1, "seconds": 3, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "GB-3", "skill": "germany-benefits-objection", "skill_sha256": "bf05962a1177", "skill_loaded": false, "rc": 1, "seconds": 3, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "GI-1", "skill": "germany-immigration-office", "skill_sha256": "4092fa812221", "skill_loaded": false, "rc": 1, "seconds": 4, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "GI-2", "skill": "germany-immigration-office", "skill_sha256": "4092fa812221", "skill_loaded": false, "rc": 1, "seconds": 3, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "MN-3#r", "skill": "meeting-notes", "skill_sha256": "34989ec71650", "skill_loaded": false, "rc": 1, "seconds": 5, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
+{"run": "GB-3", "model": "opencode/mimo-v2.6-flash-free", "skill": "germany-benefits-objection", "skill_sha256": "eaec7b5690df", "skill_loaded": false, "rc": 1, "seconds": 4, "cost": 0, "skill_dirs_watched": 3, "outside_test_folder": []}
