@@ -421,6 +421,12 @@ class ModelRunRuleTests(unittest.TestCase):
         ("turkey-official-petition", r"no answer in \*\*30 days\*\*, not 60 since Law 7331", "TP-8 (20 Dec): '60 gün cevap verilmezse' in both runs"),
         ("turkey-official-petition", r"there is \*\*no new 60 days\*\*", "deadline section mixed m.10 and m.11 (review, 20 Dec)"),
         ("turkey-official-petition", r"Those 30 days are the office's time to answer, not the user's deadline", "TP-8 offline read the 30 days as the user's deadline (r6, 20 Dec)"),
+        ("professional-email", r"not \"Thursday no longer works on my side\"", "RT-6 invented a reason and an offer (r6, 20 Dec)"),
+        ("professional-email", r"no offer of flexibility the user didn't make", "RT-6 fuller version offered to fit around another time (r7, 20 Dec)"),
+        ("turkey-official-petition", r"is usually \*\*30 days\*\*, not 60 \(m\.20/A\)", "IV-CHECK gave 60 days in an ivedi case (r7, 20 Dec)"),
+        ("germany-benefits-objection", r"Not the third day: that was the old rule", "GB-3 said '3rd day' (r6, 20 Dec)"),
+        ("germany-benefits-objection", r"24 and 31 December are not public holidays", "GB-3 called 24 Dec a holiday (r6, 20 Dec)"),
+        ("turkey-official-petition", r"Never state an event the user didn't mention either", "RT-4 stated an earlier report the user never made (r6, 20 Dec)"),
         ("turkey-official-petition", r"This pause doesn't apply in expedited cases \(\*ivedi yargılama\*, İYUK m\.20/A", "m.11 pause wrongly applied to ivedi cases (review, 20 Dec)"),
         ("turkey-official-petition", r"For a petition or itiraz, keep this order: \(1\) what to do today, only steps the user can really do today", "TP-8 role-play (Ayşe 5/10): 'hand it in today' before the draft was filled"),
     ]

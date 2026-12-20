@@ -161,12 +161,29 @@ I'm not a programmer; I run this project together with Claude Code. I don't trus
 
 ## How we test the skills
 
-Every skill is tested before release, and so is every skill you contribute. Today that means **75 written test cases covering all 17 skills** (26 of them are new, from 19 December 2026, and have not been run with a model yet; thirteen more new ones ran with one free model on 19–20 December: RB-3 failed in a [small pilot](evals/runs/2026-12-19-pilot-rb3.md) and passed in 3 of 3 runs after the fix in a [second one](evals/runs/2026-12-19-pilot-rb3-2.md), and of six date cases run once each, [four passed and two failed](evals/runs/2026-12-19-date-cases.md), and of three new e-mail cases, [two passed and one failed](evals/runs/2026-12-19-targeted-r3.md), and the new date case GB-3 [passed](evals/runs/2026-12-20-remaining-r4.md) on 20 December; of the nine runs that day, five passed and four failed; in a later [online and offline round](evals/runs/2026-12-20-web-r5.md) the new legal cases TP-8 and TP-9 ran too, TP-8 failed in both until a fix and then passed twice on the same case, and 14 of 17 valid runs passed; in a [last round](evals/runs/2026-12-20-final-r6.md) with the network blocked, the six routing cases picked the right skill or none, and 6 of 8 legal runs passed, with TP-8 and GB-3 failing offline), plus role-play tests with realistic users, played by AI agents, for every skill. The automatic check counts the cases in [test-cases.md](evals/test-cases.md), so this number can't silently go out of date.
+Every skill is tested before release, and so is every skill you contribute. The results come in five kinds, kept apart on purpose, because passing one says nothing about the others.
 
-**Who checked what** (kept apart on purpose):
-- 🤖 **AI-graded tests:** every result on this page and in [evals/](evals/) so far, graded by AI agents (Claude) against written criteria, including the results for other companies' tools.
-- 👥 **Real users:** no confirmed user report yet; see [what we know about real use](USE-CASES.md#what-we-know-about-real-use).
-- ⚖️ **Local experts:** none of the country skills has been reviewed by one yet ([help](REVIEWING.md)). The legal rules added on 19–20 December 2026 were checked by an AI assistant against the official texts (mevzuat.gov.tr, gesetze-im-internet.de); that is not a legal review.
+1. ⚙️ **Automatic checks (no AI model).** `scripts/validate.py` checks the files: 17 skills, 75 test cases, links, counts, the changelog version, and that no real e-mail address or user folder is published. `scripts/test_validate.py` (54 tests) breaks a copy of the repository on purpose to prove each check catches what it should. Both pass. They show the files are consistent, **not** that the answers are good.
+2. 🧪 **Model runs, graded by AI.** There are **75 written test cases covering all 17 skills** (26 of them have not been run with a model yet; list: [test-cases.md](evals/test-cases.md)). The automatic check counts them, so the number can't silently go out of date. The latest rounds used one free model in an isolated folder, each case run once and graded blind by AI agents (Claude). Failures stay in the logs:
+   - an [RB-3 CV pilot](evals/runs/2026-12-19-pilot-rb3-2.md) (the fixed version passed 3 of 3; a [re-check](evals/runs/2026-12-19-pilot-rb3-2-regrade.md) by two more AI graders found one of those 3 disputed);
+   - [date cases](evals/runs/2026-12-19-date-cases.md): 4 of 6;
+   - [e-mail cases](evals/runs/2026-12-19-targeted-r3.md): 2 of 3;
+   - a [20 December round](evals/runs/2026-12-20-remaining-r4.md): 5 of 9;
+   - an [online and offline round](evals/runs/2026-12-20-web-r5.md): 14 of 17 valid runs;
+   - a [final round with the network blocked](evals/runs/2026-12-20-final-r6.md): 6 of 8 legal runs;
+   - [targeted re-tests](evals/runs/2026-12-20-retest-r7.md): 3 of 5, then 2 of 2 after fixes.
+3. 🧭 **Skill activation (does the right skill load, or none?).**
+   - The six routing cases, with all 17 skills installed, picked the right skill or none, once each on one free model ([log](evals/runs/2026-12-20-final-r6.md)).
+   - RT-6 was re-run with a fake mail tool that can't send: the draft was shown and nothing was sent or saved ([log](evals/runs/2026-12-20-retest-r7.md)).
+   - Other AI tools: see [the compatibility table](#use-with-other-ai-tools).
+4. 🎭 **AI role-play.** AI agents play the person who would use a skill (for example a tenant in Germany with weak German and only a phone). They say whether they understood the answer and would act on it. They are not real people: a score like "6/10" is an AI's guess at usability.
+5. 👥 ⚖️ **People.**
+   - **Real users:** no confirmed user report yet; see [what we know about real use](USE-CASES.md#what-we-know-about-real-use).
+   - **Person check of the AI grades:** not done yet.
+   - **Local experts:** none of the country skills has been reviewed by one yet ([help](REVIEWING.md)). The legal rules added on 19–20 December 2026 were checked by an AI assistant against the official texts (mevzuat.gov.tr, gesetze-im-internet.de); that is not a legal review.
+   - **About sources:** a link in a skill's "Sources" list shows where a rule comes from. It doesn't mean a person has confirmed that the page says it.
+
+How a model test works:
 
 1. **Tricky test requests.** Realistic requests where a quick answer goes wrong, for example a traffic fine challenged at the wrong office, or a deadline that people often miss. Each has written pass criteria.
 2. **A fresh, independent tester.** A new Claude agent that has only the skill file answers each request, and a separate agent grades the answer against the criteria.

@@ -98,7 +98,7 @@ Ask only for what is missing:
 4. Name, address, phone (and e-mail if they want an e-mail reply). **Don't ask for the T.C. kimlik no in the chat:** put `[T.C. Kimlik No]` in the petition and tell the user to write it in themselves on the final copy.
 5. Documents they can attach
 
-**Never invent** an ID number, address, date, reference number or name. Put a bracketed placeholder instead: `[T.C. Kimlik No]`.
+**Never invent** an ID number, address, date, reference number or name. Put a bracketed placeholder instead: `[T.C. Kimlik No]`. Never state an event the user didn't mention either (an earlier report, a visit, photos, witnesses): the user signs the petition. If it might help, put it in a bracket marked optional (`[varsa: … tarihinde … numarasıyla bildirdim]`) and ask.
 
 For an **itiraz**, also ask: *When was the decision served on you (tebliğ tarihi)?* — you need it for the deadline warning in Step 5.
 
@@ -173,7 +173,7 @@ Tell the user, in plain words:
 - **Talep/şikâyet (3071):** The institution must answer **within 30 days**.
 - **Bilgi edinme (4982):** Answer **within 15 business days** (up to 30 business days if they notify you of an extension). If refused, the user can appeal to the *Bilgi Edinme Değerlendirme Kurulu* **within 15 days** of being notified (optional, for any refusal; it pauses the lawsuit period).
 - **Request for a new administrative act (İYUK m.10):** If there is **no answer within 30 days**, the request counts as rejected; a lawsuit at the administrative court generally must be filed **within 60 days** after that (30 days for tax courts).
-- **İtiraz against a decision already made (İYUK m.11):** filed within the lawsuit period, it pauses that period. After a refusal or **30 days** without an answer the period runs again, and the days used before the itiraz still count: there is **no new 60 days**. Those 30 days are the office's time to answer, not the user's deadline: the user's deadline to file the itiraz is the lawsuit period from the decision. This pause doesn't apply in expedited cases (*ivedi yargılama*, İYUK m.20/A, e.g. public tenders or urgent expropriation): there the period keeps running, so say to see a lawyer now. These deadlines are strict and courts check them on their own. **If the user may want to sue, say clearly that they should speak to a lawyer now, not after the deadline passes.**
+- **İtiraz against a decision already made (İYUK m.11):** filed within the lawsuit period, it pauses that period. After a refusal or **30 days** without an answer the period runs again, and the days used before the itiraz still count: there is **no new 60 days**. Those 30 days are the office's time to answer, not the user's deadline: the user's deadline to file the itiraz is the lawsuit period from the decision. This pause doesn't apply in expedited cases (*ivedi yargılama*, İYUK m.20/A, e.g. public tenders or urgent expropriation): there the period keeps running and is usually **30 days**, not 60 (m.20/A), so say to see a lawyer now. These deadlines are strict and courts check them on their own. **If the user may want to sue, say clearly that they should speak to a lawyer now, not after the deadline passes.**
 
 - **İdari para cezası:** 15 days from service to the *sulh ceza hakimliği* (5326 m.27). Paying the fine (including the early-payment discount) does not remove the right to challenge it.
 
