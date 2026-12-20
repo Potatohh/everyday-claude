@@ -82,3 +82,5 @@ One blind AI grader (Claude Sonnet) graded them in random order. It was told to 
 - It would remove the connecting facts by design.
 - The cost: a less finished-looking draft, and one more rule plus a new test round.
 - It is listed for the next release.
+
+*Note added 20 December 2026, evening (the grades above are unchanged):* the fill-in approach was added and checked in [petition-fillin-r11](2026-12-20-petition-fillin-r11.md); PF-2 failed again there.

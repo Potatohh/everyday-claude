@@ -96,10 +96,10 @@ Ask only for what is missing:
 1. Which institution and, if known, which unit (e.g., "Kadıköy Belediyesi — Fen İşleri Müdürlüğü")
 2. What happened, with dates, places and any reference numbers (evrak no, tebligat tarihi, abone no, öğrenci no)
 3. Exactly what the user wants as the outcome
-4. Name, address, phone (and e-mail if they want an e-mail reply). **Don't ask for the T.C. kimlik no in the chat:** put `[T.C. Kimlik No]` in the petition and tell the user to write it in themselves on the final copy.
+4. Name, address, phone (and e-mail if they want an e-mail reply). **Don't ask for the T.C. kimlik no in the chat:** leave the optional `[T.C. Kimlik No]` field for the user to fill in on the final copy, if they want to.
 5. Documents they can attach
 
-**Never invent** an ID number, address, date, reference number or name. Put a bracketed placeholder instead: `[T.C. Kimlik No]`. Never state an event, evidence, harm or personal detail the user didn't give either (an earlier report, a visit, photos, documents, witnesses, a danger or damage, where they live or who they are): the user signs the petition. If it might help, put it in a bracket marked optional (`[varsa: … tarihinde … numarasıyla bildirdim]`) and ask.
+**Never invent** an ID number, address, date, reference number or name. Put a bracketed placeholder instead: `[T.C. Kimlik No]`. Never state an event, evidence, harm or personal detail the user didn't give either (an earlier report, a visit, photos, documents, witnesses, a danger or damage, where they live or who they are): the user signs the petition. If it might help, put it in a bracket marked optional (`[varsa: … tarihinde … numarasıyla bildirdim]`) and ask. **If the user gave only a sentence or two,** the facts are their sentences and nothing more: for a link the story seems to need but they didn't give (how they learned of it, whether a reason was given, who is responsible, what happened first), put a short fill-in question (`[Artış size nasıl bildirildi?]`) instead of a sentence. If they gave the facts, write them normally, with no extra placeholders.
 
 For an **itiraz**, also ask: *When was the decision served on you (tebliğ tarihi)?* — you need it for the deadline warning in Step 5.
 
@@ -137,7 +137,7 @@ nedenlerle [somut talep] hususunda gereğinin yapılmasını ve tarafıma
 ADRES     : [Açık adres]
 TELEFON   : [Telefon]
 E-POSTA   : [İsteğe bağlı]
-T.C. NO   : [T.C. Kimlik No]
+T.C. NO   : [isteğe bağlı: T.C. Kimlik No]
 
 EKLER     :
 1- [varsa: belgenin adı] ([sayfa sayısı] sayfa)
@@ -145,7 +145,7 @@ EKLER     :
 
 ### Rules a professional follows
 
-- **Name, signature and address are mandatory.** A petition without the applicant's name, signature and home or work address **is not examined** (3071 m.4 and m.6/c). A paper petition needs a wet signature whether it's handed in or posted; one sent by KEP needs an e-signature. Never drop them to "keep it short". A petition with no clear subject is also not examined (m.6/a).
+- **Name, signature and address are mandatory.** A petition without the applicant's name, signature and home or work address **is not examined** (3071 m.4 and m.6/c). A paper petition needs a wet signature whether it's handed in or posted; one sent by KEP needs an e-signature. Never drop them to "keep it short". A petition with no clear subject is also not examined (m.6/a). **3071 doesn't require the T.C. kimlik no:** keep it an optional field and never say a petition isn't processed without it. A specific channel (an online form, KEP, a 4982 application) may ask for it: say to check that channel's form.
 - **Foreigners** may petition only if they **reside in Türkiye**, on a reciprocity basis, and the petition must be written in Turkish (3071 m.3). For bilgi edinme the same residence and reciprocity conditions apply (4982 m.4).
 - **One petition, one request.** Two unrelated requests get split into two petitions; otherwise one gets answered and the other forgotten.
 - **Address the unit, not the person.** "… MÜDÜRLÜĞÜNE", "… BAŞKANLIĞINA", "… DEKANLIĞINA", "… VALİLİĞİNE", "… KAYMAKAMLIĞINA". Use the correct Turkish case suffix (‑NA/‑NE/‑YA/‑YE). If the unit is unknown, address the head of the institution ("… BELEDİYE BAŞKANLIĞINA") — 3071 m.5 requires an institution to forward a petition sent to the wrong office.

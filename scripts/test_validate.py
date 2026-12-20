@@ -433,6 +433,8 @@ class ModelRunRuleTests(unittest.TestCase):
         ("turkey-official-petition", r"count 30\) and no pause for an itiraz", "release-r8: the safety date never counts a pause"),
         ("turkey-official-petition", r"Dilekçedeki her olay, zarar, kişisel bilgi ve ek sizin beyanınız", "FC-3: the user checks statements and attachments before filing"),
         ("turkey-official-petition", r"söylemediyse bu paragrafı yazmayın", "FC-3: the layout no longer asks who the user is"),
+        ("turkey-official-petition", r"If the user gave only a sentence or two,\*\* the facts are their sentences and nothing more.*fill-in question", "PF-2: connecting facts become fill-in questions"),
+        ("turkey-official-petition", r"3071 doesn't require the T\.C\. kimlik no", "PF-1: a petition isn't refused for a missing T.C. no (3071 m.4)"),
         ("germany-benefits-objection", r"No lawyer has reviewed this guide yet, so don't compute the legal last day", "v0.14.0 limit on unreviewed date maths (20 Dec)"),
         ("turkey-official-petition", r"This pause doesn't apply in expedited cases \(\*ivedi yargılama\*, İYUK m\.20/A", "m.11 pause wrongly applied to ivedi cases (review, 20 Dec)"),
         ("turkey-official-petition", r"For a petition or itiraz, keep this order: \(1\) what to do today, only steps the user can really do today", "TP-8 role-play (Ayşe 5/10): 'hand it in today' before the draft was filled"),
