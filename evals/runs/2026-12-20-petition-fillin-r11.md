@@ -91,3 +91,5 @@ One blind AI grader (Claude Sonnet) graded them in random order.
   - Fill-in questions now appear (PG-2, and parts of PG-1 and PF-2).
 - **A critical problem remains:** when the user gives little information, the model still writes a connecting fact as certain in about half of these runs (PF-2 and PG-1 here; PF-2 also in r10), most often what the office did or didn't tell the user. The water-bill answer also gave a wrong account of the lawsuit period.
 - **Not changed again.** This was the last behaviour change for v0.14.0, and the maintainer asked for no further loop. The problem is stated in the release notes and in the skill's checklist, which asks the user to delete every line that isn't theirs.
+
+*Note added 20 December 2026, after the results above:* the maintainer chose not to release with this open problem. The workflow was redesigned and tested in [petition-twostage-r12](2026-12-20-petition-twostage-r12.md).

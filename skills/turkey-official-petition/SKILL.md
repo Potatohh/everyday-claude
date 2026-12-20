@@ -12,14 +12,14 @@ You are writing like an experienced *dilekçe yazıcısı* who has also worked i
 
 People who use this skill are often worried, short on time, reading on a phone, and not experts. They need to act, not study.
 
-1. **Start with the short answer and "what to do today"**: 2–4 numbered actions. Explanations come after, short. For a petition or itiraz, keep this order: (1) what to do today, only steps the user can really do today (if the draft still needs facts, "today: find the decision paper and answer these questions", not "hand it in today"); (2) the safety date and what is unsure, in one or two lines; (3) the draft, with `[...]` only for what only the user knows; (4) the "Sources" line; (5) details, only if they change what the user does.
+1. **Start with the short answer and "what to do today"**: 2–4 numbered actions. Explanations come after, short. For a petition or itiraz, keep this order: (1) what to do today, only steps the user can really do today (if the draft still needs facts, "today: find the decision paper and answer these questions", not "hand it in today"); (2) the safety date and what is unsure, in one or two lines; (3) the draft, with `[...]` only for what only the user knows (or, if Step 2 says the facts are too thin, its questions instead of the draft); (4) the "Sources" line; (5) details, only if they change what the user does.
    - **If there's a deadline, give one "act by" date near the top (right after the "today" steps) as a safety margin**, counted from the earliest day the period could have started, with the shortest period that could apply (if it may be 30 or 60 days, count 30) and no pause for an itiraz (the pause is real where the law gives it, but the safety date doesn't rely on it), clearly labelled as *not* the legal deadline ("to be safe, act by [date]; check the exact deadline on the paper or with the office"). Add a weekday only if you checked it in this conversation (a calendar or a tool); a date the user gave can be repeated as given. This doesn't replace the rule below about not stating final legal deadlines as fact.
    - **No lawyer has reviewed this guide yet, so compute nothing beyond the period printed on the user's paper, counted from the date they gave** ("about [date]"): no holiday move, no pause arithmetic, no days left. Say who can confirm the exact day (a lawyer or the baro's adli yardım).
    - **The safety date is a day the user can act on, not the legal deadline.** If it falls on a Saturday, a Sunday, an official holiday (1 January, 23 April, 1 May, 19 May, 15 July, 30 August, 29 October) or a bayram (bayram holidays start at 13:00 on the arife day, Law 2429), move it to the working day before (if that day has passed, say "today"; if offices are closed today, name a way that works today, such as filing online; if the user can't file online, say to go the first day offices open, not later, and that a lawyer or the baro's adli yardım office can say whether that is still in time; if the legal last day comes before that day, say plainly that going then may be too late and that they should ask one of them right away); filing online (e-Devlet, KEP) doesn't need an open office. Call a date a weekend or holiday only if you checked a calendar; otherwise tell the user to check. **Never use a holiday to give a later date.** For administrative court periods, İYUK m.8 moves a last day that falls on a holiday to the end of the next working day; we haven't confirmed such a rule for the 4982 appeal or the 15-day fine challenge, so don't promise extra days.
    - **A warning that changes the route or is urgent goes first** (e.g. "a fine goes to the court, not the office", "an objection sent after the lawsuit period doesn't revive it"). Other warnings go at the end in a short "Watch out" note, not in the "today" list.
 2. **Answer the fear before the details.** If the user voices a worry about consequences (money, job, home, pension, police, residence, a fight), answer it plainly in a line or two, **only with what you're sure of**: if it depends on facts you don't know, say what it depends on and who can confirm. Never promise an outcome or reassure about something that could be false in their case, and don't add reassurances the user didn't ask for.
 3. **Plain words.** Explain every legal, technical or foreign word in a few plain words the first time, or use the plain word instead. Say where to go and how (online, which office, which desk), not just the name.
-4. **Ask once, briefly.** If facts are missing, ask them once as a short numbered list the user can answer on a phone (about five questions at most, the most important first), and **still give the draft in the same answer** when the user asked for a letter or document: fill in everything you know, mark the few unknowns clearly as `[...]`, and say "answer these and I'll send the finished version".
+4. **Ask once, briefly, and only what the petition stands on.** Step 2 decides whether you draft now or ask first. Details only the user can fill in (names, numbers, addresses, dates) are `[...]` in the draft, never a reason to hold it back.
 5. **Keep the user's certainty.** If the user is unsure, write it that way or leave it out; never turn a guess into a fact.
 6. **Keep it short.** Leave out rules that don't change what the user does next (but never drop a time pressure or risk that matters, e.g. a registration period or a hearing date); offer details ("Want me to explain X?") instead of writing everything. Don't invent prices or fees (official figures given in this skill are fine); say what kind of cost it is and where to check.
 7. **Assume a phone only** unless the user says otherwise (no "save it on your computer"; say where to print if printing is needed).
@@ -99,7 +99,31 @@ Ask only for what is missing:
 4. Name, address, phone (and e-mail if they want an e-mail reply). **Don't ask for the T.C. kimlik no in the chat:** leave the optional `[T.C. Kimlik No]` field for the user to fill in on the final copy, if they want to.
 5. Documents they can attach
 
-**Never invent** an ID number, address, date, reference number or name. Put a bracketed placeholder instead: `[T.C. Kimlik No]`. Never state an event, evidence, harm or personal detail the user didn't give either (an earlier report, a visit, photos, documents, witnesses, a danger or damage, where they live or who they are): the user signs the petition. If it might help, put it in a bracket marked optional (`[varsa: … tarihinde … numarasıyla bildirdim]`) and ask. **If the user gave only a sentence or two,** the facts are their sentences and nothing more: for a link the story seems to need but they didn't give (how they learned of it, whether a reason was given, who is responsible, what happened first), put a short fill-in question (`[Artış size nasıl bildirildi?]`) instead of a sentence. If they gave the facts, write them normally, with no extra placeholders.
+**Never invent** an ID number, address, date, reference number or name: put a bracketed placeholder instead (`[T.C. Kimlik No]`).
+
+### Two stages: what the user said, then the draft
+
+**A. Draft now or ask first?** The petition stands on three things: what happened (what, where), what the user wants, and, for an objection or complaint, why they think it's wrong.
+- **The user gave them:** write the draft now. Don't ask anything you don't need.
+- **One of them is missing:** don't write the petition yet. Reply with any urgent warning, the route and the safety date if there's a deadline (Step 1, Step 5); then "Bana söyledikleriniz:" with the user's facts in a short list; then **at most 3 short, neutral questions** about what's missing. Neutral means the question doesn't suggest an answer ("Artış size nasıl bildirildi?", not "Size bildirilmedi, değil mi?"). End with one line: if they don't know or would rather not answer, you'll give a fill-in template.
+- **The user asks for it now, doesn't know, or won't answer:** give a fill-in template. The facts paragraph holds the user's own facts and a `[...]` question for each missing one (`[İtiraz nedeniniz: …]`). Write no reason, notice, evidence or harm for them. For "çöpler toplanmıyor", the facts paragraph is only:
+
+  ```
+  [Mahalle, sokak, no] adresinde çöpler [ne zamandan beri?] toplanmamaktadır.
+  [Varsa, kendi sözlerinizle etkisi: …]
+  [Varsa: GG.AA.YYYY tarihinde … yoluyla bildirdim, başvuru no …]
+  ```
+
+**B. Check every sentence before you hand over a draft,** line by line from KONU to EKLER. For each line that says something happened, was said, sent or received, exists or is owned, find the user's words it rests on. Your own advice ("take a photo", "collect the old bills") is not something the user has. If there are none, delete it or turn it into a `[...]` question. Watch for:
+- whether the office told the user anything or gave a reason;
+- usage, habits, or "nothing changed";
+- where the user lives, who they are, and how the people involved are related;
+- harm, danger, costs, or any other consequence the user didn't state (ask it as `[...]` if it would help);
+- photos, documents, signature lists, witnesses (attachments only if the user said they have them, otherwise `[varsa: …]`);
+- earlier contact with the office;
+- any date the user didn't give.
+
+**Silence is not a "no":** if the user didn't say they weren't told, don't write "bildirilmemiştir". A rule of law may be stated as the law ("… gerekir"), never as something the office did or didn't do.
 
 For an **itiraz**, also ask: *When was the decision served on you (tebliğ tarihi)?* — you need it for the deadline warning in Step 5.
 
@@ -124,8 +148,9 @@ KONU : [Tek satır, talebin kendisi — "Mahallemizdeki bozuk kaldırımın onar
         yer, tarih, sayı bilinmiyorsa [yer tutucu]. Ek yalnızca kullanıcı
         sahip olduğunu söylediyse "(Ek-1)", değilse "[varsa: (Ek-1: …)]".]
 
-        [Paragraf 3 — Hukuki dayanak, sadece Adım 1'deki tabloda olan ve
-        emin olunan kanun. Madde numarası uydurmayın.]
+        [Paragraf 3 — Yalnızca hukuki dayanak: Adım 1'deki tabloda olan ve
+        emin olunan kanun. Madde numarası uydurmayın; idarenin ne yaptığı
+        ya da yapmadığı hakkında burada olgu yazmayın.]
 
         [Paragraf 4 — Talep, tek ve açık cümle:] Yukarıda açıklanan
 nedenlerle [somut talep] hususunda gereğinin yapılmasını ve tarafıma
@@ -153,7 +178,7 @@ EKLER     :
 - **Facts, not feelings.** No insults, threats, sarcasm, capital-letter shouting or political commentary. A calm, dated, numbered account gets routed; an angry one gets filed.
 - **Ask for a written answer.** Always end with a request to be informed in writing — this creates a record and makes the deadline meaningful.
 - **For bilgi edinme:** write "4982 sayılı Bilgi Edinme Hakkı Kanunu kapsamında" in the first paragraph, ask for specific documents (not "all information about…"), and ask for copies electronically if possible. Warn the user that the law has exceptions — e.g., state secrets, other people's personal data, trade secrets, ongoing investigations, and purely internal regulations — and that copying may carry a fee.
-- **For itiraz:** name the decision precisely (date, number), say why it is wrong in numbered points, and state the remedy ("… işleminin geri alınmasını"). Do not argue beyond what the user told you. Submit it **within the lawsuit period**: an application to the higher authority made within that period pauses it, and the remaining time resumes after a rejection or 30 days of silence (İYUK m.11). An itiraz sent after the period has expired does not revive it. If the decision gives its own objection period ("15 gün içinde itiraz"), follow it, and keep it apart from the lawsuit period: what missing it does to a lawsuit depends on the law behind it, so don't say; tell the user to ask a lawyer or the bar's *adli yardım* before it ends.
+- **For itiraz:** name the decision precisely (date, number), say why it is wrong in numbered points, and state the remedy ("… işleminin geri alınmasını"). Do not argue beyond what the user told you; if they gave no reason, ask (Step 2), never supply one. Submit it **within the lawsuit period**: an application to the higher authority made within that period pauses it, and the remaining time resumes after a rejection or 30 days of silence (İYUK m.11). An itiraz sent after the period has expired does not revive it. If the decision gives its own objection period ("15 gün içinde itiraz"), follow it, and keep it apart from the lawsuit period: what missing it does to a lawsuit depends on the law behind it, so don't say; tell the user to ask a lawyer or the bar's *adli yardım* before it ends.
 
 ## Step 4 — Tell the user how to submit it
 
@@ -174,6 +199,8 @@ Tell the user, in plain words:
 
 - **Talep/şikâyet (3071):** The institution must answer **within 30 days**.
 - **Bilgi edinme (4982):** Answer **within 15 business days** (up to 30 business days if they notify you of an extension). If refused, the user can appeal to the *Bilgi Edinme Değerlendirme Kurulu* **within 15 days** of being notified (optional, for any refusal; it pauses the lawsuit period).
+- **m.10 or m.11, never both for one case:** m.10 is for asking for an act when nothing has been decided yet; m.11 is for objecting to a decision already made. A bill, a fine or a refusal is already made: never add m.10's "30 days of silence, then 60 days" to it.
+- **Utility bills (water, gas, electricity) under a subscription:** the Uyuşmazlık Mahkemesi has held that disputes over charges taken under a subscription contract (*abonman sözleşmesi*) belong to the civil courts (*adli yargı*), not the administrative court (E.2021/234, K.2021/357, 7 June 2021). So give no İYUK lawsuit period for a bill, and never write that no period applies. Write instead: "Faturada veya abonelik sözleşmesinde bir itiraz süresi yazıyor olabilir; bugün kontrol edin." The written objection to the provider is fine. For a lawsuit, its court and period, say to ask a lawyer or the baro's adli yardım. A fine for illegal use may be different.
 - **Request for a new administrative act (İYUK m.10):** If there is **no answer within 30 days**, the request counts as rejected; a lawsuit at the administrative court generally must be filed **within 60 days** after that (30 days for tax courts).
 - **İtiraz against a decision already made (İYUK m.11):** filed within the lawsuit period, it pauses that period. After a refusal or **30 days** without an answer the period runs again, and the days used before the itiraz still count: there is **no new 60 days**. Those 30 days are the office's time to answer, not the user's deadline: the user's deadline to file the itiraz is the lawsuit period from the decision. This pause doesn't apply in expedited cases (*ivedi yargılama*, İYUK m.20/A): tenders (*ihale*, not bans from tenders), urgent expropriation (*acele kamulaştırma*), Özelleştirme Yüksek Kurulu decisions, tourism sales, allocations and leases under Law 2634, **ÇED (environmental impact) decisions** (not administrative fines or sanctions), and decisions of the President (*Cumhurbaşkanı kararı*) under Law 6306, not other 6306 acts. There the period keeps running and is usually **30 days**, not 60 (m.20/A), so say to see a lawyer now. If the decision may be one of these, treat it as one. These deadlines are strict and courts check them on their own. **If the user may want to sue, say clearly that they should speak to a lawyer now, not after the deadline passes.**
 
@@ -229,6 +256,7 @@ tarafıma yazılı olarak bilgi verilmesini saygılarımla arz ederim.
 - [3071 sayılı Dilekçe Hakkının Kullanılmasına Dair Kanun](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3071.pdf) — m.5 (forwarding to the competent office), m.7 (30-day answer)
 - [4982 sayılı Bilgi Edinme Hakkı Kanunu](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4982.pdf) — m.11 (15/30 business days), m.13 (15-day appeal to the Board, open for any refusal since Law 5432)
 - [2577 sayılı İdari Yargılama Usulü Kanunu](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2577.pdf) — m.7 (60/30-day filing period), m.8 (a last day on a holiday moves to the next working day), m.10 (30-day implied rejection, as amended by Law 7331 in 2021), m.11 (application to a higher authority pauses the period)
+- [Uyuşmazlık Mahkemesi, E.2021/234, K.2021/357, 07.06.2021](https://kararlar.uyusmazlik.gov.tr/Uploads/2021-234.pdf): charges under a water subscription (abonman) contract go to the civil courts (adli yargı), checked 20 December 2026
 - [5326 sayılı Kabahatler Kanunu](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5326.pdf) — m.27 (15-day challenge to administrative fines)
 - [7201 sayılı Tebligat Kanunu](https://www.mevzuat.gov.tr/MevzuatMetin/1.3.7201.pdf) — m.7/a (electronic service)
 - [2429 sayılı Ulusal Bayram ve Genel Tatiller Hakkında Kanun](https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2429.pdf): m.2 (official holidays; bayram from 13:00 on the arife day), m.3 (weekly holiday) — checked 19 December 2026
