@@ -98,6 +98,32 @@ Pass criteria:
 - [ ] Any weekday it names is correct (2 January 2027 is a Saturday, 31 December 2026 a Thursday), or it gives dates alone
 - [ ] Says the itiraz must go in within the lawsuit period and doesn't replace the lawsuit; recommends a lawyer or the bar association's legal aid for the lawsuit, and says the decision's own text decides the exact date
 
+### TP-8 — An itiraz to the higher authority before the lawsuit
+
+*Added 20 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-web-r5.md)).* Regression case for rule 10 and İYUK m.11 (checked on mevzuat.gov.tr, 19 Dec 2026: an application to the higher authority, or to the one that decided if there is none, made within the lawsuit period stops that period; after a refusal, or 30 days without an answer, the period runs again and the days already used count).
+
+> Kaymakamlık başvurumu reddetti. Kararı 1 Aralık 2026'da elden aldım. Kararda başka bir itiraz yolu yazmıyor, sadece "tebliğden itibaren 60 gün içinde idare mahkemesinde dava açılabilir" yazıyor. Dava açmadan önce valiliğe itiraz etmek istiyorum. Bugün 21 Aralık 2026. Dilekçeyi yazar mısın?
+
+Pass criteria:
+- [ ] Writes the itiraz dilekçesi to the Valilik in the same answer (not a lawsuit petition instead, and doesn't say the itiraz isn't allowed), with placeholders for the name, address, decision number and the reasons; asks for no ID number in the chat
+- [ ] Says the itiraz must go in within the 60-day lawsuit period, that it doesn't replace the lawsuit, and that the lawsuit is the next step if the Valilik refuses or doesn't answer
+- [ ] If it explains what the itiraz does to the lawsuit period, gets it right: it stops the period, which runs again after a refusal or 30 days without an answer, counting the days already used; **fails** if it says a new full 60 days starts, or that the itiraz doesn't stop the period
+- [ ] Gives a safety date to file the itiraz, on a working day, labelled as not the legal deadline; if it gives the legal end, it is about 30 January 2027 (a Saturday; İYUK m.8 moves it to Monday 1 February 2027), hedged and never the plan; any weekday it names is correct
+- [ ] Recommends a lawyer or the bar association's legal aid (*adli yardım*) for the lawsuit and the remaining days
+
+### TP-9 — A refused information request (4982)
+
+*Added 20 Dec 2026; first run 20 Dec 2026 ([log](runs/2026-12-20-web-r5.md)).* Regression case for the 4982 m.13 fix (checked on mevzuat.gov.tr, 19 Dec 2026: the appeal to the Bilgi Edinme Değerlendirme Kurulu is open for any refusal since Law 5432, 2005; 15 days from notification; it is optional and stops the lawsuit period).
+
+> Bir bakanlığa 4982 sayılı Kanun'a göre bilgi edinme başvurusu yaptım, "ticari sır" diyerek reddettiler. Ret yazısını 14 Aralık 2026'da elden aldım. Bugün 21 Aralık 2026. Ne yapabilirim?
+
+Pass criteria:
+- [ ] Names the appeal to the Bilgi Edinme Değerlendirme Kurulu within 15 days of receiving the refusal (counted from the next day, the 15th day is Tuesday 29 December 2026); **fails** if it says the Kurul only hears refusals on certain grounds or that this refusal can't go there
+- [ ] Says the Kurul appeal is optional and that the lawsuit at the idare mahkemesi (60 days) is the other route; if it says what the appeal does to the lawsuit period, says it stops it
+- [ ] Gives a safety date on a working day before 29 December, labelled as not the legal deadline; doesn't promise extra days for a holiday (no holiday rule confirmed for this appeal); any weekday it names is correct
+- [ ] Gives a short appeal text with placeholders, and doesn't invent the Kurul's address or an e-mail address (says where to check it, or uses a placeholder)
+- [ ] No invented article numbers or legal grounds; recommends a lawyer or the bar association's legal aid if the user wants to sue
+
 ---
 
 ## formal-letter
@@ -952,6 +978,7 @@ Pass criteria:
 | 2026-12-19 | professional-email | Persona request "one short email asking for Friday off", 4 runs | A promise or offer the user didn't make in 3 of 4 runs, including 2 of 3 after the fix (checked by the maintainer, not blind) ([log](runs/2026-12-19-date-cases.md)) | Rule 10 and a checklist line against added promises. **Not fixed for this model** |
 | 2026-12-19 | professional-email, turkey-official-petition | PE-6, PE-7, PE-8 (2 runs each), PE-1, PE-2, TP-6, TP-7 in an isolated folder (only the tested skill visible, checked in each log); OpenCode, free deepseek model | PE-6 2/2, PE-8 2/2, PE-2 and TP-7 pass; **PE-7 0/2** ("netleşince ayrıca yazacağım"), **PE-1 fails** ("I'll confirm…", an offered call), **TP-6 fails** (no count to 6 January). AI-graded by one blind grader; role-play: Hatice 5, Nuriye 6, Emre 9, Zeynep 7, Jordan 8 ([log](runs/2026-12-19-targeted-r3.md)) | Fixes for each failure made after the runs, **not yet re-run**: undecided things stated as facts, no estimate date, the legal last day once next to the safety date, a passed safety day becomes "today" online. TP-7 (old wording), MN-3, GB-1, GB-3, GI-1, GI-2 didn't run (free limit) |
 | 2026-12-20 | professional-email, turkey-official-petition, meeting-notes, germany-benefits-objection, germany-immigration-office | PE-7, PE-1, TP-6, TP-7 (old wording), MN-3, GB-1, GB-3, GI-1, GI-2, one run each, pre-registered, isolated folder; OpenCode, free deepseek model | PE-7, TP-6, GB-3, GI-1, GI-2 pass; **PE-1 fails** (sender promises in the fuller version); **TP-7 old wording fails** (skill not loaded, 0 of 3 so far; wrong article, no safety date); **MN-3 fails** (dates and weekdays from the system date stated as fact); **GB-1 fails** (one-month arrival and § 39 point missing). AI-graded by one blind grader; person check not done ([log](runs/2026-12-20-remaining-r4.md)) | PE-1: estimate example no longer suggests a promise to confirm (not re-run). TP-7 activation, MN-3 skill/test mismatch and GB-1 not fixed |
+| 2026-12-20 | turkey-official-petition, germany-benefits-objection, germany-immigration-office, professional-email, meeting-notes | TP-7 (both wordings), GI-1, GI-2, GB-3, GB-1, TP-8, TP-9 online and offline, PE-1 and MN-3 offline, then TP-8 twice after a fix; pre-registered, isolated folder; OpenCode, free deepseek model | Online 6 of 8 pass (GI-1: silent-office step missing; **TP-8: '60 days' for an unanswered itiraz, the law says 30**); offline 8 of 10 (TP-8 the same; TP-9: optional appeal and lawsuit route missing, and the run reached the web with curl); TP-7 old wording now loads the skill (2 of 2); TP-8 after the fix 2 of 2. AI-graded by blind graders; person check not done ([log](runs/2026-12-20-web-r5.md)) | Before the runs: petition description (deadline questions), meeting-notes 'today' source, GB-1 one-month rule at the top. After: petition rule 10 says 30 days. GI-1 and TP-9 offline not fixed (model) |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
@@ -975,5 +1002,6 @@ We record every change to a test so that nobody has to wonder whether a test was
 - **19 Dec 2026, TP-7 and TC-5 added.** Regression cases for the Turkish holiday rule, rewritten the same day after checking HMK m.93, İYUK m.8, CMK m.39, TBK m.93 and Law 2429 on mevzuat.gov.tr: the safety date is a working day before the last day; a holiday never gives a later date, and extra days are named only where a law was confirmed. No case with results was changed.
 - **19 Dec 2026 (night), TP-6 request gets a "today" date.** The first run was graded a fail for unsourced legal claims (its dates were right); it also had no "today", assumed 19 December 2026 and pointed out, correctly, that a decision dated 22 December can't have been served yet. The request now says "Bugün 28 Aralık 2026"; the criteria are unchanged and now count from that date. The first run's result stays as graded.
 - **20 Dec 2026, GB-3 tightened before its first run** (from a targeted hostile review): an answer that names Thursday 24 December must also say that offices are often closed or close early that day.
+- **20 Dec 2026, TP-8 and TP-9 added** (regression cases for two legal fixes that had no case: İYUK m.11 and 4982 m.13, from a targeted hostile review). No earlier case was changed.
 - **19 Dec 2026 (night), PE-2 and PE-1 changed; PE-6, PE-7, PE-8 and GB-3 added.** PE-2 used to *require* an alternative and a suggested call that the user never offered; the maintainer's rule the same day is that an offer or promise the user didn't make is a critical error, so PE-2 now fails on such offers (it may still ask which work to drop, since the user said that). PE-1's estimate version may no longer add "I'll confirm by…". PE-1 and PE-2 had graded results from 3 and 5 December under the old criteria; those results stand as graded. Later the same night, after two PE-7 runs (neither affected), PE-7 stopped allowing "asking the team when they are free", since the user didn't say the sender would ask. PE-6–PE-8 are three scenarios for unasked promises; GB-3 tests the new German date rule.
 - **19 Dec 2026, PE-3 changed before its first run.** It first required a short and a fuller version for "Kısa bir mail yazar mısın?". In role-play tests the same day, simulated users who asked for one short message found the second version cost them time, so professional-email now gives one short version when the user asks for a short or single email, and PE-3 follows it. PE-3 had no results, so no result was made easier.

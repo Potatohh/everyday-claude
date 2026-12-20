@@ -397,6 +397,12 @@ class ModelRunRuleTests(unittest.TestCase):
         ("professional-email", r"Neither version adds a reason, promise", "an unasked 'I'll hand over my work'"),
         ("professional-email", r"No promise, offer or reason the user didn't give", "checklist line: still added in 2 of 3 reruns"),
         ("formal-letter", r"faulty product is usually not a billing error", "60-day billing rule given as the deadline for a broken machine"),
+        ("meeting-notes", r'say which day you took as "today" and where it came from', "MN-3 (20 Dec): system date stated as fact"),
+        ("germany-benefits-objection", r"the period is usually \*\*one month\*\* \(§ 84 SGG; § 355 AO for Kindergeld\) and that the objection must \*\*arrive\*\* within it", "GB-1 (20 Dec): one-month rule missing"),
+        ("turkey-official-petition", r"asks by when they can object to or sue over such a body's decision", "TP-7 old wording: skill not loaded in 3 of 3 runs"),
+        ("professional-email", r"No promise to confirm, come back or copy someone in unless the user said so", "PE-1 (20 Dec): 'I'll confirm the exact amount'"),
+        ("turkey-official-petition", r"no answer in \*\*30 days\*\*, not 60 since Law 7331", "TP-8 (20 Dec): '60 gün cevap verilmezse' in both runs"),
+        ("turkey-official-petition", r"there is \*\*no new 60 days\*\*", "deadline section mixed m.10 and m.11 (review, 20 Dec)"),
     ]
 
     def test_rules_are_present(self):
