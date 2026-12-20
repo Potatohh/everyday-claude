@@ -47,7 +47,7 @@ We never ask for real documents. Every form and test here uses made-up names and
 ## What you can check yourself
 
 - Each ZIP in [Releases](https://github.com/Potatohh/everyday-claude/releases) contains a single `SKILL.md`, the same text you can read in [skills/](skills/). Open it and read it before uploading it to Claude: it is plain text.
-- **Check that a download wasn't changed.** GitHub records a SHA-256 checksum for every release file (`gh release view v0.13.0 --json assets` shows it). Compare it with the checksum of your file:
+- **Check that a download wasn't changed.** GitHub records a SHA-256 checksum for every release file (`gh release view v0.14.0 --json assets` shows it; use the version you downloaded). Compare it with the checksum of your file:
   - Windows (PowerShell): `Get-FileHash .\turkey-tenant-letter.zip -Algorithm SHA256`
   - Mac: `shasum -a 256 turkey-tenant-letter.zip` · Linux: `sha256sum turkey-tenant-letter.zip`
 

@@ -427,6 +427,11 @@ class ModelRunRuleTests(unittest.TestCase):
         ("germany-benefits-objection", r"Not the third day: that was the old rule", "GB-3 said '3rd day' (r6, 20 Dec)"),
         ("germany-benefits-objection", r"24 and 31 December are not public holidays", "GB-3 called 24 Dec a holiday (r6, 20 Dec)"),
         ("turkey-official-petition", r"Never state an event the user didn't mention either", "RT-4 stated an earlier report the user never made (r6, 20 Dec)"),
+        ("turkey-official-petition", r"compute nothing beyond the period printed on the user's paper", "v0.14.0 limit on unreviewed date maths (20 Dec)"),
+        ("turkey-official-petition", r"\*\*ÇED \(environmental impact\) decisions\*\* \(not administrative fines or sanctions\).*Cumhurbaşkanı kararı.*If the decision may be one of these, treat it as one", "release-r8 IV-P2: ÇED is expedited (İYUK m.20/A)"),
+        ("turkey-official-petition", r"Address the appeal to the Kurul itself.*the Ministry of Justice only runs its secretariat \(4982 m\.14\)", "release-r8 TP-9: the Kurul is the addressee; the ministry is only its secretariat"),
+        ("turkey-official-petition", r"count 30\) and no pause for an itiraz", "release-r8: the safety date never counts a pause"),
+        ("germany-benefits-objection", r"No lawyer has reviewed this guide yet, so don't compute the legal last day", "v0.14.0 limit on unreviewed date maths (20 Dec)"),
         ("turkey-official-petition", r"This pause doesn't apply in expedited cases \(\*ivedi yargılama\*, İYUK m\.20/A", "m.11 pause wrongly applied to ivedi cases (review, 20 Dec)"),
         ("turkey-official-petition", r"For a petition or itiraz, keep this order: \(1\) what to do today, only steps the user can really do today", "TP-8 role-play (Ayşe 5/10): 'hand it in today' before the draft was filled"),
     ]

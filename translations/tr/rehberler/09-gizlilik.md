@@ -20,7 +20,7 @@ Claude'un ihtiyaç duyduğu bilgileri (tarihler, tutarlar, ne olduğu) bırak, g
 > ~~Ahmet Yılmaz, TC 12345678901, Atatürk Cad. No:5, Kadıköy~~
 > **[ADIM SOYADIM], [T.C. KİMLİK NO], [ADRESİM]**
 
-Claude dilekçeyi ya da mektubu yer tutucularla yazar, sen göndermeden önce doldurursun. Bu projedeki skill'ler buna göre yapıldı: kişisel bilgi uydurmazlar, neyi doldurman gerektiğini söylerler.
+Claude dilekçeyi ya da mektubu yer tutucularla yazar, sen göndermeden önce doldurursun. Bu projedeki skill'ler buna göre yapıldı: kişisel bilgi uydurmamaları ve neyi doldurman gerektiğini söylemeleri istenir. Testlerimizde yine de bazen senin vermediğin küçük bir bilgi eklediler (örneğin nerede oturduğun); göndermeden önce her satırı oku.
 
 **Fotoğraf ve taramalar:** Bir belgenin fotoğrafını yüklemeden önce gerekmeyen kimlik numaralarını, barkodları ve imzaları kırp ya da kapat.
 

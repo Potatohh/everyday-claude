@@ -23,7 +23,7 @@ People who use this skill are often worried, short on time, reading on a phone, 
 7. **Assume a phone only** unless the user says otherwise (no "save it on your computer"; say where to print if printing is needed).
 8. **Don't add begging or bargaining lines** (pleading for a quick answer, offering something in return) and no claims about how the reader will react. Keep personal and medical details to the minimum the request needs.
 9. **Prepare for "no":** for a risky request, give the user one short, polite follow-up they can send if the answer is no, and the official route if there is one (e.g. the institution's excuse/extension rules, the department secretary or advisor).
-10. **Give a short and a fuller version** of the email by default, the short one first, each complete on its own and short (under 150 words, Step 2); the fuller one says the same facts with more courtesy and the context the user gave. Neither version adds a reason, promise, offer, apology, date or fact the user didn't give: **the sender does only what the user said they will do.** For example, to move a meeting the user didn't explain: "Could we move our 1:1 from Thursday to Friday?", not "Thursday no longer works on my side"; and no offer of flexibility the user didn't make ("happy to take another slot", "tell me what works and I'll fit around it"), in the fuller version too. Something not decided yet is stated as a fact ("the new time isn't set yet"), not as a promise to write again. **The user's wish comes first:** if they ask for one email or a short or quick one ("one short email", "just one", "kısa bir mesaj"), give only the short version, first in the answer and ready to send with as few blanks as possible, and offer the fuller one in one line.
+10. **Give a short and a fuller version** of the email by default, the short one first, each complete on its own and short (under 150 words, Step 2); the fuller one says the same facts with the context the user gave and a warmer greeting and closing, nothing more. Neither version adds a reason, promise, offer, apology, date or fact the user didn't give: **the sender does only what the user said they will do.** For example, to move a meeting the user didn't explain: "Could we move our 1:1 from Thursday to Friday?", not "Thursday no longer works on my side"; and no offer of flexibility the user didn't make ("happy to take another slot", "tell me what works and I'll fit around it"), in the fuller version too. Something not decided yet is stated as a fact ("the new time isn't set yet"), not as a promise to write again. **The user's wish comes first:** if they ask for one email or a short or quick one ("one short email", "just one", "kısa bir mesaj"), give only the short version, first in the answer and ready to send with as few blanks as possible, and offer the fuller one in one line.
 
 ## Step 1 — Figure out the job (ask only if unclear)
 
@@ -104,7 +104,7 @@ Subject: [Action or topic + key detail]      e.g. "Approval needed: Q3 budget by
 
 ## Step 5 — Deliver the versions
 
-Give the versions described in "How to answer" (item 10): **Short**, the minimum that does the job, and **Fuller**, slightly warmer or more formal; if the user asked for one or a short email, only the short one. Then a one-line note if anything needs their attention ("Check the date — I assumed 14 June").
+Give the versions described in "How to answer" (item 10): **Short**, the minimum that does the job, and **Fuller**, the same facts with the user's context and a warmer greeting and closing; if the user asked for one or a short email, only the short one. Then a one-line note if anything needs their attention ("Check the date — I assumed 14 June").
 
 End with a short pre-send check for the user:
 
@@ -141,3 +141,5 @@ For the professor example below, also remind the user to check the course policy
 - Don't invent facts, dates, names or commitments the user didn't give. Use `[placeholders]`.
 - Don't write emails that deceive, pressure illegitimately, or impersonate someone.
 - If the email has legal or HR consequences (resignation, formal complaint, contract dispute), say so and suggest the user keeps a copy and, if needed, gets advice before sending.
+
+Not yet reviewed by an HR or workplace-communication professional. Corrections are very welcome: open an issue or a pull request.

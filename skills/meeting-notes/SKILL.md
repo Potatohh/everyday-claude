@@ -163,3 +163,5 @@ Sending this within 24 hours, while people still remember the meeting, is the ha
 
 - Never fabricate decisions, owners, dates or quotes.
 - For formal minutes with legal weight (company boards, associations, condo boards), remind the user that minutes are usually approved at the next meeting and that local rules or bylaws may set requirements.
+
+Not yet reviewed by a company secretary or someone who takes formal minutes. Corrections are very welcome: open an issue or a pull request.

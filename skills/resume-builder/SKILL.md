@@ -171,3 +171,5 @@ Never repeat the resume line by line.
 
 - [Harvard FAS Mignone Center for Career Success — Resumes and cover letters](https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/)
 - [Europass CV](https://europass.europa.eu/en/create-europass-cv)
+
+Not yet reviewed by a recruiter or a careers adviser. Corrections are very welcome: open an issue or a pull request.

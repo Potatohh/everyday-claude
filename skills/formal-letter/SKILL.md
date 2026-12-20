@@ -184,3 +184,5 @@ Tell the user to:
 - [Acas — Early conciliation](https://www.acas.org.uk/early-conciliation)
 - [Citizens Advice — Cancelling something you bought online, by phone or mail order](https://www.citizensadvice.org.uk/consumer/changed-your-mind/)
 - [Shelter — Repairs](https://england.shelter.org.uk/housing_advice/repairs)
+
+Not yet reviewed by a lawyer or a consumer adviser. Corrections are very welcome: open an issue or a pull request.

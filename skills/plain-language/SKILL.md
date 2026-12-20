@@ -119,3 +119,5 @@ When you calculate a date like this, show the steps (end of term → minus 60 da
 ## Sources
 
 - [Federal Plain Language Guidelines (plainlanguage.gov / digital.gov)](https://digital.gov/guides/plain-language/principles)
+
+Not yet reviewed by a lawyer, a doctor or a plain-language editor: it explains a document, it doesn't check it. Corrections are very welcome: open an issue or a pull request.
