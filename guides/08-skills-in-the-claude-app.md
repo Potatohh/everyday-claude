@@ -38,10 +38,12 @@ On a **Team or Enterprise** plan, your organisation's admin controls this. If yo
 
 ## 3. Upload the skill
 
-1. Go to **Customize → Skills**. (Menus move: in our test on 17 December 2026 the Turkish interface showed it under *Keşfet → Eklentileriniz → Ekle*, probably Discover → your plugins → Add in English.)
-2. Click the **+** button, then **+ Create skill**.
-3. Choose **Upload a skill** and select the ZIP file you downloaded.
-4. The skill appears in your list. Make sure its switch is **on**.
+1. Go to **Plugins → Add**. (Menus move: in our test on 17 December 2026 the Turkish interface showed it under *Keşfet → Eklentileriniz → Ekle*, probably Discover → your plugins → Add in English.)
+2. Choose **Upload plugin** and select the ZIP file you downloaded.
+3. The skill appears in your list. Make sure its switch is **on**.
+
+<img width="1037" height="527" alt="claude skill" src="https://github.com/user-attachments/assets/b88c0244-cae0-4a5b-994c-50f037d38306" />
+
 
 Repeat for each skill you want.
 
