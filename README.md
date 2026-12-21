@@ -289,6 +289,8 @@ Thank you to everyone who has improved this project:
 - [@alinnagraj1](https://github.com/alinnagraj1): "Issue" entry in the glossary; new upload steps and screenshot in guide 8
 - [@XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R): Bengali translation of the README
 - [@panosandreou1](https://github.com/panosandreou1): Greek translation of the README
+- [@kr1shhna](https://github.com/kr1shhna): clearer "Issue" and "MCP" entries in the glossary
+- [@olaf6630](https://github.com/olaf6630): Polish translation of the README
 
 *Your name goes here when your first pull request is merged.*
 
