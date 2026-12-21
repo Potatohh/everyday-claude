@@ -2,6 +2,10 @@ name: Fix or correction
 description: Found something wrong, outdated or unclear?
 labels: ["correction"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Don't post your own documents or personal details here.** Issues are public. If you want to show what a letter said, retype only the relevant sentence and replace names, addresses, ID, case and account numbers with placeholders like `[NAME]`. If you posted something by mistake, edit it out and tell us in the issue: see [SECURITY.md](https://github.com/Potatohh/everyday-claude/blob/main/SECURITY.md#if-you-posted-a-real-document-or-personal-details-by-mistake).
   - type: input
     id: file
     attributes:

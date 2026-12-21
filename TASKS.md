@@ -30,6 +30,11 @@ The project's main goal: a tested skill for real-life paperwork in every country
 
 Use ZCode, Gemini CLI, Qwen Code or Windsurf / Devin Desktop? They are only **documented**: their docs say they read our skill format, but use is not verified yet. Antigravity, OpenCode, Copilot, Amp, Grok Build, Kiro, Cline, Codex and Goose were checked once per skill in their command-line versions, so a report from their editor or app versions helps too. Install one skill ([guide 11](guides/11-use-with-other-ai-tools.md)), try it with made-up details, and [post the result](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml). Once a maintainer has checked your report, you can open a pull request that changes your tool's row in the [README table](README.md#use-with-other-ai-tools) to 🤝 with a link to it.
 
+## 10-minute checks (made-up details only)
+
+- [ ] **Check one claim** against its official source: pick a row in [Claims that change over time](REVIEWING.md#claims-that-change-over-time) and follow the [10-minute steps](REVIEWING.md#short-on-time-check-one-claim-10-minutes).
+- [ ] **Check one test case:** run one case from [test-cases.md](evals/test-cases.md) in the AI tool you use, and tick its pass criteria against the answer ([how to report it](USE-CASES.md#small-tasks-for-volunteers-no-coding)). Cases marked *not yet run with a model* help most.
+
 ## Very easy (great first contribution)
 
 - [ ] Add one missing term to the glossary, about 5 minutes ([#5](https://github.com/Potatohh/everyday-claude/issues/5))

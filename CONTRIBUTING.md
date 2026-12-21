@@ -33,6 +33,8 @@ Done. That's a pull request (PR): a proposed change we can review.
 
 **What happens next:** we usually reply within a few days. If something needs changing, we'll explain it in plain words. When it's merged, your name appears in the [contributors list](README.md#contributors) and on the repo's contributors page.
 
+**Checked something, but nothing needs changing?** For example, you tried guide 8 and the menu names are still right. Post it as a comment on the task's issue: what you checked, where (app, phone or computer, language) and when. That's useful and we thank you there, but GitHub's contributors list only counts merged pull requests.
+
 Screen looks different from these steps, or stuck? That's fine: GitHub changes its buttons now and then. Comment on the task's issue or ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a), and say which step number you're on.
 
 ## Translate the guides
@@ -42,6 +44,7 @@ Translations live in `translations/<language-code>/` — see [Spanish](translati
 1. Create a folder with your language's [ISO 639-1 code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes), e.g. `translations/es/`. Add a region only when it matters, e.g. `pt-br`, `zh-cn`.
 2. Translate `README.md` first, then the guides, one pull request per file or a few files at a time.
 3. Add your language to the "Translations" line at the top of the main README.
+4. In your pull request, say which version of the English page you translated (the date, or the commit link from the file's **History** page), so the next update knows what changed since.
 
 Translate the meaning, not word for word. Keep commands and file names unchanged.
 
@@ -57,6 +60,7 @@ Translate the meaning, not word for word. Keep commands and file names unchanged
 2. Add a `SKILL.md`. Use the existing skills as models.
 3. Add the folder to the `skills` list in `.claude-plugin/plugin.json`.
 4. Add a row to the skill table in `README.md`.
+5. Add test cases for it in [evals/test-cases.md](evals/test-cases.md) (see [Adding a test case](#adding-a-test-case)).
 
 In your pull request, tell us:
 
@@ -74,6 +78,27 @@ In your pull request, tell us:
 - [ ] Doesn't collect unnecessary personal data or send data anywhere
 - [ ] Reviewed through an expert's eyes and tested on 3+ realistic requests (general skills; for country skills we run the tests)
 - [ ] If adapted from another project, credits the source and respects its license
+
+### Adding a test case
+
+A test case is a realistic request plus what a good answer must do. Add it under the skill's `## <skill-name>` section in [evals/test-cases.md](evals/test-cases.md), copying the cases around it:
+
+```markdown
+### RB-5 — Short title
+
+*Added <date>, not yet run with a model.*
+
+> The request, written the way a real person would type it (made-up details only).
+
+Pass criteria:
+- [ ] One thing a good answer must do
+- [ ] One thing it must not do
+```
+
+- Use the skill's prefix and the next free number (no gaps, no repeats). A case that checks which skill gets picked goes under `## routing` (prefix `RT`).
+- Then update the count in the README sentence "**N written test cases covering all M skills**", including how many haven't been run yet.
+- `python scripts/validate.py` checks all of this and tells you what doesn't match. If you can't run it, the check runs on your pull request.
+- Never put a real person's details in a test case.
 
 ## Writing style
 

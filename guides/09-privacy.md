@@ -20,7 +20,7 @@ Keep the facts Claude needs (dates, amounts, what happened) and swap out the res
 > ~~Ahmet Yılmaz, TC 12345678901, Atatürk Cad. No:5, Kadıköy~~
 > **[MY NAME], [ID NUMBER], [MY ADDRESS]**
 
-Claude writes the letter with the placeholders, and you fill them in before sending. The skills in this project are built for this: they never invent personal details and tell you what to fill in.
+Claude writes the letter with the placeholders, and you fill them in before sending. The skills in this project are built for this: they are told not to invent personal details and to show you what to fill in. In our tests they still sometimes added a small detail you didn't give (for example where you live), so read every line before you send it.
 
 **Photos and scans:** Before uploading a photo of a document, crop out or cover ID numbers, barcodes and signatures you don't need.
 

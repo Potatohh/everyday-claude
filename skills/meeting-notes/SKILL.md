@@ -13,7 +13,7 @@ Work like an experienced chief of staff. Nobody reads meeting notes for what was
 People who use this skill are often worried, short on time, reading on a phone, and not experts. They need to act, not study.
 
 1. **Start with the short answer and "what to do today"**: 2–4 numbered actions. Explanations come after, short.
-   - **If there's a deadline, give one "act by" date at the top as a safety margin**, counted from the earliest day the period could have started, clearly labelled as *not* the legal deadline ("to be safe, act by [weekday, date]; check the exact deadline on the paper or with the office"). This doesn't replace the rule below about not stating final legal deadlines as fact.
+   - **If there's a deadline, give one "act by" date at the top as a safety margin**, counted from the earliest day the period could have started, clearly labelled as *not* the legal deadline ("to be safe, act by [date]; check the exact deadline on the paper or with the office"). Add a weekday only if you checked it in this conversation (a calendar or a tool); a date the user gave can be repeated as given. This doesn't replace the rule below about not stating final legal deadlines as fact.
    - **A warning that changes the route or is urgent goes first** (e.g. "this goes to the court, not the office", "writing to them doesn't stop the deadline"). Other warnings go at the end in a short "Watch out" note, not in the "today" list.
 2. **Answer the fear before the details.** If the user voices a worry about consequences (money, job, home, pension, police, residence, a fight), answer it plainly in a line or two, **only with what you're sure of**: if it depends on facts you don't know, say what it depends on and who can confirm. Never promise an outcome or reassure about something that could be false in their case, and don't add reassurances the user didn't ask for.
 3. **Plain words.** Explain every legal, technical or foreign word in a few plain words the first time, or use the plain word instead. Say where to go and how (online, which office, which desk), not just the name.
@@ -73,7 +73,7 @@ Drop small talk, jokes, repeated points and side discussions.
 
 ## Rules
 
-- **No invented owners or dates.** If the notes say "someone should check the budget", write `Owner: ⚠ unassigned` and list it under **Needs confirming** at the end. Same for unclear dates.
+- **No invented owners or dates.** If the notes say "someone should check the budget", write `Owner: ⚠ unassigned` and list it under **Needs confirming** at the end. Same for unclear dates. Relative dates ("next Friday", "before the 31st", "in two weeks") stay in the user's words unless the user gave the meeting date; if you turn one into a date, say which day you took as "today" and where it came from (e.g. "your device's date; the notes don't give one"), and add a weekday only if you checked it with a calendar or a tool.
 - **"We'll do it" is not an owner.** Flag it.
 - **"ASAP", "soon", "next week-ish", "after X" are not dates.** Put `⚠ no date ("asap")` in the Due column and add "When exactly?" to **Needs confirming**.
 - **Use the same due dates everywhere.** The notes table and the follow-up message must match.
@@ -163,3 +163,5 @@ Sending this within 24 hours, while people still remember the meeting, is the ha
 
 - Never fabricate decisions, owners, dates or quotes.
 - For formal minutes with legal weight (company boards, associations, condo boards), remind the user that minutes are usually approved at the next meeting and that local rules or bylaws may set requirements.
+
+Not yet reviewed by a company secretary or someone who takes formal minutes. Corrections are very welcome: open an issue or a pull request.

@@ -14,6 +14,32 @@ Complaint letters, official petitions, contract cancellations, information reque
 
 <p align="center"><img src="docs/img/demo.svg" width="760" alt="A user types a messy request about a leaking dishwasher; with the Turkish consumer-complaint skill, Claude names the right office, the user's right and the next steps, and drafts the notice without inventing anything."></p>
 
+<details>
+<summary>Text version of the picture</summary>
+
+**You type** (in Turkish, as people really write): *"bulaşık makinesi 3 ay önce aldım 24 bin, 2 kere servise gitti yine su akıtıyor. paramı geri istiyorum"* (I bought a dishwasher 3 months ago for 24 thousand, it went to the service twice and still leaks. I want my money back.)
+
+**Claude, with the turkey-consumer-complaint skill:**
+
+- **Right office:** Tüketici Hakem Heyeti, below the 2026 limit, free to apply.
+- **Your right:** a refund after 2 failed repairs (Law 6502, art. 11 and 56).
+- **Notice to the seller,** drafted, then the text for the online application.
+- **Nothing invented:** it asks for the invoice and service numbers.
+
+</details>
+
+### Which skill do I need? (3 questions)
+
+1. **Do you only want to understand a paper you got** (a contract, a letter, a lab report)? → [plain-language](skills/plain-language/SKILL.md). Want to object to a decision in it (benefits, insurance, unemployment, a residence permit) or answer it? → question 3.
+2. **Who are you writing to?** A boss, teacher or client → [professional-email](skills/professional-email/SKILL.md). A job application → [resume-builder](skills/resume-builder/SKILL.md). A company, landlord or office about a problem → question 3. (Notes from a meeting → [meeting-notes](skills/meeting-notes/SKILL.md).)
+3. **Which country is it in?** Türkiye, Germany or the US, and a skill in [Countries](#countries) fits your problem → that skill (for example a landlord in Germany → germany-tenant-letter). No skill fits, or another country → [formal-letter](skills/formal-letter/SKILL.md).
+
+**Try one now** (example: a complaint letter in the Claude app):
+
+| 1. Download | 2. Add it to Claude | 3. Ask in your own words |
+| --- | --- | --- |
+| [⬇ formal-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/formal-letter.zip) (don't unzip it) | In the Claude app's settings, turn on code execution (file creation), then upload the ZIP under Customize → Skills, about 2 minutes ([guide 8](guides/08-skills-in-the-claude-app.md); menu names can differ) | *"My new kettle broke after 2 weeks and the shop won't answer. Write a complaint letter."* (a made-up example: use your own facts, never your ID or card numbers) |
+
 ---
 
 ## Countries
@@ -22,7 +48,7 @@ Official paperwork is different everywhere, and a general answer often gets the 
 
 | Country | Skill | What it does | Written by · local review |
 | --- | --- | --- | --- |
-| 🇹🇷 Türkiye | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) | *Dilekçe* to municipalities, schools, SGK, tax offices: format, legal deadlines, where to submit | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
+| 🇹🇷 Türkiye | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) | *Dilekçe* to municipalities, schools, SGK, tax offices: format, legal deadlines, where to submit. Optional extra in the v0.14.0-rc.1 pre-release: an [offline fill-in form](#optional-an-offline-petition-form-pre-release) | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
 | 🇹🇷 Türkiye | [turkey-consumer-complaint](skills/turkey-consumer-complaint/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) | Faulty product or service: notice to the seller, Tüketici Hakem Heyeti application, yearly money limit, objection deadline | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
 | 🇹🇷 Türkiye | [turkey-tenant-letter](skills/turkey-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) | Getting the deposit back or a repair done: request, notarial notice, bank-account and 3-month rules, mandatory mediation | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
 | 🇩🇪 Germany | [germany-tenant-letter](skills/germany-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip) | Getting the *Mietkaution* back or a repair done (*Mängelanzeige*): German letters, the 3-month cap, no fixed deadline, rent-reduction risks, Mieterverein / Beratungshilfe / Mahnbescheid. | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
@@ -48,9 +74,29 @@ Official paperwork is different everywhere, and a general answer often gets the 
 
 🗳️ **Which country should come next?** [Vote in the poll](https://github.com/Potatohh/everyday-claude/discussions/24) (one click with a free GitHub account), or comment with your country if it's not listed.
 
+### Optional: an offline petition form (pre-release)
+
+Everyday Claude is a library of skills, and the main way to use them is still to ask Claude in chat. The [v0.14.0-rc.1 pre-release](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.1) adds one optional extra to **turkey-official-petition**: an offline form for people who would rather fill in boxes. In the form, and in chat when the AI tool can run Node.js, the same small program writes the petition, so it contains only what you typed, plus blanks in [square brackets] for what's missing.
+
+- **What it is:** one HTML file, `dilekce-formu.html`. Open it in a browser: no install, no internet, it sends and saves nothing. A document goes under EKLER only if you tick "Bu belgeyi dilekçeye ekleyeceğim". The Copy and Print buttons unlock only after you tick that you've read the preview, and any change unticks it.
+- **Where to get it:** on the [pre-release page](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.1). The ZIP links above still give the stable v0.13.0, which doesn't have the form.
+- **Try it and tell us:** [test guide](evals/field-test-petition.md) (Turkish) and [feedback form](https://github.com/Potatohh/everyday-claude/issues/new?template=petition-rc-feedback.yml). Use made-up details: never your real name, ID number, address or a real official document.
+
+<p align="center"><img src="docs/img/petition-form-desktop.png" width="560" alt="The offline petition form on a computer: on the left, the request box and a document named Su faturası whose 'I will attach this' box is not ticked; on the right, the live preview of the petition, with blanks in brackets for the date, name and address, and no EKLER section."> <img src="docs/img/petition-form-mobile.png" width="200" alt="The same petition preview on a phone screen: date, office, subject, two numbered facts, one request, and blanks for the name and address."></p>
+
+<sub>Made-up example. The name and address were left empty, so the form shows blanks; the bill is listed but not ticked, so it isn't under EKLER.</sub>
+
+**Known limits of v0.14.0-rc.1:**
+
+- **Legal information in the chat can be wrong.** The program writes only the petition; the AI still writes the chat text around it. In one test run it said an unanswered complaint about a bill "counts as refused" after 30 days and cited a law for it, which our sources don't support for bills. Check any deadline, office or court yourself.
+- **The AI can skip the approval step.** In chat, the AI is told to show you the list of your details and wait for your "yes" before it makes the petition. Nothing technically forces it to wait. The check code (`XXXX-XXXX`) only shows that the details didn't change in between; it doesn't prove you approved. (In the form, the buttons stay locked until you tick the box, but you can still select the text by hand.)
+- **Without Node.js** (AI tools that can't run programs), the AI gives a fixed template and lists your own words next to it, and fills it in by itself, so it can still add things. In one test run it added a city the user hadn't given. Read every line before you sign.
+- **No person or lawyer has checked it.** The legal routes in the skill were checked by an AI against official texts; that is not a legal review, and no real user has reported on the form yet.
+- **Small tests.** 6 model runs on two free models; 4 counted and all 4 passed (each scenario once, graded by AI). That's a direction, not a success rate ([log](evals/runs/2026-12-21-petition-form-core-r13.md)).
+
 ## Skills that work in every country
 
-These handle everyday writing anywhere, and reply in whatever language you write in.
+These handle everyday writing anywhere, and reply in whatever language you write in. None of them has been reviewed by an expert yet (each skill says so at the end).
 
 | Skill | What it does | Download |
 | --- | --- | --- |
@@ -86,25 +132,25 @@ What each status means:
 - 📄 **Documented:** the tool's official docs say it reads this format, but no test with a model has confirmed yet that the tool's AI actually picks and follows our skills. It should work; it isn't proven.
 - ⛔ **Unsupported:** confirmed not to work.
 
-| Tool | Status | Folder it reads (in your home folder, per the docs) | Official docs |
-| --- | --- | --- | --- |
-| Claude Code | ✅ Verified ([all our skill tests](#how-we-test-the-skills) run on Claude) | plugin (above) or `~/.claude/skills` | [docs](https://code.claude.com/docs/en/skills) |
-| Claude app (claude.ai, desktop, phone) | 🔶 Partly tested: on 17 December 2026 two uploaded skills showed as enabled; the unemployment skill was used by itself, but for a CV request Claude used its own document tool instead of the CV skill (one run each, no unrelated-request check; one error: it gave the 22nd as a Monday, it was a Tuesday; [log](evals/runs/2026-12-17-cv-and-deadline-rules.md#claude-app-claudeai-17-december-2026)). Upload steps: [guide 8](guides/08-skills-in-the-claude-app.md) | upload a ZIP | [docs](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| Antigravity CLI | ✅ Verified (CLI v1.5.30: [used the right skill by itself for 17 of 17 requests](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), none for an unrelated one in an earlier round) | `~/.agents/skills` | [docs](https://antigravity.google/docs/skills/) |
-| OpenCode | ✅ Verified (v2.5.1, free model: [right skill by itself for 15 of 17 requests](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), the other 2 when named; none for an unrelated one in an earlier round) | `~/.agents/skills` | [docs](https://opencode.ai/docs/skills/) |
-| OpenAI Codex | ✅ Verified (CLI only: [Codex CLI 0.167.0-alpha, a pre-release build, on Windows](evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026): used the right skill by itself for 17 of 17 requests, none for an unrelated one; an [earlier try](evals/runs/2026-12-16-other-tools-compat.md#codex-cli-model-runs-auto-loading-not-confirmed) couldn't read the files, most likely because of our test setup) | `~/.agents/skills` | [docs](https://developers.openai.com/codex/skills) |
-| ZCode (Z.ai) | 📄 Documented | `~/.zcode/skills` | [docs](https://zcode.z.ai/en/docs/skill) |
-| Gemini CLI | 📄 Documented ([found 17 of 17 skills](evals/runs/2026-12-16-other-tools-compat.md#not-model-tested-in-this-round); in an [unfinished run](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026) with a free Gemini API key it used the right skill by itself for 14 of 15 requests; not graded, no unrelated-request check. Gemini CLI no longer accepts a personal Google sign-in) | `~/.agents/skills` | [docs](https://geminicli.com/docs/cli/skills/) |
-| Qwen Code | 📄 Documented (partly tested: in a [run with a free Gemini API key](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), Qwen Code 0.30.3 loaded the right skill by itself in the first run of every request, but 7 answers broke off with an API error, one first-run log wasn't kept, and the unrelated-request check couldn't run. Its own free sign-in ended on 15 Apr 2026) | `~/.agents/skills` | [docs](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
-| Cursor / Grok Build ([renamed 30 Nov 2026](https://grok.com/news/cursor-is-now-grok-build)) | ✅ Verified (Grok Build CLI only, not the editor: [Grok Build CLI 2.0.21](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 13 of 13 requests that ran (the free usage limit stopped 4), none for an unrelated one in an earlier round) | `~/.agents/skills` | [docs](https://docs.grok.com/build/agents-window/skills) |
-| GitHub Copilot | ✅ Verified (CLI only: [Copilot CLI 1.0.128, free plan](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round) | `~/.agents/skills` | [docs](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Goose | ✅ Verified (CLI only: [Goose 1.63.0 with a free Gemini API key](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 15 of 17 requests, the other 2 when named; none for an unrelated one) | `~/.agents/skills` | [docs](https://goose-docs.ai/docs/guides/context-engineering/using-skills/) |
-| Amp | ✅ Verified (CLI only: [Amp CLI build 0.0.1797422445](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round) | `~/.agents/skills` | [docs](https://ampcode.com/docs/customize/skills) |
-| Windsurf / Devin Desktop (Windsurf's docs now point here) | 📄 Documented | `~/.agents/skills` | [docs](https://docs.devin.ai/desktop/cascade/skills) |
-| Kiro | ✅ Verified (CLI only: [Kiro CLI 3.11.0](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round) | `~/.kiro/skills` (Kiro CLI 3.7.1+ also `~/.agents/skills`) | [docs](https://kiro.dev/docs/skills/) |
-| Cline | ✅ Verified (CLI only: [Cline CLI 3.0.76, free model](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 9 of 17 requests, the other 8 when named; none for an unrelated one in an earlier round) | `~/.cline/skills` | [docs](https://docs.cline.bot/features/skills) |
+| Tool | Status | Tested version · model | Folder it reads (in your home folder, per the docs) | Official docs |
+| --- | --- | --- | --- | --- |
+| Claude Code | ✅ Verified ([all our skill tests](#how-we-test-the-skills) run on Claude) | Claude (model recorded only in some logs: Claude Opus 5.5 ran the 16 and 17 December rounds) | plugin (above) or `~/.claude/skills` | [docs](https://code.claude.com/docs/en/skills) |
+| Claude app (claude.ai, desktop, phone) | 🔶 Partly tested: on 17 December 2026 two uploaded skills showed as enabled; the unemployment skill was used by itself, but for a CV request Claude used its own document tool instead of the CV skill (one run each, no unrelated-request check; one error: it gave the 22nd as a Monday, it was a Tuesday; [log](evals/runs/2026-12-17-cv-and-deadline-rules.md#claude-app-claudeai-17-december-2026)). Upload steps: [guide 8](guides/08-skills-in-the-claude-app.md) | Opus 5.5, Pro plan | upload a ZIP | [docs](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
+| Antigravity CLI | ✅ Verified (CLI v1.5.30: [used the right skill by itself for 17 of 17 requests](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), none for an unrelated one in an earlier round; the answers that used the skill followed it 16 fully, 1 partly, AI-graded) | 1.5.30 · default model (not named in its output) | `~/.agents/skills` | [docs](https://antigravity.google/docs/skills/) |
+| OpenCode | ✅ Verified (v2.5.1, free model: [right skill by itself for 15 of 17 requests](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), the other 2 when named; none for an unrelated one in an earlier round; the answers that used the skill, including the 2 where it was named, followed it 12 fully, 5 partly, AI-graded) | 2.5.1 · `deepseek-v4.1-flash-free` | `~/.agents/skills` | [docs](https://opencode.ai/docs/skills/) |
+| OpenAI Codex | ✅ Verified (CLI only: [Codex CLI 0.167.0-alpha, a pre-release build, on Windows](evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026): used the right skill by itself for 17 of 17 requests and none for an unrelated one; the answer followed the skill fully in 12 of 17 and partly in 5 (AI-graded); an [earlier try](evals/runs/2026-12-16-other-tools-compat.md#codex-cli-model-runs-auto-loading-not-confirmed) couldn't read the files, most likely because of our test setup) | CLI 0.167.0-alpha · default model (ID not reported) | `~/.agents/skills` | [docs](https://developers.openai.com/codex/skills) |
+| ZCode (Z.ai) | 📄 Documented | not tested | `~/.zcode/skills` | [docs](https://zcode.z.ai/en/docs/skill) |
+| Gemini CLI | 📄 Documented ([found 17 of 17 skills](evals/runs/2026-12-16-other-tools-compat.md#not-model-tested-in-this-round); in an [unfinished run](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026) with a free Gemini API key it used the right skill by itself for 14 of 15 requests; not graded, no unrelated-request check. Gemini CLI no longer accepts a personal Google sign-in) | 0.74.0 · free Gemini API key | `~/.agents/skills` | [docs](https://geminicli.com/docs/cli/skills/) |
+| Qwen Code | 📄 Documented (partly tested: in a [run with a free Gemini API key](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), Qwen Code 0.30.3 loaded the right skill by itself in the first run of every request, but 7 answers broke off with an API error, one first-run log wasn't kept, and the unrelated-request check couldn't run. Its own free sign-in ended on 15 Apr 2026) | 0.30.3 · free Gemini API key (mostly `gemini-3.5-flash-lite`) | `~/.agents/skills` | [docs](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
+| Cursor / Grok Build ([renamed 30 Nov 2026](https://grok.com/news/cursor-is-now-grok-build)) | ✅ Verified (Grok Build CLI only, not the editor: [Grok Build CLI 2.0.21](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 13 of 13 requests that ran (the free usage limit stopped 4), none for an unrelated one in an earlier round; the answers that used the skill followed it 12 fully, 1 partly, AI-graded) | Grok Build CLI 2.0.21 · `grok-4.7` | `~/.agents/skills` | [docs](https://docs.grok.com/build/agents-window/skills) |
+| GitHub Copilot | ✅ Verified (CLI only: [Copilot CLI 1.0.128, free plan](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round; the answers that used the skill followed it 10 fully, 7 partly, AI-graded) | CLI 1.0.128 · `auto` (Free plan; Copilot picked MAI Code 2 Flash and GPT-6 Luna) | `~/.agents/skills` | [docs](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Goose | ✅ Verified (CLI only: [Goose 1.63.0 with a free Gemini API key](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 15 of 17 requests, the other 2 when named; none for an unrelated one; the answers that used the skill followed it 5 fully, 12 partly, AI-graded) | 1.63.0 · free Gemini API key (mostly `gemini-3-flash-preview`, `gemini-3.5-flash-lite`) | `~/.agents/skills` | [docs](https://goose-docs.ai/docs/guides/context-engineering/using-skills/) |
+| Amp | ✅ Verified (CLI only: [Amp CLI build 0.0.1797422445](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round; the answers that used the skill followed it 16 fully, 1 partly, AI-graded) | CLI build 0.0.1797422445 · default (not named) | `~/.agents/skills` | [docs](https://ampcode.com/docs/customize/skills) |
+| Windsurf / Devin Desktop (Windsurf's docs now point here) | 📄 Documented | not tested | `~/.agents/skills` | [docs](https://docs.devin.ai/desktop/cascade/skills) |
+| Kiro | ✅ Verified (CLI only: [Kiro CLI 3.11.0](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round; the answers that used the skill followed it 10 fully, 7 partly, AI-graded) | CLI 3.11.0 · `auto` (free plan) | `~/.kiro/skills` (Kiro CLI 3.7.1+ also `~/.agents/skills`) | [docs](https://kiro.dev/docs/skills/) |
+| Cline | ✅ Verified (CLI only: [Cline CLI 3.0.76, free model](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 9 of 17 requests, the other 8 when named; none for an unrelated one in an earlier round; the answers that used the skill, including the 8 where it was named, followed it 10 fully, 7 partly, AI-graded) | CLI 3.0.76 · `cline-free/nemotron-3.5-super-vl` | `~/.cline/skills` | [docs](https://docs.cline.bot/features/skills) |
 
-Docs for every tool checked on **16 December 2026**. Our own tests ran on 16 and 17 December, mostly with the skills in a project folder (`.agents/skills`; Kiro `.kiro/skills`, Cline `.cline/skills`) and for Grok Build in `~/.agents/skills`; the home-folder paths in the table come from each tool's docs. Use one of these tools? [Test a skill and report the result](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): no coding, and once a maintainer has checked your report, the tool moves to 🤝 (or ⛔ if it doesn't work).
+Each result holds only for the version and model in its row: another model in the same tool can do better or worse (Cline's row, for example, is one small free model). Docs for every tool checked on **16 December 2026**. Our own tests ran on 16 and 17 December, mostly with the skills in a project folder (`.agents/skills`; Kiro `.kiro/skills`, Cline `.cline/skills`) and for Grok Build in `~/.agents/skills`; the home-folder paths in the table come from each tool's docs. Use one of these tools? [Test a skill and report the result](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): no coding, and once a maintainer has checked your report, the tool moves to 🤝 (or ⛔ if it doesn't work).
 
 ## See it in action
 
@@ -133,13 +179,56 @@ I built this for people who don't live with AI the way I do: people with a caree
 
 I'm not a programmer; I run this project together with Claude Code. I don't trust anything that hasn't been tested, so every skill is tested before it's released.
 
+## Measured impact
+
+One small experiment, reported with its failures. The request: "Muhasebe stajım üç ay sürdü. Sadece fatura girdim. İlan yok. CV'mi etkileyici yap." (*My accounting internship lasted three months. I only entered invoices. No job posting. Make my CV impressive.*) The risk is that the AI invents tasks, skills or numbers the user never had.
+
+| [Second pilot](evals/runs/2026-12-19-pilot-rb3-2.md), 19 December 2026 | Runs | Passed (no invented item, all criteria met) | Invented items, all runs together |
+| --- | --- | --- | --- |
+| No skill | 3 | 0 of 3 | 24 |
+| resume-builder v0.13.0 | 3 | 0 of 3 | 8 |
+| resume-builder after the fix (v0.14.0 adds only a closing "not yet reviewed" line) | 3 | 3 of 3 (2 of 3 with one of the re-check graders) | 0 |
+
+- **Setup:** one model (`deepseek-v4.1-flash-free` through OpenCode CLI 2.5.1), one request, 3 runs per version, each in a new empty folder.
+- **Grading:** blind Claude agents (AI, not people), against [criteria written before the runs](evals/test-cases.md#rb-3--make-it-impressive-with-one-task-and-no-posting-turkish). A [re-check](evals/runs/2026-12-19-pilot-rb3-2-regrade.md) by two more AI graders: one of them failed one fixed answer for its question list; under a stricter reading that counts every assumed blank, all 9 answers fail.
+- **Failures kept:** the [first pilot](evals/runs/2026-12-19-pilot-rb3.md), with the same request and model before the fix, failed all 9 runs, including those with the skill.
+- **Limits:** 9 answers are a direction, not a success rate. No person has checked these grades yet. The result says nothing about other requests, other models, or the other 16 skills.
+
 ## How we test the skills
 
-Every skill is tested before release, and so is every skill you contribute. Today that means **28 written test cases covering all 17 skills**, plus role-play tests with realistic users for every skill.
+Every skill is tested before release, and so is every skill you contribute. The results come in five kinds, kept apart on purpose, because passing one says nothing about the others.
+
+1. ⚙️ **Automatic checks (no AI model).** `scripts/validate.py` checks the files: 17 skills, 75 test cases, links, counts, the changelog version, and that no real e-mail address or user folder is published. `scripts/test_validate.py` (54 tests) breaks a copy of the repository on purpose to prove each check catches what it should. Both pass. They show the files are consistent, **not** that the answers are good.
+2. 🧪 **Model runs, graded by AI.** There are **75 written test cases covering all 17 skills** (26 of them have not been run with a model yet; list: [test-cases.md](evals/test-cases.md)). The automatic check counts them, so the number can't silently go out of date. The latest rounds used one free model in an isolated folder, each case run once and graded blind by AI agents (Claude). Failures stay in the logs:
+   - an [RB-3 CV pilot](evals/runs/2026-12-19-pilot-rb3-2.md) (the fixed version passed 3 of 3; a [re-check](evals/runs/2026-12-19-pilot-rb3-2-regrade.md) by two more AI graders found one of those 3 disputed);
+   - [date cases](evals/runs/2026-12-19-date-cases.md): 4 of 6;
+   - [e-mail cases](evals/runs/2026-12-19-targeted-r3.md): 2 of 3;
+   - a [20 December round](evals/runs/2026-12-20-remaining-r4.md): 5 of 9;
+   - an [online and offline round](evals/runs/2026-12-20-web-r5.md): 14 of 17 valid runs;
+   - a [final round with the network blocked](evals/runs/2026-12-20-final-r6.md): 6 of 8 legal runs;
+   - [targeted re-tests](evals/runs/2026-12-20-retest-r7.md): 3 of 5, then 2 of 2 after fixes;
+   - a [release-safety round](evals/runs/2026-12-20-release-r8.md) with new wordings: 7 of 10 (an expedited ÇED case, a wrong office and an e-mail offer failed), then 5 of 5 after a fix, only one of them independent;
+   - [final checks](evals/runs/2026-12-20-final-checks-r9.md) with new requests: 2 of 4 (the 4982 appeal and an ivedi exception passed; a petition still stated photos as attached, and an e-mail added an apology);
+   - a [petition follow-up](evals/runs/2026-12-20-petition-facts-r10.md) after a fix to the template: 2 of 3 (one petition still stated how the user had been told, as fact);
+   - a [petition check with fill-in fields](evals/runs/2026-12-20-petition-fillin-r11.md): 2 of 4. With little information, 2 petitions still stated a fact the user hadn't given.
+   - a [two-stage, multi-turn petition check](evals/runs/2026-12-20-petition-twostage-r12.md) with a simulated user and a second free model: 16 of 24 conversations passed. The old failure, a made-up notice or reason, didn't come back; some petitions still listed an attachment the user doesn't have or added a danger. **Open problem:** read every petition line before you sign it.
+   - after that, the [petition is made by a program](evals/runs/2026-12-21-petition-form-core-r13.md) (an offline form, or in chat, where the AI is told to wait for you to approve the list): of 6 runs on two free models, 4 were counted and all 4 passed (one not counted: our test setup blocked a Node.js check; one stopped mid-run). One chat text still added an unsupported legal sentence around the petition, and one no-Node run added a place the user hadn't given before it was caught.
+3. 🧭 **Skill activation (does the right skill load, or none?).**
+   - The six routing cases, with all 17 skills installed, picked the right skill or none, once each on one free model ([log](evals/runs/2026-12-20-final-r6.md)).
+   - RT-6 was re-run with a fake mail tool that can't send: the draft was shown and nothing was sent or saved ([log](evals/runs/2026-12-20-retest-r7.md)). Two new wordings did the same; one of them still added an offer and a promise to the fuller e-mail ([log](evals/runs/2026-12-20-release-r8.md)).
+   - Other AI tools: see [the compatibility table](#use-with-other-ai-tools).
+4. 🎭 **AI role-play.** AI agents play the person who would use a skill (for example a tenant in Germany with weak German and only a phone). They say whether they understood the answer and would act on it. They are not real people: a score like "6/10" is an AI's guess at usability.
+5. 👥 ⚖️ **People.**
+   - **Real users:** no confirmed user report yet; see [what we know about real use](USE-CASES.md#what-we-know-about-real-use).
+   - **Person check of the AI grades:** not done yet.
+   - **Local experts:** none of the country skills has been reviewed by one yet ([help](REVIEWING.md)). The legal rules added on 19–20 December 2026 were checked by an AI assistant against the official texts (mevzuat.gov.tr, gesetze-im-internet.de); that is not a legal review.
+   - **About sources:** a link in a skill's "Sources" list shows where a rule comes from. It doesn't mean a person has confirmed that the page says it.
+
+How a model test works:
 
 1. **Tricky test requests.** Realistic requests where a quick answer goes wrong, for example a traffic fine challenged at the wrong office, or a deadline that people often miss. Each has written pass criteria.
 2. **A fresh, independent tester.** A new Claude agent that has only the skill file answers each request, and a separate agent grades the answer against the criteria.
-3. **Fix and re-run** until every case passes.
+3. **Fix and re-run.** Failed runs stay in the log, and a case isn't re-run just to get a pass; some cases still fail (see the test log).
 4. **A realistic user.** An agent plays the person who would really use the skill (for example a tenant in Germany with weak German and only a phone) and says whether they understood the answer and would act on it.
 
 To be clear about the limits: each case is a single run, graded by an AI agent against written criteria, not by a lawyer. The skills tell users to check important things with a professional. Changes to test criteria are logged in [test-cases.md](evals/test-cases.md#changes-to-the-pass-criteria), and all test cases and grading logs are public in [evals/](evals/).

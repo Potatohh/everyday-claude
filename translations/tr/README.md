@@ -22,6 +22,8 @@ Türkiye'ye özel üç skill var. Her biri doğru yolu, yasal süreleri ve nerey
 
 Bu üç skill'i Türkiye'de henüz bir avukat incelemedi. Bir hata görürsen [bildir ya da incele](../../REVIEWING.md).
 
+**Deneme sürümü: çevrimdışı dilekçe formu (isteğe bağlı).** Skill'leri kullanmanın ana yolu yine Claude'a sohbette sormak. [v0.14.0-rc.1 ön sürümü](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.1), dilekçe skill'ine kutuları doldurarak kullanılan bir form ekliyor (`dilekce-formu.html`: tarayıcıda açılır, internete bağlanmaz, hiçbir şey kaydetmez). Yukarıdaki ZIP bağlantıları hâlâ kararlı v0.13.0 sürümünü verir; onda form yok. Denemek istersen: [test rehberi](../../evals/field-test-petition.md). Yalnızca uydurma bilgi kullan; gerçek adını, T.C. numaranı, adresini ya da gerçek bir resmî belgeyi paylaşma. Bilinen sınırlamalar [İngilizce README'de](../../README.md#optional-an-offline-petition-form-pre-release).
+
 **Almanya'da mı oturuyorsun?** 🇩🇪 Mektupları Almanca yazan, sana Türkçe açıklayan 4 skill:
 
 - [germany-tenant-letter](../../skills/germany-tenant-letter/SKILL.md): *Kaution* (depozito) iadesi ve tamir talebi. [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip)

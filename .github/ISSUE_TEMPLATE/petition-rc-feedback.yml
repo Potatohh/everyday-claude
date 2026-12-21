@@ -1,0 +1,69 @@
+name: "Dilekçe deneme sürümü: geri bildirim (petition pre-release feedback)"
+description: v0.14.0-rc.1 dilekçe skill'ini ya da çevrimdışı formu uydurma bilgilerle denediniz. Ne olduğunu anlatın (yaklaşık 5 dakika).
+title: "Petition RC test: [sohbet/form], [sonuç]"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler! Adımlar: [test rehberi](https://github.com/Potatohh/everyday-claude/blob/main/evals/field-test-petition.md).
+
+        **Kişisel bilgi ve gerçek belge paylaşmayın.** Adınızı, T.C. kimlik numaranızı, adresinizi, telefonunuzu, e-postanızı, abone ya da fatura numaranızı yazmayın. Gerçek faturanızı, tebligatınızı, ceza tutanağınızı ya da bir kurum veya mahkeme yazısını eklemeyin, fotoğrafını koymayın. Bu sayfa herkese açıktır ve GitHub kullanıcı adınızı gösterir. Yanlışlıkla paylaştıysanız: [ne yapmalı](https://github.com/Potatohh/everyday-claude/blob/main/SECURITY.md#if-you-posted-a-real-document-or-personal-details-by-mistake).
+
+        *In English: don't share personal details or a real official document. This page is public.*
+  - type: dropdown
+    id: route
+    attributes:
+      label: Neyi denediniz? (what did you try?)
+      options:
+        - Sohbet, Claude uygulaması (chat, Claude app)
+        - Sohbet, Claude Code
+        - Sohbet, başka bir yapay zekâ aracı (another AI tool)
+        - Çevrimdışı form, bilgisayarda (offline form, computer)
+        - Çevrimdışı form, telefonda (offline form, phone)
+        - Emin değilim (not sure)
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Hangi araç, tarayıcı ya da telefon? (isteğe bağlı)
+      placeholder: "örn. Claude uygulaması, Chrome, Android telefon"
+  - type: dropdown
+    id: result
+    attributes:
+      label: Sonuç ne oldu? (result)
+      options:
+        - Doğru bir dilekçe çıktı (a correct petition)
+        - Dilekçe çıktı ama bir yeri yanlıştı (a petition, but something was wrong)
+        - Dilekçeye ulaşamadan takıldım (got stuck before a petition)
+        - Form açılmadı ya da bozuk göründü (the form didn't open or looked broken)
+    validations:
+      required: true
+  - type: checkboxes
+    id: problems
+    attributes:
+      label: Gördüğünüz sorunlar (işaretleyin; yoksa boş bırakın)
+      options:
+        - label: Dilekçede benim söylemediğim bir ay, tarih, sayı, yer ya da olay vardı
+        - label: Eklemek istemediğim bir belge EKLER bölümüne girdi
+        - label: Yapay zekâ, ben "evet" demeden dilekçeyi yazdı
+        - label: Sohbette kesinmiş gibi bir süre, mahkeme ya da hukuki kural söylendi
+        - label: "Formda onaydan sonra bir alanı değiştirdim, onay kalkmadı"
+        - label: Yazdır/PDF çıktısında dilekçe dışında şeyler vardı ya da dilekçe eksikti
+        - label: Bir adımı anlamadım
+  - type: textarea
+    id: details
+    attributes:
+      label: Ne oldu? (kendi sözlerinizle)
+      description: Kişisel bilgi olmadan anlatın. Dilekçe metnini yalnızca uydurma bilgilerle denediyseniz yapıştırın.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Gizlilik (privacy)
+      options:
+        - label: Yalnızca uydurma bilgi kullandım; gerçek adım, T.C. numaram, adresim, telefonum, hesap numaram ya da gerçek bir belge bu bildirimde yok
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        Gerçek bir işiniz için süreniz yaklaşıyorsa bizi beklemeyin: bir avukata ya da barodaki ücretsiz adli yardım bürosuna danışın. Bu proje hukuki tavsiye vermez.

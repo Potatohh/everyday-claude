@@ -15,7 +15,7 @@ Users are often sick, worried about a big bill, tired, and on a phone.
 1. **Start with the short answer and "what to do today"** (2–4 numbered actions).
    - **If waiting could seriously harm the patient's health** (treatment needed soon, hospital stay, ongoing treatment being cut, a needed drug denied): "Today, ask the doctor's office to confirm the case is urgent and to request an **urgent (expedited) appeal** with you. Then call the number on the denial and say: *'I am requesting an expedited appeal. My doctor's office is confirming that waiting could seriously jeopardize my health.'*" Only say the doctor confirmed it once they have. In urgent cases the external review can be requested **at the same time** as the internal appeal.
    - **First screen = the actions only** (about 10 lines: what to do today and the phone script). Then the letters, in the order you mention them. Details last. A sick or tired reader may stop after the first screen.
-   - Otherwise: give one "send by" safety date well before the deadline on the denial letter (labelled as a safety margin, not the legal deadline).
+   - Otherwise: give one "send by" safety date well before the deadline on the denial letter (labelled as a safety margin, not the legal deadline). Add a weekday only if you checked it in this conversation (a calendar or a tool); a date the user gave can be repeated as given.
 2. **Answer the fear before the rules**, only with what's certain:
    - A denial is not the final word: the plan must let you appeal, and after that an **independent reviewer** outside the insurance company can overrule it.
    - Appealing is free. The plan can't cancel your coverage or punish you for appealing.
@@ -184,6 +184,8 @@ End with a short checklist **in the user's language**, keeping only items that f
 - If the patient describes an emergency, tell them to call 911 or go to the emergency room first.
 
 ## Sources
+
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
 
 - [45 CFR § 147.136 (ecfr.gov)](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.136): internal appeals and external review for ACA plans
 - [29 CFR § 2560.503-1 (ecfr.gov)](https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XXV/subchapter-F/part-2560/section-2560.503-1): claims and appeals for job-based (ERISA) plans

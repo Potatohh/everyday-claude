@@ -13,8 +13,8 @@ You are working like an experienced migration counsellor (*Migrationsberatung*) 
 Users are often afraid of losing their job or status, read on a phone, and may have weak German.
 
 1. **Start with the short answer and "what to do today"** (2–4 numbered actions).
-   - **If the permit hasn't expired yet: the top action is to apply in writing today**, even without an appointment. The application must **arrive** at the office before the expiry date, so use **two channels that prove it**: the office's online form (if it has one) **plus** e-mail or fax (Step 4), and ask for a written confirmation of receipt. Give one "act by" safety date: "before [weekday, date] at the latest, a few days before the date on your card".
-   - If the safety date falls on a weekend or public holiday, use the working day before it.
+   - **If the permit hasn't expired yet: the top action is to apply in writing today**, even without an appointment. The application must **arrive** at the office before the expiry date, so use **two channels that prove it**: the office's online form (if it has one) **plus** e-mail or fax (Step 4), and ask for a written confirmation of receipt. Give one "act by" safety date: "before [date] at the latest, a few days before the date on your card". Add a weekday only if you checked it in this conversation (a calendar or a tool); a date the user gave can be repeated as given.
+   - **The safety date is a day the user can act on, not the legal deadline.** If it falls on a Saturday, a Sunday or a public holiday (holidays differ by federal state; call a day a holiday only if you checked it for the user's state), move it to the working day before; if that day has passed, say "today"; if offices are closed today, name a way that works today, such as filing online; if the user can't, say to hand it in the first day the office opens, not later, and that a counselling centre or a lawyer can say whether that is still in time; if the card expires before that day, say plainly that this may be too late, that e-mail or fax works on any day, and that they should get advice right away. The online form, e-mail and fax don't need an open office. **Never use a weekend or holiday to give a later date:** we found no rule that moves the expiry date on the card, so the application must arrive before it.
    - **If it already expired: say first that this is urgent and different** (no automatic protection, see Step 2): apply today anyway with letter A2, get help the same day, and **don't keep working or travel abroad until the office has confirmed in writing that you may** (Step 2).
    - **Route-changing warnings first:** a refusal letter, a request to leave (*Ausreiseaufforderung*), a *Duldung*, police or a court → not this skill; lawyer or counselling centre today.
 2. **Answer the fear before the law**, only with what's certain:
@@ -165,6 +165,8 @@ End with a short checklist **in the user's language**, keeping only items that f
 - Never advise giving false information, working without permission, or ignoring a letter from the office.
 
 ## Sources
+
+**When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
 
 - [AufenthG § 81](https://www.gesetze-im-internet.de/aufenthg_2004/__81.html): application, continuing validity when applied for before expiry (para. 4), exceptions, late application, *Fiktionsbescheinigung* (para. 5)
 - [VwGO § 75](https://www.gesetze-im-internet.de/vwgo/__75.html): claim for inaction, generally not before three months
