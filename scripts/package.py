@@ -16,12 +16,15 @@ build:   one ZIP per skill folder at <ref>, made from the committed files (git
          gives byte-identical ZIPs (checked with the same Python and zlib;
          another zlib version may compress differently, so compare's text
          check is the one to trust across computers). Also writes
-         SHA256SUMS.txt.
+         SHA256SUMS.txt. Files in STANDALONE (the offline petition form) are
+         also copied next to the ZIPs, byte for byte from <ref>, and listed in
+         SHA256SUMS.txt, if they exist at <ref>.
 compare: for each ZIP, checks the file list against the skill folder at
          <ref>, then each file twice: raw bytes (identical?) and text with
          line endings normalised (same words?). A ZIP that differs only in
          CRLF/LF is reported as "text equal, bytes differ", not as equal.
-verify:  checks every ZIP in a folder against the SHA256SUMS.txt in it
+verify:  checks every ZIP (and STANDALONE file) in a folder against the
+         SHA256SUMS.txt in it
          (listed but missing, changed, not listed, or listed twice).
          Stricter than `sha256sum -c`, which only checks the listed files.
 """
@@ -40,6 +43,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
+# Release files that are not ZIPs: {file name in the release: path in the repository}.
+STANDALONE = {"dilekce-formu.html": "skills/turkey-official-petition/assets/dilekce-formu.html"}
 
 
 def git(*args, binary=False):
@@ -102,10 +107,16 @@ def build(ref, out):
         data = buf.getvalue()
         (out / f"{skill}.zip").write_bytes(data)
         sums.append(f"{hashlib.sha256(data).hexdigest()}  {skill}.zip")
+    for name, path in sorted(STANDALONE.items()):
+        if not git("ls-tree", "--name-only", ref, "--", path).strip():
+            continue  # older tags don't have it
+        data = git("show", f"{ref}:{path}", binary=True)
+        (out / name).write_bytes(data)
+        sums.append(f"{hashlib.sha256(data).hexdigest()}  {name}")
     # write_bytes, not write_text: text mode would turn \n into \r\n on Windows,
     # and the file would no longer be the same on every computer.
     (out / "SHA256SUMS.txt").write_bytes(("\n".join(sums) + "\n").encode("utf-8"))
-    print(f"Built {len(sums)} ZIPs for version {version} from {ref} in {out}")
+    print(f"Built {len(sums)} files for version {version} from {ref} in {out}")
     print("\n".join(sums))
 
 
@@ -122,9 +133,9 @@ def verify(zips_dir):
     for n, line in enumerate(sums_file.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
-        match = re.fullmatch(r"([0-9a-fA-F]{64}) [ *]([^/\\]+\.zip)", line.strip())
+        match = re.fullmatch(r"([0-9a-fA-F]{64}) [ *]([^/\\]+\.zip|[^/\\]+\.html)", line.strip())
         if not match:
-            problems.append(f"SHA256SUMS.txt line {n}: not '<64 hex digits>  <name>.zip'")
+            problems.append(f"SHA256SUMS.txt line {n}: not '<64 hex digits>  <name>.zip' (or .html)")
             continue
         name, digest = match.group(2), match.group(1).lower()
         if name in expected:
@@ -139,7 +150,7 @@ def verify(zips_dir):
             problems.append(f"{name}: CHECKSUM DIFFERS (the file was changed or damaged)")
         else:
             print(f"{name}: OK")
-    for path in sorted(zips_dir.glob("*.zip")):
+    for path in sorted([*zips_dir.glob("*.zip"), *zips_dir.glob("*.html")]):
         if path.name not in expected:
             problems.append(f"{path.name}: not listed in SHA256SUMS.txt")
     for p in problems:

@@ -495,10 +495,13 @@ class PackageTests(unittest.TestCase):
             raw = (out / "SHA256SUMS.txt").read_bytes()
             self.assertNotIn(b"\r", raw, "SHA256SUMS.txt must use LF on every computer")
             lines = raw.decode("utf-8").splitlines()
-            self.assertEqual(len(lines), len(skill_names()))
+            self.assertEqual(len(lines), len(skill_names()) + 1)  # 17 ZIPs and the offline form
             for line in lines:  # the format sha256sum -c expects
                 digest, name = line.split("  ")
                 self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest)
+            form = subprocess.run(["git", "show", "HEAD:skills/turkey-official-petition/assets/dilekce-formu.html"],
+                                  cwd=ROOT, capture_output=True, check=True).stdout
+            self.assertEqual((out / "dilekce-formu.html").read_bytes(), form, "the released form must be the committed file")
             ok = self.run_package("verify", "--zips", str(out))
             self.assertEqual(ok.returncode, 0, ok.stdout)
             # Upper-case hex is valid (sha256sum accepts it); a second line for one ZIP is not.
@@ -523,6 +526,9 @@ class PackageTests(unittest.TestCase):
             self.assertIn("meeting-notes.zip: CHECKSUM DIFFERS", bad.stdout)
             self.assertIn("plain-language.zip: listed but missing", bad.stdout)
             self.assertIn("extra.zip: not listed in SHA256SUMS.txt", bad.stdout)
+            (out / "dilekce-formu.html").write_bytes(b"changed")
+            bad = self.run_package("verify", "--zips", str(out))
+            self.assertIn("dilekce-formu.html: CHECKSUM DIFFERS", bad.stdout)
 
     def test_compare_separates_line_endings_from_text_changes(self):
         with tempfile.TemporaryDirectory() as tmp:
