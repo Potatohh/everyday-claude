@@ -1,6 +1,6 @@
 # Using these skills in the Claude app (no Claude Code needed)
 
-**In short:** You don't need Claude Code to use the skills in this project. Download a ready-made ZIP file, upload it in the Claude app's settings, and Claude will use it whenever it fits your request. It takes about 2 minutes per skill.
+**In short:** You don't need Claude Code to use the skills in this project. Download a ready-made ZIP file, upload it on the Claude app's Plugins page, and Claude will use it whenever it fits your request. It takes about 2 minutes per skill.
 
 ## 1. Download a skill
 
@@ -38,12 +38,13 @@ On a **Team or Enterprise** plan, your organisation's admin controls this. If yo
 
 ## 3. Upload the skill
 
-1. Go to **Plugins → Add**. (Menus move: in our test on 17 December 2026 the Turkish interface showed it under *Keşfet → Eklentileriniz → Ekle*, probably Discover → your plugins → Add in English.)
-2. Choose **Upload plugin** and select the ZIP file you downloaded.
-3. The skill appears in your list. Make sure its switch is **on**.
+1. Click **Plugins** in the left sidebar, then the **Add** button. In the Claude app, this Plugins page is where you upload skills. (It is not the same as the Claude Code `/plugin` command in guide 2.)
+2. Choose **Upload plugin** and select the ZIP file you downloaded. (Not *Create a plugin* or *Add marketplace*.)
+3. The skill appears under **Your plugins**, marked **Skill**. If it has an on/off switch, make sure it is **on**.
 
-<img width="1037" height="527" alt="claude skill" src="https://github.com/user-attachments/assets/b88c0244-cae0-4a5b-994c-50f037d38306" />
+Menus move. These steps and the screenshot are from the English web app (claude.ai), as reported by [@alinnagraj1](https://github.com/alinnagraj1) on 21 December 2026; we haven't repeated that check ourselves, and the phone app may look different. In our own test on 17 December 2026 the Turkish interface showed a different layout, *Keşfet → Eklentileriniz → Ekle*, and the old `claude.ai/customize/skills` address opened that page. If your sidebar has no Plugins item, look for that path.
 
+<img width="1037" height="527" alt="The Plugins page in the Claude app, with the Add menu open and Upload plugin at the top" src="https://github.com/user-attachments/assets/b88c0244-cae0-4a5b-994c-50f037d38306" />
 
 Repeat for each skill you want.
 
@@ -62,8 +63,8 @@ Claude notices the skill fits and follows it. Skills are available on all plans,
 | Problem | What to do |
 | --- | --- |
 | The upload fails | Upload the ZIP exactly as downloaded. Don't unzip it, rename it or put it inside another folder. |
-| I can't find Customize → Skills | Check step 2 first: skills only appear when file creation is on. Menu names sometimes change (in our December 2026 test the Turkish interface showed *Keşfet → Eklentileriniz → Ekle*, see step 1); the [official help page](https://support.claude.com/en/articles/12512180-using-skills-in-claude) always has the current steps. |
-| Claude doesn't seem to use the skill | Check the skill's switch is on, then start a new chat. You can also say "use the formal-letter skill". |
+| I can't find where to upload | Check section 2 first: skills only appear when file creation is on. Menu names sometimes change (in December 2026 the English interface showed *Plugins → Add → Upload plugin* and the Turkish interface showed *Keşfet → Eklentileriniz → Ekle*, see section 3); the [official help page](https://support.claude.com/en/articles/12512180-using-skills-in-claude) always has the current steps. |
+| Claude doesn't seem to use the skill | Check that the skill is listed under **Your plugins** and enabled, then start a new chat. You can also say "use the formal-letter skill". |
 
 > Privacy: skills only tell Claude *how* to do a job. They don't send your data anywhere. Still, avoid pasting things like passwords, card numbers or ID numbers into any chat. See the [privacy guide](09-privacy.md).
 

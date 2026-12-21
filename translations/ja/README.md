@@ -60,7 +60,7 @@
 
 ## 使い方
 
-**Claude アプリで使う**（claude.ai、デスクトップ、スマートフォン。Anthropic のヘルプページによると無料プランでも利用可能。私たちのテストは Pro プランで実施）：上の ZIP をダウンロードし、**Customize → Skills** からアップロードします（メニュー名は変わることがあります。2026年12月のテストでは、トルコ語の画面で *Keşfet → Eklentileriniz → Ekle* にありました）。解凍はしないでください。[手順ガイド](../../guides/08-skills-in-the-claude-app.md)（英語）。
+**Claude アプリで使う**（claude.ai、デスクトップ、スマートフォン。Anthropic のヘルプページによると無料プランでも利用可能。私たちのテストは Pro プランで実施）：上の ZIP をダウンロードし、英語の画面では **Plugins → Add → Upload plugin** からアップロードします（2026年12月21日、ウェブ版での確認。メニュー名は変わることがあります。2026年12月17日のテストでは、トルコ語の画面で *Keşfet → Eklentileriniz → Ekle* にありました）。解凍はしないでください。[手順ガイド](../../guides/08-skills-in-the-claude-app.md)（英語）。
 
 **Claude Code で使う：** すべてのスキルを一度にインストールできます：
 

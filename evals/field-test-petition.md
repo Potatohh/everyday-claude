@@ -17,7 +17,7 @@ Bu bir **deneme sürümü** (ön sürüm). Amacımız, dilekçenin sizin yazmad�
 Skill'i kullanmanın ana yolu, yapay zekâya sohbette sormak.
 
 1. Skill'i ön sürümden kurun:
-   - **Claude uygulaması:** [ön sürüm sayfasından](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.1) `turkey-official-petition.zip` dosyasını indirin, açmadan **Customize → Skills** bölümüne yükleyin ([rehber 8](../guides/08-skills-in-the-claude-app.md)).
+   - **Claude uygulaması:** [ön sürüm sayfasından](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.1) `turkey-official-petition.zip` dosyasını indirin, açmadan yükleyin: **Keşfet → Eklentileriniz → Ekle**, sonra açılan menüdeki yükleme seçeneği (İngilizce arayüzde **Plugins → Add → Upload plugin**; Türkçe adını doğrulamadık, gördüğünüz adı geri bildirimde yazın) ([rehber 8](../guides/08-skills-in-the-claude-app.md)).
    - **Başka bir yapay zekâ aracı:** [rehber 11](../guides/11-use-with-other-ai-tools.md)'deki adımları izleyin. Rehberdeki "Want one fixed version instead" kısmında `refs/tags/v0.14.0-rc.1.zip` ve `everyday-claude-0.14.0-rc.1` yazın.
 2. Uydurma bir örnekle isteyin. Örneğin:
 

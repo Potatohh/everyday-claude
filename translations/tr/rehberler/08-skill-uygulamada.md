@@ -1,6 +1,6 @@
 # Skill'leri Claude uygulamasında kullanmak (Claude Code gerekmez)
 
-**Kısaca:** Bu projedeki skill'leri kullanmak için Claude Code'a ihtiyacın yok. Hazır ZIP dosyasını indir, Claude uygulamasının ayarlarından yükle. Claude, isteğine uyduğunda skill'i kendiliğinden kullanır. Skill başına yaklaşık 2 dakika sürer.
+**Kısaca:** Bu projedeki skill'leri kullanmak için Claude Code'a ihtiyacın yok. Hazır ZIP dosyasını indir, Claude uygulamasının eklentiler sayfasından yükle. Claude, isteğine uyduğunda skill'i kendiliğinden kullanır. Skill başına yaklaşık 2 dakika sürer.
 
 ## 1. Skill'i indir
 
@@ -38,10 +38,15 @@ Skill'ler, Claude'un dosya oluşturup düzenlemesine izin veren bir özelliğe i
 
 ## 3. Skill'i yükle
 
-1. **Customize → Skills** (Özelleştir → Beceriler) bölümüne git. (Menüler değişebiliyor: 17 Aralık 2026'daki testimizde Türkçe arayüzde **Keşfet → Eklentileriniz → Ekle** altındaydı.)
-2. **+** düğmesine, sonra **+ Create skill**'e tıkla.
-3. **Upload a skill**'i seç ve indirdiğin ZIP dosyasını seç.
-4. Skill listende görünür. Düğmesinin **açık** olduğundan emin ol.
+1. Eklentiler sayfasını aç ve **Ekle** düğmesine tıkla. Skill'ler bu sayfadan yüklenir (2. rehberdeki Claude Code `/plugin` komutuyla karıştırma). 17 Aralık 2026'da Türkçe arayüzde yol **Keşfet → Eklentileriniz → Ekle** idi; 21 Aralık'ta İngilizce arayüzde sol menüde ayrı bir **Plugins** öğesi vardı. Hangisini görüyorsan onu kullan.
+2. Açılan menüde yükleme seçeneğini seç (İngilizce arayüzde adı **Upload plugin**; Türkçe adını henüz doğrulamadık, görürsen bize yaz) ve indirdiğin ZIP dosyasını seç. *Create a plugin* ya da *Add marketplace* değil.
+3. Skill **Eklentileriniz** listesinde görünür. Açma/kapama düğmesi varsa **açık** olsun.
+
+Menüler değişebiliyor. Türkçe yol 17 Aralık 2026'daki kendi testimizden. İngilizce adlar ve aşağıdaki ekran görüntüsü, [@alinnagraj1](https://github.com/alinnagraj1)'in 21 Aralık 2026'da web sürümünde (claude.ai) yaptığı kontrolden; bunu kendimiz tekrarlamadık, telefon uygulaması farklı görünebilir.
+
+<img width="1037" height="527" alt="Claude uygulamasında Plugins (Eklentiler) sayfası: Add menüsü açık, en üstte Upload plugin" src="https://github.com/user-attachments/assets/b88c0244-cae0-4a5b-994c-50f037d38306" />
+
+*(Ekran görüntüsü İngilizce arayüzden.)*
 
 İstediğin her skill için tekrarla.
 
@@ -60,8 +65,8 @@ Anthropic'in yardım sayfasına göre skill'ler ücretsiz plan dahil bütün pla
 | Sorun | Ne yapmalı |
 | --- | --- |
 | Yükleme başarısız | ZIP'i indirdiğin gibi yükle. Açma, adını değiştirme, başka klasöre koyma. |
-| Customize → Skills yok | Önce 2. adımı kontrol et: dosya oluşturma kapalıysa skill'ler görünmez. Menü adları değişebilir (Aralık 2026 testimizde Türkçe arayüzde **Keşfet → Eklentileriniz → Ekle** altındaydı); güncel adımlar [resmi yardım sayfasında](https://support.claude.com/en/articles/12512180-using-skills-in-claude). |
-| Claude skill'i kullanmıyor gibi | Skill'in düğmesi açık mı bak, sonra yeni sohbet başlat. "dilekçe skill'ini kullan" da diyebilirsin. |
+| Yükleme yerini bulamıyorum | Önce 2. bölümü kontrol et: dosya oluşturma kapalıysa skill'ler görünmez. Menü adları değişebilir (Aralık 2026'da Türkçe arayüzde **Keşfet → Eklentileriniz → Ekle**, İngilizce arayüzde **Plugins → Add → Upload plugin** idi); güncel adımlar [resmi yardım sayfasında](https://support.claude.com/en/articles/12512180-using-skills-in-claude). |
+| Claude skill'i kullanmıyor gibi | Skill **Eklentileriniz** listesinde ve açık mı bak, sonra yeni sohbet başlat. "dilekçe skill'ini kullan" da diyebilirsin. |
 
 > Gizlilik: Skill'ler Claude'a sadece bir işi *nasıl* yapacağını anlatır, verini hiçbir yere göndermez. Yine de hiçbir sohbete şifre, kart numarası ya da T.C. kimlik numarası yapıştırma. Bkz. [gizlilik rehberi](09-gizlilik.md).
 

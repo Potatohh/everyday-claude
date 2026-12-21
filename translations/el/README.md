@@ -86,7 +86,7 @@
 /plugin install everyday-skills@everyday-skills
 ```
 
-Χρησιμοποιείς μόνο την εφαρμογή Claude (claude.ai ή την εφαρμογή για desktop); Δεν χρειάζεσαι Claude Code: κατέβασε το skill ως ZIP και ανέβασέ το στις ρυθμίσεις. Βήμα-βήμα (στα αγγλικά): [Χρήση αυτών των skills στην εφαρμογή Claude](../../guides/08-skills-in-the-claude-app.md).
+Χρησιμοποιείς μόνο την εφαρμογή Claude (claude.ai ή την εφαρμογή για desktop); Δεν χρειάζεσαι Claude Code: κατέβασε το skill ως ZIP και ανέβασέ το από **Plugins → Add → Upload plugin** (αγγλικά, Δεκέμβριος 2026· τα μενού μπορεί να αλλάξουν). Βήμα-βήμα (στα αγγλικά): [Χρήση αυτών των skills στην εφαρμογή Claude](../../guides/08-skills-in-the-claude-app.md).
 
 ## Χρήση σε άλλα εργαλεία AI
 
