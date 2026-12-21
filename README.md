@@ -8,7 +8,7 @@ Complaint letters, official petitions, contract cancellations, information reque
 
 > **Information, not legal advice.** The skills help you understand the steps and write the letter; they don't replace a lawyer or a free advice service. Laws and amounts change: each skill links its official sources, so check the deadline that applies to you. None of the country skills has been reviewed by a local expert yet: [can you help?](REVIEWING.md)
 
-🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🗳️ [Vote: which country next?](https://github.com/Potatohh/everyday-claude/discussions/24) · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · [日本語](translations/ja/README.md) · [বাংলা](translations/bn/README.md) · [Ελληνικά](translations/el/README.md)
+🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🗳️ [Vote: which country next?](https://github.com/Potatohh/everyday-claude/discussions/24) · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · [日本語](translations/ja/README.md) · [বাংলা](translations/bn/README.md) · [Ελληνικά](translations/el/README.md) · [Polski](translations/pl/README.md)
 
 ➕ **Speak another language?** [Translate this README](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue%20is%3Aopen%20label%3Atranslation%20no%3Aassignee): about 30 minutes in your browser, no coding, and your name goes in the [Contributors](#contributors) list.
 
