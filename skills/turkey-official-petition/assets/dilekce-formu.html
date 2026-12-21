@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Dilekçe hazırlama formu</title>
+<!-- everyday-claude · turkey-official-petition · MIT.
+     Built by scripts/build_petition_form.py from scripts/petition_form/form.src.html: edit those, not this file. -->
+<style>
+:root {
+  --ink: #1b1f24; --muted: #4a5360; --line: #c9d0d8; --soft: #f3f5f8; --paper: #ffffff;
+  --accent: #1d5aa6; --accent-ink: #ffffff; --warn-bg: #fff6e0; --warn-line: #b7791f;
+  --ok-bg: #e8f5ec; --ok-line: #2f7a46; --focus: #f2b600;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; color: var(--ink); background: var(--soft);
+  font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem .75rem; z-index: 10; }
+header, main, footer { max-width: 76rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.25rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .5rem; }
+h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
+p { margin: 0 0 .75rem; }
+.lead { color: var(--muted); max-width: 46rem; }
+.note { border-left: 4px solid var(--warn-line); background: var(--warn-bg); padding: .75rem 1rem; border-radius: 6px; max-width: 52rem; }
+.note p:last-child { margin: 0; }
+.layout { display: grid; gap: 1.25rem; padding-top: 1rem; padding-bottom: 2rem; }
+@media (min-width: 60rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .preview-pane { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+}
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 1rem; padding: .9rem 1.1rem 1rem; }
+legend { font-weight: 700; font-size: 1.08rem; padding: 0 .35rem; }
+label { display: block; font-weight: 600; margin: .6rem 0 .2rem; }
+.hint { display: block; color: var(--muted); font-size: .95rem; margin: 0 0 .35rem; }
+input[type=text], input[type=email], input[type=tel], textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+  border: 1px solid #8a94a1; border-radius: 6px; padding: .55rem .65rem; }
+textarea { min-height: 4.5rem; resize: vertical; }
+input:focus, textarea:focus, button:focus, .choice input:focus, #preview:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice { display: flex; gap: .6rem; align-items: flex-start; font-weight: 500; margin: .45rem 0; }
+.choice input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; flex: none; }
+.row { border-top: 1px dashed var(--line); padding-top: .6rem; margin-top: .6rem; }
+.row:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.row-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.row-head label { margin: .2rem 0; }
+button { font: inherit; font-size: 1rem; border-radius: 6px; padding: .55rem .95rem; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--paper); color: var(--accent); min-height: 2.75rem; }
+button.primary { background: var(--accent); color: var(--accent-ink); }
+button.small { padding: .25rem .65rem; min-height: 2.25rem; font-size: .95rem; }
+button.danger { border-color: #9b2c2c; color: #9b2c2c; }
+button:disabled { cursor: not-allowed; opacity: 1; background: #e6e9ee; color: #5d6672; border-color: #b6bdc6; }
+.add { margin-top: .75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .85rem; }
+.warnings { border-left: 4px solid var(--warn-line); background: var(--warn-bg); border-radius: 6px; padding: .6rem .9rem; margin-bottom: .9rem; }
+.warnings ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+.warnings[hidden] { display: none; }
+.status { border-radius: 6px; padding: .6rem .9rem; margin: .75rem 0 0; border-left: 4px solid var(--line); background: var(--soft); }
+.status.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+.status.changed { border-color: var(--warn-line); background: var(--warn-bg); }
+#preview { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem 1.1rem;
+  font: 1rem/1.5 "Times New Roman", Times, Georgia, serif; overflow-wrap: anywhere; }
+#preview .l { white-space: pre-wrap; min-height: 1.5em; }
+#preview .right { text-align: right; }
+#preview .center { text-align: center; font-weight: 700; }
+#preview .sig { margin-left: 62%; }
+#preview .ph { background: #fff1b8; }
+.confirm { margin-top: .9rem; padding: .75rem .9rem; border: 2px solid var(--accent); border-radius: 8px; background: #f0f5fc; }
+.confirm .choice { font-weight: 600; margin: 0; }
+#print-note { display: none; }
+footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
+@media print {
+  @page { margin: 2.2cm 2cm; }
+  body { background: #fff; }
+  body * { visibility: hidden; }
+  #preview, #preview * { visibility: visible; }
+  /* Ctrl+P before approval prints a note, not the petition. */
+  body:not(.onayli) #preview, body:not(.onayli) #preview * { visibility: hidden !important; }
+  body:not(.onayli) #print-note { display: block; visibility: visible; position: absolute; left: 0; top: 0; }
+  #preview { position: absolute; left: 0; top: 0; width: 100%; border: 0; padding: 0; font-size: 12pt; }
+  #preview .ph { background: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#preview">Önizlemeye geç</a>
+<p id="print-note">Dilekçe henüz onaylanmadı. Önizlemeyi okuyup onay kutusunu işaretledikten sonra yazdırın.</p>
+<header>
+  <h1>Dilekçe hazırlama formu</h1>
+  <p class="lead">Bilgilerinizi yazın; dilekçe siz yazdıkça önizlemede oluşur. Dilekçede yalnızca sizin yazdıklarınız yer alır: boş bıraktığınız bir şey dilekçede "olmadı" diye yazılmaz, köşeli parantezle boş kalır.</p>
+  <div class="note">
+    <p><strong>Bu sayfa internete bağlanmaz.</strong> Yazdıklarınız hiçbir yere gönderilmez ve kaydedilmez; sayfayı kapatınca silinir.</p>
+    <p>Bu form hukuki danışmanlık değildir ve süre hesaplamaz. <strong>Trafik veya belediye para cezasına itiraz bu formla yapılmaz:</strong> genellikle tebliğden itibaren 15 gün içinde sulh ceza hakimliğine yapılır; cezanın üzerinde yazan yolu ve süreyi izleyin. Dava açmayı düşünüyorsanız hemen bir avukata veya barodaki adli yardım bürosuna danışın.</p>
+  </div>
+</header>
+
+<main class="layout">
+<form id="f" autocomplete="off" novalidate>
+  <fieldset>
+    <legend>1. Ne istiyorsunuz?</legend>
+    <label class="choice"><input type="radio" name="tur" value="dilekce" checked> <span>Bir şey yapılsın istiyorum ya da bir sorunu bildiriyorum (talep / şikâyet)</span></label>
+    <label class="choice"><input type="radio" name="tur" value="itiraz"> <span>Bana verilen bir karara itiraz ediyorum</span></label>
+    <label class="choice"><input type="radio" name="tur" value="bilgi"> <span>Kurumdaki bir bilginin veya belgenin kopyasını istiyorum (bilgi edinme)</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Dilekçe kime gidecek?</legend>
+    <label for="kurum">Kurum</label>
+    <span class="hint" id="kurum-h">Örnek: Kadıköy Belediye Başkanlığı, Ankara Valiliği, SGK Çankaya Sosyal Güvenlik Merkezi Müdürlüğü</span>
+    <input type="text" id="kurum" name="kurum" aria-describedby="kurum-h">
+    <label for="birim">Birim (biliyorsanız)</label>
+    <span class="hint" id="birim-h">Örnek: Fen İşleri Müdürlüğü. Bilmiyorsanız boş bırakın; kurum dilekçeyi doğru birime iletmek zorundadır.</span>
+    <input type="text" id="birim" name="birim" aria-describedby="birim-h">
+    <label for="yer">İlçe / il (isteğe bağlı)</label>
+    <span class="hint" id="yer-h">Örnek: Kadıköy / İstanbul</span>
+    <input type="text" id="yer" name="yer" aria-describedby="yer-h">
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Konu</legend>
+    <label for="konu">Dilekçenin konusu, tek satır</label>
+    <span class="hint" id="konu-h">Örnek: Sokağımızdaki çukurun onarılması talebi</span>
+    <input type="text" id="konu" name="konu" aria-describedby="konu-h">
+    <div id="karar-wrap" hidden>
+      <label for="karar">İtiraz ettiğiniz karar</label>
+      <span class="hint" id="karar-h">Kararın üzerinde yazan tarih ve sayı. Örnek: 02.12.2026 tarihli ve 2026/55 sayılı karar</span>
+      <input type="text" id="karar" name="karar" aria-describedby="karar-h">
+    </div>
+    <label for="ilgi">Önceki yazı veya başvuru numarası (varsa)</label>
+    <span class="hint" id="ilgi-h">Örnek: 12.11.2026 tarihli ve 2026/1234 sayılı başvurum. Yoksa boş bırakın.</span>
+    <input type="text" id="ilgi" name="ilgi" aria-describedby="ilgi-h">
+  </fieldset>
+
+  <fieldset>
+    <legend id="olay-legend">4. Ne oldu?</legend>
+    <span class="hint" id="olay-hint">Her kutuya bir olay yazın, kendi sözlerinizle. Bilmediğiniz tarihi veya sayıyı yazmayın. Bir şeyi yazmamanız "olmadı" demek değildir.</span>
+    <div id="olaylar"></div>
+    <button type="button" class="add" id="olay-ekle">+ Bir olay daha ekle</button>
+  </fieldset>
+
+  <fieldset>
+    <legend id="talep-legend">5. Kurumdan ne istiyorsunuz?</legend>
+    <span class="hint" id="talep-hint">Her kutuya bir istek yazın. Örnek: Çukurun onarılmasını istiyorum.</span>
+    <div id="talepler"></div>
+    <button type="button" class="add" id="talep-ekle">+ Bir istek daha ekle</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>6. Belgeler</legend>
+    <span class="hint">Elinizdeki belgeleri yazabilirsiniz. <strong>Yalnızca "Bu belgeyi dilekçeye ekleyeceğim" kutusunu işaretlediğiniz belgeler</strong> dilekçenin EKLER kısmına girer.</span>
+    <div id="ekler"></div>
+    <button type="button" class="add" id="ek-ekle">+ Bir belge ekle</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>7. Size ulaşma bilgileri</legend>
+    <span class="hint">Ad, imza ve adres zorunludur; bunlar olmayan dilekçe incelenmez. İsterseniz burayı boş bırakıp yazdırdıktan sonra elle yazabilirsiniz. T.C. kimlik numarası zorunlu değildir; başvurduğunuz yer isterse kâğıda elle ekleyin.</span>
+    <label for="ad">Ad soyad</label>
+    <input type="text" id="ad" name="ad">
+    <label for="adres">Açık adres</label>
+    <textarea id="adres" name="adres" rows="2"></textarea>
+    <label for="telefon">Telefon (isteğe bağlı)</label>
+    <input type="tel" id="telefon" name="telefon">
+    <label for="eposta">E-posta (isteğe bağlı)</label>
+    <input type="email" id="eposta" name="eposta">
+    <label class="choice"><input type="checkbox" id="eposta_cevap" name="eposta_cevap"> <span>Cevabın e-postayla da gönderilmesini istiyorum</span></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>8. Tarih</legend>
+    <label for="tarih">Dilekçenin tarihi (GG.AA.YYYY)</label>
+    <span class="hint" id="tarih-h">Boş bırakırsanız imzalarken elle yazarsınız.</span>
+    <input type="text" id="tarih" name="tarih" inputmode="numeric" aria-describedby="tarih-h">
+    <button type="button" class="add" id="bugun">Bugünün tarihini yaz</button>
+  </fieldset>
+</form>
+
+<section class="preview-pane card" aria-labelledby="onizleme-baslik">
+  <h2 id="onizleme-baslik">Dilekçenin önizlemesi</h2>
+  <div class="warnings" id="uyarilar" hidden>
+    <strong>Kontrol edin:</strong>
+    <ul id="uyari-listesi"></ul>
+  </div>
+  <div id="preview" tabindex="0" role="document" aria-label="Dilekçe metni"></div>
+  <div class="confirm">
+    <label class="choice"><input type="checkbox" id="onay"> <span>Önizlemeyi baştan sona okudum. İçindeki her bilgi benim beyanımdır ve doğrudur.</span></label>
+  </div>
+  <p class="status" id="durum" role="status" aria-live="polite">Henüz onaylamadınız. Kopyalamak veya yazdırmak için önce önizlemeyi okuyup onaylayın.</p>
+  <div class="actions">
+    <button type="button" class="primary" id="kopyala" disabled>Metni kopyala</button>
+    <button type="button" class="primary" id="yazdir" disabled>Yazdır / PDF olarak kaydet</button>
+    <button type="button" class="danger" id="temizle">Formu temizle</button>
+  </div>
+  <p class="hint" style="margin-top:.9rem">Teslim: iki nüsha yazdırın ve imzalayın. Kurumun evrak kayıt biriminde verip evrak kayıt numarasını kendi nüshanıza yazdırın; bu sizin kanıtınızdır.</p>
+</section>
+</main>
+
+<footer>
+  <p>everyday-claude · turkey-official-petition · MIT lisansı. Bu form bir avukat tarafından incelenmedi.</p>
+</footer>
+
+<script>
+/* Dilekçe çekirdeği (turkey-official-petition) — one core for the browser form and the Node CLI.
+ *
+ * It only arranges what the user typed. It never adds a fact, a date, a month, a reason, a
+ * consequence or an attachment: every sentence in the petition is either the user's own text,
+ * a placeholder in [brackets], or one of the fixed lines below (headings, the closing formula,
+ * the 4982 sentence for a bilgi edinme request).
+ *
+ * Node:   node petition.js prepare veri.json        (list to show the user, plus a check code)
+ *         node petition.js render veri.json --kod XXXX-XXXX
+ *         node petition.js template [dilekce|itiraz|bilgi]
+ *         ("-" instead of a file name reads the JSON from standard input)
+ * Browser: the same file is embedded in assets/dilekce-formu.html (scripts/build_petition_form.py).
+ *
+ * The check code only shows that the data did not change between "prepare" and "render".
+ * It is not proof that a person approved anything.
+ * No dependencies, no network, no files written. MIT licence, part of everyday-claude.
+ */
+(function (root) {
+  "use strict";
+
+  var VERSION = "1";
+  var WIDTH = 72;
+  var MAX_INPUT = 1000000;
+
+  var TYPES = {
+    dilekce: "Talep / şikâyet dilekçesi (3071)",
+    itiraz: "Bir karara itiraz",
+    bilgi: "Bilgi edinme başvurusu (4982)"
+  };
+  var TEXT_FIELDS = ["kurum", "birim", "yer", "konu", "ilgi", "karar", "ad", "adres", "telefon", "eposta", "tarih"];
+  var FIELDS = ["tur"].concat(TEXT_FIELDS, ["olaylar", "talepler", "ekler", "eposta_cevap"]);
+
+  var P = {
+    tarih: "[GG.AA.YYYY]",
+    kurum: "[KURUMUN ADI]",
+    konu: "[Dilekçenin konusu, tek satır]",
+    karar: "[İtiraz ettiğiniz kararın tarihi ve sayısı]",
+    olay: "[Ne olduğunu kendi sözlerinizle yazın]",
+    talep: "[Ne istediğinizi yazın]",
+    bilgi: "[İstediğiniz bilgi veya belgeyi yazın]",
+    ad: "[Ad Soyad]",
+    adres: "[Açık adres]"
+  };
+  var BILGI_SENTENCE = "4982 sayılı Bilgi Edinme Hakkı Kanunu kapsamında aşağıdaki bilgi ve belgelerin tarafıma verilmesini talep ediyorum.";
+
+  function InputError(message) {
+    this.name = "InputError";
+    this.message = message;
+  }
+  InputError.prototype = Object.create(Error.prototype);
+
+  /* Invisible direction marks (RLO and friends) and control characters are removed: they could
+   * make the list the user approves look different from the petition. Line breaks, tabs and
+   * the emoji joiner stay. Everything else is kept as typed, apart from NFC normalization. */
+  var INVISIBLE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+  function clean(value) {
+    return String(value).normalize("NFC").replace(/\r\n?/g, "\n").replace(INVISIBLE, "").replace(/[ \t]+$/gm, "").trim();
+  }
+
+  function cleanList(list, field) {
+    if (list === undefined || list === null) return [];
+    if (!Array.isArray(list)) throw new InputError(field + " bir liste olmalı");
+    var out = [];
+    list.forEach(function (item, i) {
+      if (typeof item !== "string") throw new InputError(field + "[" + i + "] metin olmalı");
+      var c = clean(item);
+      if (c) out.push(c);
+    });
+    return out;
+  }
+
+  /* Checks the shape and returns a normalized copy. Unknown keys are refused, so a model can't
+   * slip in a field the form doesn't have (for example "zarar" or "tebligEdilmedi"). */
+  function normalize(input) {
+    if (input === null || typeof input !== "object" || Array.isArray(input)) {
+      throw new InputError("Girdi bir JSON nesnesi olmalı");
+    }
+    Object.keys(input).forEach(function (key) {
+      if (FIELDS.indexOf(key) === -1) throw new InputError("Bilinmeyen alan: " + key);
+    });
+    var tur = input.tur === undefined || input.tur === "" ? "dilekce" : input.tur;
+    if (!Object.prototype.hasOwnProperty.call(TYPES, tur)) {
+      throw new InputError("tur şunlardan biri olmalı: " + Object.keys(TYPES).join(", "));
+    }
+    var data = { v: VERSION, tur: tur };
+    TEXT_FIELDS.forEach(function (key) {
+      var value = input[key];
+      if (value === undefined || value === null) value = "";
+      if (typeof value !== "string") throw new InputError(key + " metin olmalı");
+      data[key] = clean(value);
+    });
+    if (tur !== "itiraz") data.karar = "";
+    data.olaylar = cleanList(input.olaylar, "olaylar");
+    data.talepler = cleanList(input.talepler, "talepler");
+    var ekler = input.ekler === undefined || input.ekler === null ? [] : input.ekler;
+    if (!Array.isArray(ekler)) throw new InputError("ekler bir liste olmalı");
+    data.ekler = [];
+    ekler.forEach(function (ek, i) {
+      if (ek === null || typeof ek !== "object" || Array.isArray(ek)) {
+        throw new InputError("ekler[" + i + "] { \"ad\": ..., \"ekle\": true/false } olmalı");
+      }
+      Object.keys(ek).forEach(function (key) {
+        if (key !== "ad" && key !== "ekle") throw new InputError("ekler[" + i + "]: bilinmeyen alan " + key);
+      });
+      if (typeof ek.ad !== "string") throw new InputError("ekler[" + i + "].ad metin olmalı");
+      if (ek.ekle !== undefined && typeof ek.ekle !== "boolean") throw new InputError("ekler[" + i + "].ekle true ya da false olmalı");
+      var ad = clean(ek.ad);
+      // Having a document is not attaching it: only an explicit true puts it in EKLER.
+      if (ad) data.ekler.push({ ad: ad, ekle: ek.ekle === true });
+    });
+    if (input.eposta_cevap !== undefined && typeof input.eposta_cevap !== "boolean") {
+      throw new InputError("eposta_cevap true ya da false olmalı");
+    }
+    data.eposta_cevap = input.eposta_cevap === true && data.eposta !== "";
+    return data;
+  }
+
+  function checkSize(text) {
+    if (text.length > MAX_INPUT) throw new InputError("Girdi çok uzun (en fazla " + MAX_INPUT + " karakter)");
+  }
+
+  function parse(text) {
+    checkSize(text);
+    var obj;
+    try {
+      obj = JSON.parse(text.replace(/^\uFEFF/, ""));
+    } catch (e) {
+      throw new InputError("JSON okunamadı: " + e.message);
+    }
+    return normalize(obj);
+  }
+
+  function canonical(data) {
+    var ordered = { v: data.v, tur: data.tur };
+    TEXT_FIELDS.forEach(function (k) { ordered[k] = data[k]; });
+    ordered.olaylar = data.olaylar;
+    ordered.talepler = data.talepler;
+    ordered.ekler = data.ekler.map(function (e) { return { ad: e.ad, ekle: e.ekle }; });
+    ordered.eposta_cevap = data.eposta_cevap;
+    return JSON.stringify(ordered);
+  }
+
+  function utf8(text) {
+    var bytes = [];
+    for (var i = 0; i < text.length; i++) {
+      var cp = text.codePointAt(i);
+      if (cp > 0xffff) i++;
+      if (cp >= 0xd800 && cp <= 0xdfff) cp = 0xfffd;
+      if (cp < 0x80) bytes.push(cp);
+      else if (cp < 0x800) bytes.push(0xc0 | (cp >> 6), 0x80 | (cp & 63));
+      else if (cp < 0x10000) bytes.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      else bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+    }
+    return bytes;
+  }
+
+  /* FNV-1a, 32 bit: a short comparison code, not a security feature. */
+  function code(data) {
+    var bytes = utf8(canonical(data));
+    var h = 0x811c9dc5;
+    for (var i = 0; i < bytes.length; i++) {
+      h ^= bytes[i];
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    var hex = ("00000000" + h.toString(16).toUpperCase()).slice(-8);
+    return hex.slice(0, 4) + "-" + hex.slice(4);
+  }
+
+  function upperTr(text) {
+    return text.replace(/i/g, "İ").replace(/ı/g, "I").toUpperCase();
+  }
+
+  /* Adds the dative suffix only where it is certain: the last word is an office word with the
+   * possessive ending (BAŞKANLIĞI → BAŞKANLIĞINA, MÜDÜRLÜĞÜ → MÜDÜRLÜĞÜNE, BELEDİYESİ →
+   * BELEDİYESİNE). Anything else, such as an abbreviation (İSKİ, İZSU, SGK), is left exactly as
+   * typed, and the user is told to check it: "İSKİNE" would be wrong (r13 D1, 21 Dec 2026). */
+  var OFFICE_WORDS = /^(?:.*(?:LIĞI|LİĞİ|LUĞU|LÜĞÜ)|BELEDİYESİ|DAİRESİ|MERKEZİ|KURUMU|KURULU|OKULU|FAKÜLTESİ|ÜNİVERSİTESİ|HASTANESİ|İDARESİ|ŞUBESİ|BİRİMİ|KOMİSYONU|ENSTİTÜSÜ|YÜKSEKOKULU)$/;
+  function dative(upper) {
+    var words = upper.split(/\s+/);
+    if (!OFFICE_WORDS.test(words[words.length - 1])) return upper;
+    var last = upper.slice(-1);
+    if (last === "I" || last === "U") return upper + "NA";
+    if (last === "İ" || last === "Ü") return upper + "NE";
+    return upper;
+  }
+
+  function addressee(data) {
+    var lines = [];
+    var kurum = data.kurum ? upperTr(data.kurum) : P.kurum;
+    if (data.birim) {
+      lines.push(kurum);
+      lines.push(dative(upperTr(data.birim)));
+    } else {
+      lines.push(data.kurum ? dative(kurum) : P.kurum);
+    }
+    return lines;
+  }
+
+  function numbered(items, placeholder) {
+    if (!items.length) return ["1- " + placeholder];
+    return items.map(function (item, i) { return (i + 1) + "- " + item; });
+  }
+
+  function closing(data) {
+    var how = data.eposta_cevap ? "yazılı olarak ve e-posta adresime" : "yazılı olarak";
+    if (data.tur === "bilgi") return "Bilgi ve belgelerin tarafıma " + how + " verilmesini saygılarımla arz ederim.";
+    return "Gereğinin yapılmasını ve sonucun tarafıma " + how + " bildirilmesini saygılarımla arz ederim.";
+  }
+
+  /* The petition as a list of lines: { t: text, a: "left" | "right" | "center" | "sig" }.
+   * An empty text is a blank line. Every text is the user's own words, a placeholder in
+   * [brackets] or a fixed line; nothing else can appear. The form shows these lines, and
+   * render() turns the same lines into plain text. */
+  function lines(data) {
+    var out = [];
+    function add(t, a) { out.push({ t: t, a: a || "left" }); }
+    function list(items) { items.forEach(function (t) { add(t); }); }
+    add(data.tarih || P.tarih, "right");
+    add("");
+    addressee(data).forEach(function (t) { add(t, "center"); });
+    if (data.yer) add(upperTr(data.yer), "right");
+    add("");
+    add("KONU : " + (data.konu || P.konu));
+    if (data.ilgi) add("İLGİ : " + data.ilgi);
+    if (data.tur === "itiraz") add("İTİRAZ ETTİĞİM KARAR : " + (data.karar || P.karar));
+    add("");
+    if (data.tur === "bilgi") {
+      if (data.olaylar.length) {
+        add("AÇIKLAMALAR :");
+        list(numbered(data.olaylar, P.olay));
+        add("");
+      }
+      add(BILGI_SENTENCE);
+      add("");
+      add("İSTEDİĞİM BİLGİ VE BELGELER :");
+      list(numbered(data.talepler, P.bilgi));
+    } else {
+      add("AÇIKLAMALAR :");
+      list(numbered(data.olaylar, P.olay));
+      add("");
+      add("İSTEMİM :");
+      list(numbered(data.talepler, P.talep));
+    }
+    add("");
+    add(closing(data));
+    add("");
+    add(data.ad || P.ad, "sig");
+    add("İmza", "sig");
+    add("");
+    add("ADRES : " + (data.adres || P.adres));
+    if (data.telefon) add("TELEFON : " + data.telefon);
+    if (data.eposta) add("E-POSTA : " + data.eposta);
+    var attached = data.ekler.filter(function (e) { return e.ekle; });
+    if (attached.length) {
+      add("");
+      add("EKLER :");
+      list(attached.map(function (e, i) { return (i + 1) + "- " + e.ad; }));
+    }
+    return out;
+  }
+
+  function spaces(n) { return n > 0 ? new Array(n + 1).join(" ") : ""; }
+
+  /* The petition as plain text (for copying, the CLI and tools without a browser). */
+  function render(data) {
+    var all = lines(data);
+    var sigWidth = 0;
+    all.forEach(function (l) { if (l.a === "sig") sigWidth = Math.max(sigWidth, l.t.length); });
+    return all.map(function (l) {
+      if (l.a === "right") return spaces(WIDTH - l.t.length) + l.t;
+      if (l.a === "center") return spaces(Math.floor((WIDTH - l.t.length) / 2)) + l.t;
+      if (l.a === "sig") return spaces(WIDTH - sigWidth) + l.t;
+      return l.t;
+    }).join("\n") + "\n";
+  }
+
+  /* Notes for the user. They never change the petition. */
+  function warnings(data) {
+    var w = [];
+    if (!data.ad) w.push("Ad soyad boş: imzalamadan önce kâğıda elle yazın. Adı, imzası ve adresi olmayan dilekçe incelenmez (3071 m.6/c).");
+    if (!data.adres) w.push("Adres boş: kâğıda elle yazın. Adresi olmayan dilekçe incelenmez (3071 m.6/c).");
+    if (!data.konu) w.push("Konu boş: konusu belli olmayan dilekçe incelenmez (3071 m.6/a).");
+    if (!data.kurum) w.push("Kurum boş: dilekçenin kime gideceğini yazın.");
+    if (!data.olaylar.length && data.tur !== "bilgi") w.push("Olanlar kısmı boş: ne olduğunu kendi sözlerinizle yazın.");
+    if (!data.talepler.length) w.push(data.tur === "bilgi" ? "İstediğiniz bilgi veya belge yazılmadı." : "Ne istediğiniz yazılmadı.");
+    if (data.tur === "itiraz" && !data.karar) w.push("İtiraz ettiğiniz kararın tarihi ve sayısı yazılmadı.");
+    if (data.konu.indexOf("\n") !== -1) w.push("Konu tek satır olmalı.");
+    if (data.tarih && !/^\d{2}\.\d{2}\.\d{4}$/.test(data.tarih)) w.push("Tarihi GG.AA.YYYY biçiminde yazın (örnek: 05.01.2027).");
+    var lastWord = data.birim || data.kurum;
+    if (lastWord && dative(upperTr(lastWord)) === upperTr(lastWord) && !/(NA|NE|YA|YE)$/.test(upperTr(lastWord))) {
+      w.push("Hitap satırının sonuna gerekirse eki kendiniz ekleyin (örnek: … MÜDÜRLÜĞÜNE, İSKİ'YE, SGK'YA).");
+    }
+    if (data.eposta && !data.eposta_cevap) w.push("E-posta yazdınız ama cevabın e-postayla da gönderilmesini seçmediniz.");
+    return w;
+  }
+
+  function indent(text) { return text.replace(/\n/g, "\n     "); }
+  function shown(value, empty) { return value ? indent(value) : empty; }
+
+  /* What the user must read and approve before the petition is produced. */
+  function summary(data) {
+    var e = "(boş)";
+    var out = [];
+    out.push("DİLEKÇEYE GİRECEK BİLGİLER — yalnızca sizin söyledikleriniz");
+    out.push("");
+    out.push("Tür: " + TYPES[data.tur]);
+    out.push("Kurum: " + shown(data.kurum, e));
+    out.push("Birim: " + shown(data.birim, e));
+    out.push("Yer (ilçe / il): " + shown(data.yer, e));
+    out.push("Konu: " + shown(data.konu, e));
+    out.push("İlgi (önceki yazı, başvuru no): " + shown(data.ilgi, e));
+    if (data.tur === "itiraz") out.push("İtiraz ettiğiniz karar: " + shown(data.karar, e));
+    out.push(data.tur === "bilgi" ? "Açıklama:" : "Olanlar (sizin sözlerinizle):");
+    if (data.olaylar.length) data.olaylar.forEach(function (o, i) { out.push("  " + (i + 1) + ". " + indent(o)); });
+    else out.push("  " + e);
+    out.push(data.tur === "bilgi" ? "İstediğiniz bilgi ve belgeler:" : "İstekleriniz:");
+    if (data.talepler.length) data.talepler.forEach(function (t, i) { out.push("  " + (i + 1) + ". " + indent(t)); });
+    else out.push("  " + e);
+    var yes = data.ekler.filter(function (x) { return x.ekle; });
+    var no = data.ekler.filter(function (x) { return !x.ekle; });
+    out.push("Dilekçeye ekleyeceğiniz belgeler (EKLER):");
+    if (yes.length) yes.forEach(function (x, i) { out.push("  " + (i + 1) + ". " + indent(x.ad)); });
+    else out.push("  (yok)");
+    if (no.length) {
+      out.push("Elinizde olan ama dilekçeye eklenmeyecek belgeler:");
+      no.forEach(function (x) { out.push("  - " + indent(x.ad)); });
+    }
+    out.push("Ad soyad: " + shown(data.ad, "(boş — kâğıda elle yazacaksınız)"));
+    out.push("Adres: " + shown(data.adres, "(boş — kâğıda elle yazacaksınız)"));
+    out.push("Telefon: " + shown(data.telefon, e));
+    out.push("E-posta: " + shown(data.eposta, e));
+    out.push("Cevap e-postayla da gönderilsin: " + (data.eposta_cevap ? "Evet" : "Hayır"));
+    out.push("Tarih: " + shown(data.tarih, "(boş — imzalarken yazacaksınız)"));
+    var w = warnings(data);
+    if (w.length) {
+      out.push("");
+      out.push("Notlar:");
+      w.forEach(function (x) { out.push("  - " + x); });
+    }
+    out.push("");
+    out.push("Kontrol kodu: " + code(data) + " (yalnızca karşılaştırma içindir; onayın kanıtı değildir)");
+    out.push("Bu liste doğru ve eksiksizse \"onaylıyorum\" yazın. Yanlış ya da eksik bir şey varsa söyleyin; düzeltip listeyi yeniden gösteririm.");
+    return out.join("\n") + "\n";
+  }
+
+  var api = {
+    VERSION: VERSION,
+    TYPES: TYPES,
+    PLACEHOLDERS: P,
+    BILGI_SENTENCE: BILGI_SENTENCE,
+    InputError: InputError,
+    normalize: normalize,
+    parse: parse,
+    code: code,
+    lines: lines,
+    render: render,
+    summary: summary,
+    warnings: warnings,
+    upperTr: upperTr
+  };
+
+  function cli(argv, io) {
+    var usage = "Kullanım:\n  node petition.js prepare VERI.json\n  node petition.js render VERI.json --kod XXXX-XXXX\n  node petition.js template [dilekce|itiraz|bilgi]\n(VERI.json yerine - yazarsanız JSON standart girdiden okunur.)\n";
+    var cmd = argv[0];
+    try {
+      if (cmd === "template") {
+        var tur = argv[1] || "dilekce";
+        io.out(render(normalize({ tur: tur })));
+        return 0;
+      }
+      if ((cmd !== "prepare" && cmd !== "render") || !argv[1]) {
+        io.err(usage);
+        return 2;
+      }
+      var data = parse(io.read(argv[1]));
+      if (cmd === "prepare") {
+        io.out(summary(data));
+        return 0;
+      }
+      var k = argv.indexOf("--kod");
+      var given = k !== -1 ? String(argv[k + 1] || "").trim().toUpperCase() : "";
+      if (!given) {
+        io.err("render için --kod gerekli. Önce prepare çalıştırın, listeyi kullanıcıya gösterin ve onayını alın.\n");
+        return 2;
+      }
+      if (given !== code(data)) {
+        io.err("Kod uyuşmuyor (" + given + " ≠ " + code(data) + "): bilgiler onaydan sonra değişmiş. prepare çalıştırıp yeni listeyi kullanıcıya yeniden onaylatın.\n");
+        return 3;
+      }
+      io.out(render(data));
+      io.err("Not: kod yalnızca bilgilerin prepare'den sonra değişmediğini gösterir; kullanıcının onayının kanıtı değildir.\n");
+      return 0;
+    } catch (e) {
+      if (e instanceof InputError) {
+        io.err("Hata: " + e.message + "\n");
+        return 2;
+      }
+      throw e;
+    }
+  }
+  api.cli = cli;
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+    if (typeof require !== "undefined" && require.main === module) {
+      var fs = require("fs");
+      var status = cli(process.argv.slice(2), {
+        read: function (file) { return fs.readFileSync(file === "-" ? 0 : file, "utf8"); },
+        out: function (s) { process.stdout.write(s); },
+        err: function (s) { process.stderr.write(s); }
+      });
+      process.exitCode = status;
+    }
+  } else {
+    root.PetitionCore = api;
+  }
+})(this);
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = window.PetitionCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("f");
+  var confirmed = false;
+  var confirmedCode = "";
+  var current = null;
+
+  function el(tag, attrs, text) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  var counter = 0;
+  function row(listId, kind) {
+    var list = $(listId);
+    var id = kind + "-" + (++counter);
+    var r = el("div", { "class": "row", "data-kind": kind });
+    var head = el("div", { "class": "row-head" });
+    var remove = el("button", { type: "button", "class": "small" }, "Sil");
+    remove.addEventListener("click", function () { r.remove(); renumber(list); changed(); });
+    head.appendChild(el("label", { "for": id }));
+    head.appendChild(remove);
+    r.appendChild(head);
+    if (kind === "ek") {
+      r.appendChild(el("input", { type: "text", id: id, "class": "ek-ad" }));
+      var choice = el("label", { "class": "choice" });
+      choice.appendChild(el("input", { type: "checkbox", "class": "ek-ekle" }));
+      choice.appendChild(el("span", {}, "Bu belgeyi dilekçeye ekleyeceğim"));
+      r.appendChild(choice);
+    } else {
+      r.appendChild(el("textarea", { id: id, rows: "2" }));
+    }
+    list.appendChild(r);
+    renumber(list);
+    return r;
+  }
+
+  var NAMES = { olay: "Olay", talep: "İstek", ek: "Belge" };
+  function renumber(list) {
+    Array.prototype.forEach.call(list.children, function (r, i) {
+      var name = NAMES[r.getAttribute("data-kind")] + " " + (i + 1);
+      r.querySelector(".row-head label").textContent = r.getAttribute("data-kind") === "ek" ? name + " — adı" : name;
+      r.querySelector(".row-head button").setAttribute("aria-label", name + " silinsin");
+    });
+  }
+
+  function texts(listId) {
+    return Array.prototype.map.call($(listId).querySelectorAll("textarea"), function (t) { return t.value; });
+  }
+
+  function collect() {
+    var tur = form.querySelector("input[name=tur]:checked");
+    return {
+      tur: tur ? tur.value : "dilekce",
+      kurum: $("kurum").value, birim: $("birim").value, yer: $("yer").value,
+      konu: $("konu").value, ilgi: $("ilgi").value, karar: $("karar").value,
+      olaylar: texts("olaylar"), talepler: texts("talepler"),
+      ekler: Array.prototype.map.call($("ekler").children, function (r) {
+        return { ad: r.querySelector(".ek-ad").value, ekle: r.querySelector(".ek-ekle").checked };
+      }),
+      ad: $("ad").value, adres: $("adres").value, telefon: $("telefon").value,
+      eposta: $("eposta").value, eposta_cevap: $("eposta_cevap").checked, tarih: $("tarih").value
+    };
+  }
+
+  /* Placeholders are highlighted, but every piece is still set with textContent. */
+  function fillLine(div, text) {
+    var re = /\[[^\]\n]*\]/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) div.appendChild(document.createTextNode(text.slice(last, m.index)));
+      div.appendChild(el("span", { "class": "ph" }, m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) div.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function showPreview(data) {
+    var box = $("preview");
+    clear(box);
+    C.lines(data).forEach(function (line) {
+      var div = el("div", { "class": "l " + line.a });
+      fillLine(div, line.t);
+      box.appendChild(div);
+    });
+  }
+
+  function showWarnings(data) {
+    var list = $("uyari-listesi");
+    clear(list);
+    // An untouched form gets no list of problems: the user hasn't started yet.
+    var untouched = C.code(data) === C.code(C.normalize({ tur: data.tur }));
+    var w = untouched ? [] : C.warnings(data);
+    w.forEach(function (text) { list.appendChild(el("li", {}, text)); });
+    $("uyarilar").hidden = w.length === 0;
+  }
+
+  function setStatus(kind, text) {
+    var s = $("durum");
+    s.className = "status" + (kind ? " " + kind : "");
+    s.textContent = text;
+  }
+
+  function setButtons() {
+    $("kopyala").disabled = !confirmed;
+    $("yazdir").disabled = !confirmed;
+    document.body.classList.toggle("onayli", confirmed);
+  }
+
+  var TEXTS = {
+    dilekce: ["4. Ne oldu?", "Her kutuya bir olay yazın, kendi sözlerinizle. Bilmediğiniz tarihi veya sayıyı yazmayın. Bir şeyi yazmamanız \"olmadı\" demek değildir.",
+              "5. Kurumdan ne istiyorsunuz?", "Her kutuya bir istek yazın. Örnek: Çukurun onarılmasını istiyorum."],
+    itiraz: ["4. Ne oldu, karar neden yanlış?", "Her kutuya bir olay ya da bir itiraz nedeni yazın, kendi sözlerinizle. Bilmediğiniz tarihi veya sayıyı yazmayın. Bir şeyi yazmamanız \"olmadı\" demek değildir.",
+             "5. Kurumdan ne istiyorsunuz?", "Örnek: Kararın geri alınmasını istiyorum."],
+    bilgi: ["4. Kısa açıklama (isteğe bağlı)", "Gerekirse neden istediğinizi kısaca yazın; zorunlu değildir.",
+            "5. İstediğiniz bilgi ve belgeler", "Her kutuya bir bilgi veya belge yazın, açıkça. Örnek: 2026 yılında sokağımız için yapılan asfalt işinin sözleşmesinin bir örneği."]
+  };
+  function applyType(tur) {
+    var t = TEXTS[tur] || TEXTS.dilekce;
+    $("karar-wrap").hidden = tur !== "itiraz";
+    $("olay-legend").textContent = t[0];
+    $("olay-hint").textContent = t[1];
+    $("talep-legend").textContent = t[2];
+    $("talep-hint").textContent = t[3];
+  }
+
+  function refresh() {
+    var raw = collect();
+    applyType(raw.tur);
+    try {
+      current = C.normalize(raw);
+    } catch (e) {
+      current = null;
+      return;
+    }
+    showPreview(current);
+    showWarnings(current);
+  }
+
+  /* Any change after approval cancels the approval, even if the text ends up the same. */
+  function changed() {
+    refresh();
+    if (confirmed || $("onay").checked) {
+      confirmed = false;
+      confirmedCode = "";
+      $("onay").checked = false;
+      setStatus("changed", "Bilgiler değişti. Önizlemeyi yeniden okuyup onaylayın.");
+    }
+    setButtons();
+  }
+
+  form.addEventListener("input", changed);
+  form.addEventListener("change", changed);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+  $("onay").addEventListener("change", function () {
+    if (this.checked && current) {
+      confirmed = true;
+      confirmedCode = C.code(current);
+      setStatus("ok", "Onayladınız. Artık kopyalayabilir veya yazdırabilirsiniz. Kontrol kodu: " + confirmedCode + " (yalnızca karşılaştırma içindir; onayın kanıtı değildir).");
+    } else {
+      this.checked = false;
+      confirmed = false;
+      confirmedCode = "";
+      setStatus("", "Henüz onaylamadınız. Kopyalamak veya yazdırmak için önce önizlemeyi okuyup onaylayın.");
+    }
+    setButtons();
+  });
+
+  function stillConfirmed() {
+    return confirmed && current !== null && C.code(current) === confirmedCode;
+  }
+
+  function fallbackCopy(text) {
+    var area = el("textarea", { readonly: "", "aria-hidden": "true" });
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  $("kopyala").addEventListener("click", function () {
+    if (!stillConfirmed()) { changed(); return; }
+    var text = C.render(current);
+    var done = function () { setStatus("ok", "Metin kopyalandı. Bir belgeye yapıştırıp yazdırabilirsiniz. Kontrol kodu: " + confirmedCode + "."); };
+    var fail = function () {
+      if (fallbackCopy(text)) done();
+      else setStatus("changed", "Kopyalanamadı. Önizlemedeki metni seçip elle kopyalayın.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+    else fail();
+  });
+
+  $("yazdir").addEventListener("click", function () {
+    if (!stillConfirmed()) { changed(); return; }
+    window.print();
+  });
+
+  $("temizle").addEventListener("click", function () {
+    if (!window.confirm("Formdaki bütün bilgiler silinsin mi?")) return;
+    form.reset();
+    ["olaylar", "talepler", "ekler"].forEach(function (id) { clear($(id)); });
+    start();
+    changed();
+    setStatus("", "Form temizlendi. Henüz onaylamadınız.");
+  });
+
+  $("bugun").addEventListener("click", function () {
+    var d = new Date();
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    $("tarih").value = two(d.getDate()) + "." + two(d.getMonth() + 1) + "." + d.getFullYear();
+    changed();
+  });
+
+  $("olay-ekle").addEventListener("click", function () { row("olaylar", "olay").querySelector("textarea").focus(); changed(); });
+  $("talep-ekle").addEventListener("click", function () { row("talepler", "talep").querySelector("textarea").focus(); changed(); });
+  $("ek-ekle").addEventListener("click", function () { row("ekler", "ek").querySelector("input").focus(); changed(); });
+
+  function start() {
+    row("olaylar", "olay");
+    row("talepler", "talep");
+  }
+
+  // Start empty and unapproved, even if the browser restored earlier values.
+  form.reset();
+  $("onay").checked = false;
+  start();
+  refresh();
+  setButtons();
+})();
+</script>
+</body>
+</html>

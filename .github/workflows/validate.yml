@@ -23,3 +23,10 @@ jobs:
         run: python scripts/validate.py
       - name: Test the checks themselves (broken copies must fail, the real repo must pass)
         run: python scripts/test_validate.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the petition form was rebuilt from its source
+        run: python scripts/build_petition_form.py --check
+      - name: Test the petition program and the offline form (no model; opens the form in headless Chrome)
+        run: node --test scripts/test_petition.js
