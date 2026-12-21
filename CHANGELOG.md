@@ -3,6 +3,11 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release. Pre-releases (versions with `-rc`) are never marked latest, so those links keep giving the last stable release.
 
+## Unreleased
+
+- **Docs:** in the English web app, skills are now uploaded under **Plugins → Add → Upload plugin** (seen on 21 December 2026). Guide 8 got the new steps and a screenshot from @alinnagraj1 ([#61](https://github.com/Potatohh/everyday-claude/pull/61)).
+- **Docs:** the old menu name "Customize → Skills" is replaced in guide 6, the READMEs (English, Bengali, Japanese, Spanish, Greek), both website pages, the Turkish guide 8 and the petition test guide. The Turkish name of the upload option is not confirmed yet.
+
 ## 0.14.0-rc.1 (21 December 2026, pre-release)
 
 - **Release candidate:** this is a pre-release for testing. The stable release, and the README's ZIP links, stay at v0.13.0 until v0.14.0 is published. New for testers: a README section that presents the [offline petition form](README.md#optional-an-offline-petition-form-pre-release) as an optional extra (chat stays the main way to use the skills), with screenshots made with made-up details and a list of known limits; a Turkish [test guide](evals/field-test-petition.md) and a [feedback form](.github/ISSUE_TEMPLATE/petition-rc-feedback.yml), both warning not to share personal details or real official documents. `validate.py` and `package.py` now accept a pre-release version such as `0.14.0-rc.1`. `package.py build` also puts the offline form, `dilekce-formu.html`, next to the ZIPs (byte for byte from the tag) and lists it in `SHA256SUMS.txt`, and `verify` checks it.

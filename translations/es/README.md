@@ -86,7 +86,7 @@ Dentro de Claude Code, escribe:
 /plugin install everyday-skills@everyday-skills
 ```
 
-¿Solo usas la app de Claude (claude.ai o la app de escritorio)? No necesitas Claude Code: descarga la skill como ZIP y súbela en la configuración. Paso a paso (en inglés): [Usar estas skills en la app de Claude](../../guides/08-skills-in-the-claude-app.md).
+¿Solo usas la app de Claude (claude.ai o la app de escritorio)? No necesitas Claude Code: descarga la skill como ZIP y súbela en **Plugins → Add → Upload plugin** (en inglés, diciembre de 2026; los menús pueden cambiar). Paso a paso (en inglés): [Usar estas skills en la app de Claude](../../guides/08-skills-in-the-claude-app.md).
 
 ## Úsalas en otras herramientas de IA
 

@@ -38,7 +38,7 @@ Complaint letters, official petitions, contract cancellations, information reque
 
 | 1. Download | 2. Add it to Claude | 3. Ask in your own words |
 | --- | --- | --- |
-| [⬇ formal-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/formal-letter.zip) (don't unzip it) | In the Claude app's settings, turn on code execution (file creation), then upload the ZIP under Customize → Skills, about 2 minutes ([guide 8](guides/08-skills-in-the-claude-app.md); menu names can differ) | *"My new kettle broke after 2 weeks and the shop won't answer. Write a complaint letter."* (a made-up example: use your own facts, never your ID or card numbers) |
+| [⬇ formal-letter.zip](https://github.com/Potatohh/everyday-claude/releases/latest/download/formal-letter.zip) (don't unzip it) | In the Claude app's settings, turn on code execution (file creation), then upload the ZIP under Plugins → Add → Upload plugin (English web app, December 2026), about 2 minutes ([guide 8](guides/08-skills-in-the-claude-app.md); menu names can differ) | *"My new kettle broke after 2 weeks and the shop won't answer. Write a complaint letter."* (a made-up example: use your own facts, never your ID or card numbers) |
 
 ---
 
@@ -108,7 +108,7 @@ These handle everyday writing anywhere, and reply in whatever language you write
 
 ## How to use them
 
-**In the Claude app** (claude.ai, desktop or phone; Anthropic's help page says skills work on the free plan, our own test used a Pro plan): download a ZIP above, then upload it under **Customize → Skills**. If you can't find it: in our test on 17 December 2026, the Turkish interface showed it under *Keşfet → Eklentileriniz → Ekle* (probably Discover → your plugins → Add in English; we didn't see the English labels). Don't unzip it. [Step-by-step guide](guides/08-skills-in-the-claude-app.md).
+**In the Claude app** (claude.ai, desktop or phone; Anthropic's help page says skills work on the free plan, our own test used a Pro plan): download a ZIP above, then upload it under **Plugins → Add → Upload plugin** (the English web app as a contributor saw it on 21 December 2026; the phone app may differ). Menu names change: in our test on 17 December 2026, the Turkish interface showed it under *Keşfet → Eklentileriniz → Ekle*. Don't unzip it. [Step-by-step guide](guides/08-skills-in-the-claude-app.md).
 
 **In Claude Code:** install every skill at once:
 
@@ -286,7 +286,7 @@ Thank you to everyone who has improved this project:
 
 - [@gardemia-desing](https://github.com/gardemia-desing): Spanish translation of the README
 - [@Ryuto-dev](https://github.com/Ryuto-dev): Japanese translation of the README
-- [@alinnagraj1](https://github.com/alinnagraj1): "Issue" entry in the glossary
+- [@alinnagraj1](https://github.com/alinnagraj1): "Issue" entry in the glossary; new upload steps and screenshot in guide 8
 - [@XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R): Bengali translation of the README
 - [@panosandreou1](https://github.com/panosandreou1): Greek translation of the README
 
