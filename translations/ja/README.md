@@ -160,6 +160,8 @@
 - [@alinnagraj1](https://github.com/alinnagraj1): 用語集の「Issue」項目
 - [@XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R): README のベンガル語翻訳
 - [@panosandreou1](https://github.com/panosandreou1): README のギリシャ語翻訳
+- [@kr1shhna](https://github.com/kr1shhna): 用語集の「Issue」と「MCP」項目の改善
+- [@olaf6630](https://github.com/olaf6630): README のポーランド語翻訳
 
 *最初のプルリクエストがマージされると、ここにあなたの名前が載ります。*
 

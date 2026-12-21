@@ -203,6 +203,8 @@
 - [@alinnagraj1](https://github.com/alinnagraj1): শব্দকোষে "Issue" এন্ট্রি
 - [@XD4RK-W4RR10R](https://github.com/XD4RK-W4RR10R): README-এর বাংলা অনুবাদ
 - [@panosandreou1](https://github.com/panosandreou1): README-এর গ্রিক অনুবাদ
+- [@kr1shhna](https://github.com/kr1shhna): শব্দকোষে "Issue" ও "MCP" এন্ট্রি আরও স্পষ্ট করা
+- [@olaf6630](https://github.com/olaf6630): README-এর পোলিশ অনুবাদ
 
 *আপনার প্রথম পুল রিকোয়েস্ট মার্জ হলে এখানে আপনার নাম থাকবে।*
 
