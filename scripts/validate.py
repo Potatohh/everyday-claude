@@ -164,7 +164,7 @@ if len(versions) > 1:
     error(f".claude-plugin: versions differ between plugin.json and marketplace.json: {sorted(map(str, versions))}")
 changelog = ROOT / "CHANGELOG.md"
 if changelog.exists():
-    newest = re.search(r"^## (\d+\.\d+\.\d+)", changelog.read_text(encoding="utf-8"), re.M)
+    newest = re.search(r"^## (\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)", changelog.read_text(encoding="utf-8"), re.M)
     if newest and plugin.get("version") != newest.group(1):
         error(f"CHANGELOG.md: the newest version heading is {newest.group(1)}, but plugin.json says {plugin.get('version')}")
 

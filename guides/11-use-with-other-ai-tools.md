@@ -171,7 +171,7 @@ The temporary download folders aren't deleted; your computer clears its temporar
 
 The download is the current version of the project on GitHub (the `main` branch). It can include small fixes made since the last [release](https://github.com/Potatohh/everyday-claude/releases).
 
-**Want one fixed version instead** (for example, the same one on several computers)? In the download block, change `refs/heads/main.zip` to `refs/tags/v0.14.0.zip`, and every `everyday-claude-main` to `everyday-claude-0.14.0` (once in the Windows block, twice in the Mac/Linux one). Use the version number of the release you want.
+**Want one fixed version instead** (for example, the same one on several computers)? In the download block, change `refs/heads/main.zip` to `refs/tags/v0.13.0.zip`, and every `everyday-claude-main` to `everyday-claude-0.13.0` (once in the Windows block, twice in the Mac/Linux one). Use the version number of the release you want.
 
 ---
 

@@ -48,7 +48,7 @@ Official paperwork is different everywhere, and a general answer often gets the 
 
 | Country | Skill | What it does | Written by · local review |
 | --- | --- | --- | --- |
-| 🇹🇷 Türkiye | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) | *Dilekçe* to municipalities, schools, SGK, tax offices: format, legal deadlines, where to submit. Comes with an [offline fill-in form](skills/turkey-official-petition/assets/dilekce-formu.html) (one HTML file: open it in a browser; it sends and stores nothing) | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
+| 🇹🇷 Türkiye | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) | *Dilekçe* to municipalities, schools, SGK, tax offices: format, legal deadlines, where to submit. Optional extra in the v0.14.0-rc.1 pre-release: an [offline fill-in form](#optional-an-offline-petition-form-pre-release) | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
 | 🇹🇷 Türkiye | [turkey-consumer-complaint](skills/turkey-consumer-complaint/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) | Faulty product or service: notice to the seller, Tüketici Hakem Heyeti application, yearly money limit, objection deadline | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
 | 🇹🇷 Türkiye | [turkey-tenant-letter](skills/turkey-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) | Getting the deposit back or a repair done: request, notarial notice, bank-account and 3-month rules, mandatory mediation | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
 | 🇩🇪 Germany | [germany-tenant-letter](skills/germany-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip) | Getting the *Mietkaution* back or a repair done (*Mängelanzeige*): German letters, the 3-month cap, no fixed deadline, rent-reduction risks, Mieterverein / Beratungshilfe / Mahnbescheid. | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
@@ -73,6 +73,26 @@ Official paperwork is different everywhere, and a general answer often gets the 
 **Adding a country needs no coding.** Know how it works but not the law? Tell us in 15 minutes and we help with the sources. Or write the whole skill in about an hour. Either way we test it before merging, and your name goes in the table. [Here's how](ADD-YOUR-COUNTRY.md).
 
 🗳️ **Which country should come next?** [Vote in the poll](https://github.com/Potatohh/everyday-claude/discussions/24) (one click with a free GitHub account), or comment with your country if it's not listed.
+
+### Optional: an offline petition form (pre-release)
+
+Everyday Claude is a library of skills, and the main way to use them is still to ask Claude in chat. The [v0.14.0-rc.1 pre-release](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.1) adds one optional extra to **turkey-official-petition**: an offline form for people who would rather fill in boxes. In the form, and in chat when the AI tool can run Node.js, the same small program writes the petition, so it contains only what you typed, plus blanks in [square brackets] for what's missing.
+
+- **What it is:** one HTML file, `dilekce-formu.html`. Open it in a browser: no install, no internet, it sends and saves nothing. A document goes under EKLER only if you tick "Bu belgeyi dilekçeye ekleyeceğim". The Copy and Print buttons unlock only after you tick that you've read the preview, and any change unticks it.
+- **Where to get it:** on the [pre-release page](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.1). The ZIP links above still give the stable v0.13.0, which doesn't have the form.
+- **Try it and tell us:** [test guide](evals/field-test-petition.md) (Turkish) and [feedback form](https://github.com/Potatohh/everyday-claude/issues/new?template=petition-rc-feedback.yml). Use made-up details: never your real name, ID number, address or a real official document.
+
+<p align="center"><img src="docs/img/petition-form-desktop.png" width="560" alt="The offline petition form on a computer: on the left, the request box and a document named Su faturası whose 'I will attach this' box is not ticked; on the right, the live preview of the petition, with blanks in brackets for the date, name and address, and no EKLER section."> <img src="docs/img/petition-form-mobile.png" width="200" alt="The same petition preview on a phone screen: date, office, subject, two numbered facts, one request, and blanks for the name and address."></p>
+
+<sub>Made-up example. The name and address were left empty, so the form shows blanks; the bill is listed but not ticked, so it isn't under EKLER.</sub>
+
+**Known limits of v0.14.0-rc.1:**
+
+- **Legal information in the chat can be wrong.** The program writes only the petition; the AI still writes the chat text around it. In one test run it said an unanswered complaint about a bill "counts as refused" after 30 days and cited a law for it, which our sources don't support for bills. Check any deadline, office or court yourself.
+- **The AI can skip the approval step.** In chat, the AI is told to show you the list of your details and wait for your "yes" before it makes the petition. Nothing technically forces it to wait. The check code (`XXXX-XXXX`) only shows that the details didn't change in between; it doesn't prove you approved. (In the form, the buttons stay locked until you tick the box, but you can still select the text by hand.)
+- **Without Node.js** (AI tools that can't run programs), the AI gives a fixed template and lists your own words next to it, and fills it in by itself, so it can still add things. In one test run it added a city the user hadn't given. Read every line before you sign.
+- **No person or lawyer has checked it.** The legal routes in the skill were checked by an AI against official texts; that is not a legal review, and no real user has reported on the form yet.
+- **Small tests.** 6 model runs on two free models; 4 counted and all 4 passed (each scenario once, graded by AI). That's a direction, not a success rate ([log](evals/runs/2026-12-21-petition-form-core-r13.md)).
 
 ## Skills that work in every country
 

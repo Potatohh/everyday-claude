@@ -69,9 +69,9 @@ def versions_at(ref):
         if p.get("version"):
             found[f"marketplace.json plugin {p.get('name')}"] = p["version"]
     changelog = git("show", f"{ref}:CHANGELOG.md")
-    heading = re.search(r"^## (\d+\.\d+\.\d+)", changelog, re.M)
+    heading = re.search(r"^## (\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)", changelog, re.M)
     found["CHANGELOG.md newest heading"] = heading.group(1) if heading else None
-    tag = re.fullmatch(r"v(\d+\.\d+\.\d+)", ref)
+    tag = re.fullmatch(r"v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)", ref)
     if tag:
         found["tag"] = tag.group(1)
     return found
