@@ -59,9 +59,9 @@ def front_matter(text):
         return None
     fields = {}
     for line in text[3:end].splitlines():
-        match = re.match(r"^([A-Za-z_-]+):\s?(.*)$", line)
+        match = re.match(r"^([A-Za-z_-]+):(?:[ \t]+(.*))?$", line)
         if match:
-            value = match.group(2).strip()
+            value = (match.group(2) or "").strip()
             if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
                 value = value[1:-1]
             fields[match.group(1)] = value
@@ -117,8 +117,8 @@ for folder in skill_dirs:
     text = (folder / "SKILL.md").read_text(encoding="utf-8")
     fields = front_matter(text)
     header = text[: text.find("\n---", 3)] if text.startswith("---") else ""
-    raw_description = re.search(r"^description:[ \t]*(.*)$", header, re.M)
-    raw_description = raw_description.group(1).strip() if raw_description else ""
+    raw_description = re.search(r"^description:(?:[ \t]+(.*))?$", header, re.M)
+    raw_description = (raw_description.group(1) or "").strip() if raw_description else ""
     if raw_description[:1] not in ("'", '"') and (": " in raw_description or " #" in raw_description):
         error(f"{rel}/SKILL.md: the description contains ': ' or ' #', which breaks YAML (Claude and other tools then load the skill without its description). Use a dash or comma instead, or put the description in quotes")
     if raw_description[:1] in ("'", '"') and (len(raw_description) < 2 or raw_description[-1] != raw_description[0]):
