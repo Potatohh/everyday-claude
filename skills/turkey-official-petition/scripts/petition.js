@@ -174,7 +174,7 @@
    * possessive ending (BAŞKANLIĞI → BAŞKANLIĞINA, MÜDÜRLÜĞÜ → MÜDÜRLÜĞÜNE, BELEDİYESİ →
    * BELEDİYESİNE). Anything else, such as an abbreviation (İSKİ, İZSU, SGK), is left exactly as
    * typed, and the user is told to check it: "İSKİNE" would be wrong (r13 D1, 21 Dec 2026). */
-  var OFFICE_WORDS = /^(?:.*(?:LIĞI|LİĞİ|LUĞU|LÜĞÜ)|BELEDİYESİ|DAİRESİ|MERKEZİ|KURUMU|KURULU|OKULU|FAKÜLTESİ|ÜNİVERSİTESİ|HASTANESİ|İDARESİ|ŞUBESİ|BİRİMİ|KOMİSYONU|ENSTİTÜSÜ|YÜKSEKOKULU)$/;
+  var OFFICE_WORDS = /^(?:.*(?:LIĞI|LİĞİ|LUĞU|LÜĞÜ)|BELEDİYESİ|DAİRESİ|MERKEZİ|KURUMU|KURULU|OKULU|İLKOKULU|ORTAOKULU|LİSESİ|FAKÜLTESİ|ÜNİVERSİTESİ|HASTANESİ|İDARESİ|ŞUBESİ|BİRİMİ|KOMİSYONU|ENSTİTÜSÜ|YÜKSEKOKULU)$/;
   function dative(upper) {
     var words = upper.split(/\s+/);
     if (!OFFICE_WORDS.test(words[words.length - 1])) return upper;

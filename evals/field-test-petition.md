@@ -29,9 +29,11 @@ Skill'i kullanmanın ana yolu, yapay zekâya sohbette sormak.
    - Siz eklemek istediğinizi söylemediyseniz EKLER bölümünde bir belge var mı?
    - Dilekçenin dışındaki sohbet metninde, kesinmiş gibi bir süre, mahkeme ya da "cevap gelmezse reddedilmiş sayılır" gibi bir hukuki kural var mı?
 
-## Yol 2: Çevrimdışı form (isteğe bağlı)
+## Yol 2: Form, sitede ya da çevrimdışı (isteğe bağlı)
 
 Kutuları doldurmayı tercih edenler için.
+
+**En kolayı:** [formu sitede açın](https://potatohh.github.io/everyday-claude/tr/dilekce/); indirmeniz gerekmez, doğrudan 3. adıma geçin. Burada da uydurma bilgi kullanın. Sitedeki form en yeni hâlidir, indirilen ön sürümden farklı olabilir. İnternetsiz çalışan dosyayı denemek isterseniz 1. adımdan başlayın.
 
 1. [Ön sürüm sayfasından](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.1) `dilekce-formu.html` dosyasını indirin. (Aynı dosya `turkey-official-petition.zip` içinde, `assets` klasöründe de var.)
 2. Dosyaya çift tıklayın; tarayıcıda açılır. İnternet gerekmez, hiçbir şey kurmanız gerekmez.

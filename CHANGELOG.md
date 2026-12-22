@@ -5,6 +5,9 @@ The skill ZIP links in the README always point to the latest release. Pre-releas
 
 ## Unreleased
 
+- **Website:** the petition form can now be opened as a page, [tr/dilekce](https://potatohh.github.io/everyday-claude/tr/dilekce/), without downloading a file. It is built from the same source as the offline `dilekce-formu.html`, with the same program; only the notices and the links differ. It is still a trial: no lawyer has reviewed it, and it asks search engines not to list it.
+- **Petition form (both copies, newer than the v0.14.0-rc.1 file):** choosing "itiraz" now shows a warning that an objection isn't a lawsuit and may not stop the time limit for one; the form says what it is not for (courts, enforcement, criminal complaints, private companies); printing no longer adds empty pages; it asks before a reload loses what was typed, and is emptied if the Back button brings it back; approving with blanks left says so; the date box opens the normal phone keyboard, because the number pad on some phones has no dot; advice for people without a printer.
+- **Petition program:** school names ending in İlkokulu, Ortaokulu and Lisesi get the right ending in the address line.
 - **Docs:** in the English web app, skills are now uploaded under **Plugins → Add → Upload plugin** (seen on 21 December 2026). Guide 8 got the new steps and a screenshot from @alinnagraj1 ([#61](https://github.com/Potatohh/everyday-claude/pull/61)).
 - **Docs:** the old menu name "Customize → Skills" is replaced in guide 6, the READMEs (English, Bengali, Japanese, Spanish, Greek), both website pages, the Turkish guide 8 and the petition test guide. The Turkish name of the upload option is not confirmed yet.
 

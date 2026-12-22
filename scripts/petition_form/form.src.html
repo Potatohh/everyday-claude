@@ -28,6 +28,9 @@ p { margin: 0 0 .75rem; }
 .lead { color: var(--muted); max-width: 46rem; }
 .note { border-left: 4px solid var(--warn-line); background: var(--warn-bg); padding: .75rem 1rem; border-radius: 6px; max-width: 52rem; }
 .note p:last-child { margin: 0; }
+.note[hidden] { display: none; }
+summary { cursor: pointer; margin: 0 0 .75rem; }
+details p, .note details p:last-child { margin: 0 0 .75rem; }
 .layout { display: grid; gap: 1.25rem; padding-top: 1rem; padding-bottom: 2rem; }
 @media (min-width: 60rem) {
   .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
@@ -82,7 +85,10 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
   /* Ctrl+P before approval prints a note, not the petition. */
   body:not(.onayli) #preview, body:not(.onayli) #preview * { visibility: hidden !important; }
   body:not(.onayli) #print-note { display: block; visibility: visible; position: absolute; left: 0; top: 0; }
-  #preview { position: absolute; left: 0; top: 0; width: 100%; border: 0; padding: 0; font-size: 12pt; }
+  /* Hidden boxes keep their height and would print as empty pages, so everything else is taken out. */
+  header, footer, #f, .preview-pane > :not(#preview) { display: none; }
+  .layout, .preview-pane { display: block; position: static; max-width: none; max-height: none; overflow: visible; margin: 0; padding: 0; border: 0; }
+  #preview { border: 0; padding: 0; font-size: 12pt; }
   #preview .ph { background: none; }
 }
 </style>
@@ -92,19 +98,24 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
 <p id="print-note">Dilekçe henüz onaylanmadı. Önizlemeyi okuyup onay kutusunu işaretledikten sonra yazdırın.</p>
 <header>
   <h1>Dilekçe hazırlama formu</h1>
-  <p class="lead">Bilgilerinizi yazın; dilekçe siz yazdıkça önizlemede oluşur. Dilekçede yalnızca sizin yazdıklarınız yer alır: boş bıraktığınız bir şey dilekçede "olmadı" diye yazılmaz, köşeli parantezle boş kalır.</p>
+  <p class="lead">Bilgilerinizi yazın; dilekçe siz yazdıkça önizlemede oluşur (telefonda önizleme formun altındadır). Dilekçede yalnızca sizin yazdıklarınız yer alır: boş bıraktığınız bir şey dilekçede "olmadı" diye yazılmaz, köşeli parantezle boş kalır.</p>
   <div class="note">
-    <p><strong>Bu sayfa internete bağlanmaz.</strong> Yazdıklarınız hiçbir yere gönderilmez ve kaydedilmez; sayfayı kapatınca silinir.</p>
-    <p>Bu form hukuki danışmanlık değildir ve süre hesaplamaz. <strong>Trafik veya belediye para cezasına itiraz bu formla yapılmaz:</strong> genellikle tebliğden itibaren 15 gün içinde sulh ceza hakimliğine yapılır; cezanın üzerinde yazan yolu ve süreyi izleyin. Dava açmayı düşünüyorsanız hemen bir avukata veya barodaki adli yardım bürosuna danışın.</p>
+    <p><strong>Bu sayfa internete bağlanmaz.</strong> Yazdıklarınız hiçbir yere gönderilmez ve kaydedilmez; sayfayı kapatınca silinir. Kopyaladığınız metin panoda, kaydettiğiniz PDF cihazda kalır; ortak cihazda silin.</p>
+    <p><strong>Yalnızca kamu kurumlarına yazılan dilekçeler içindir.</strong> Dava, icra, savcılığa veya polise suç şikâyeti ve özel şirketlere şikâyet için kullanmayın; bunların yolu ve süresi farklıdır.</p>
+    <p>Bu form hukuki danışmanlık değildir ve süre hesaplamaz. <strong>Trafik veya belediye para cezasına itiraz bu formla yapılmaz:</strong> genellikle cezanın size bildirildiği (elden verildiği veya tebliğ edildiği) tarihten itibaren 15 gün içinde sulh ceza hakimliğine yapılır; cezanın üzerinde yazan yolu ve süreyi izleyin. Dava açmayı düşünüyorsanız hemen bir avukata veya barodaki adli yardım bürosuna danışın.</p>
   </div>
 </header>
 
 <main class="layout">
-<form id="f" autocomplete="off" novalidate>
+<form id="f" autocomplete="off" spellcheck="false" novalidate>
   <fieldset>
     <legend>1. Ne istiyorsunuz?</legend>
     <label class="choice"><input type="radio" name="tur" value="dilekce" checked> <span>Bir şey yapılsın istiyorum ya da bir sorunu bildiriyorum (talep / şikâyet)</span></label>
     <label class="choice"><input type="radio" name="tur" value="itiraz"> <span>Bana verilen bir karara itiraz ediyorum</span></label>
+    <div aria-live="polite"><div class="note" id="itiraz-not" hidden>
+      <p><strong>Önce süreye bakın.</strong> Kuruma itiraz etmek dava açmak değildir ve dava süresini her durumda durdurmaz; cevap beklerken dava hakkınızı kaybedebilirsiniz. Süre çoğu zaman kararın size bildirilmesiyle başlar ve kısa olabilir. Kararın üzerinde yazan yolu ve süreyi bugün kontrol edin.</p>
+      <p><strong>Trafik veya belediye para cezası için bu formu kullanmayın.</strong> Ödeme emri geldiyse veya emin değilseniz hemen bir avukata ya da barodaki adli yardım bürosuna sorun.</p>
+    </div></div>
     <label class="choice"><input type="radio" name="tur" value="bilgi"> <span>Kurumdaki bir bilginin veya belgenin kopyasını istiyorum (bilgi edinme)</span></label>
   </fieldset>
 
@@ -175,7 +186,7 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     <legend>8. Tarih</legend>
     <label for="tarih">Dilekçenin tarihi (GG.AA.YYYY)</label>
     <span class="hint" id="tarih-h">Boş bırakırsanız imzalarken elle yazarsınız.</span>
-    <input type="text" id="tarih" name="tarih" inputmode="numeric" aria-describedby="tarih-h">
+    <input type="text" id="tarih" name="tarih" aria-describedby="tarih-h">
     <button type="button" class="add" id="bugun">Bugünün tarihini yaz</button>
   </fieldset>
 </form>
@@ -186,7 +197,7 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     <strong>Kontrol edin:</strong>
     <ul id="uyari-listesi"></ul>
   </div>
-  <div id="preview" tabindex="0" role="document" aria-label="Dilekçe metni"></div>
+  <div id="preview" translate="no" tabindex="0" role="document" aria-label="Dilekçe metni"></div>
   <div class="confirm">
     <label class="choice"><input type="checkbox" id="onay"> <span>Önizlemeyi baştan sona okudum. İçindeki her bilgi benim beyanımdır ve doğrudur.</span></label>
   </div>
@@ -196,7 +207,7 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     <button type="button" class="primary" id="yazdir" disabled>Yazdır / PDF olarak kaydet</button>
     <button type="button" class="danger" id="temizle">Formu temizle</button>
   </div>
-  <p class="hint" style="margin-top:.9rem">Teslim: iki nüsha yazdırın ve imzalayın. Kurumun evrak kayıt biriminde verip evrak kayıt numarasını kendi nüshanıza yazdırın; bu sizin kanıtınızdır.</p>
+  <p class="hint" style="margin-top:.9rem">Teslim: iki nüsha yazdırın ve imzalayın. Kurumun evrak kayıt biriminde verip evrak kayıt numarasını kendi nüshanıza yazdırın; bu sizin kanıtınızdır. Yazıcınız yoksa PDF olarak kaydedip bir kırtasiyede yazdırın ya da metni kâğıda elle yazıp imzalayın.</p>
 </section>
 </main>
 
@@ -300,12 +311,13 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     });
   }
 
+  function untouched(data) { return C.code(data) === C.code(C.normalize({ tur: data.tur })); }
+
   function showWarnings(data) {
     var list = $("uyari-listesi");
     clear(list);
     // An untouched form gets no list of problems: the user hasn't started yet.
-    var untouched = C.code(data) === C.code(C.normalize({ tur: data.tur }));
-    var w = untouched ? [] : C.warnings(data);
+    var w = untouched(data) ? [] : C.warnings(data);
     w.forEach(function (text) { list.appendChild(el("li", {}, text)); });
     $("uyarilar").hidden = w.length === 0;
   }
@@ -333,6 +345,7 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
   function applyType(tur) {
     var t = TEXTS[tur] || TEXTS.dilekce;
     $("karar-wrap").hidden = tur !== "itiraz";
+    $("itiraz-not").hidden = tur !== "itiraz";
     $("olay-legend").textContent = t[0];
     $("olay-hint").textContent = t[1];
     $("talep-legend").textContent = t[2];
@@ -372,7 +385,8 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     if (this.checked && current) {
       confirmed = true;
       confirmedCode = C.code(current);
-      setStatus("ok", "Onayladınız. Artık kopyalayabilir veya yazdırabilirsiniz. Kontrol kodu: " + confirmedCode + " (yalnızca karşılaştırma içindir; onayın kanıtı değildir).");
+      setStatus("ok", "Onayladınız. Artık kopyalayabilir veya yazdırabilirsiniz. Kontrol kodu: " + confirmedCode + " (yalnızca karşılaştırma içindir; onayın kanıtı değildir)." +
+        (/\[[^\]\n]+\]/.test(C.render(current)) ? " Dikkat: dilekçede hâlâ köşeli parantezli boş yerler var; kâğıda aynen basılır." : ""));
     } else {
       this.checked = false;
       confirmed = false;
@@ -417,12 +431,22 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
   });
 
   $("temizle").addEventListener("click", function () {
-    if (!window.confirm("Formdaki bütün bilgiler silinsin mi?")) return;
+    if (window.confirm("Formdaki bütün bilgiler silinsin mi?")) wipe();
+  });
+
+  function wipe() {
     form.reset();
     ["olaylar", "talepler", "ekler"].forEach(function (id) { clear($(id)); });
     start();
     changed();
     setStatus("", "Form temizlendi. Henüz onaylamadınız.");
+  }
+
+  // The Back button can bring back a page the user had left, with the name and address still in it.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) wipe(); });
+  // Ask before a reload or a closed tab loses what was typed (phones don't always ask).
+  window.addEventListener("beforeunload", function (e) {
+    if (current && !untouched(current)) { e.preventDefault(); e.returnValue = ""; }
   });
 
   $("bugun").addEventListener("click", function () {
