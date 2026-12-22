@@ -14,6 +14,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SKILL = path.join(ROOT, "skills", "turkey-official-petition");
 const CORE_PATH = path.join(SKILL, "scripts", "petition.js");
 const FORM_PATH = path.join(SKILL, "assets", "dilekce-formu.html");
+const WEB_PATH = path.join(ROOT, "docs", "tr", "dilekce", "index.html");
 const SRC_PATH = path.join(ROOT, "scripts", "petition_form", "form.src.html");
 const core = require(CORE_PATH);
 
@@ -175,7 +176,7 @@ test("Turkish and special characters survive; capitals follow Turkish rules", ()
   assert.ok(text.includes(input.olaylar[0]));
   assert.equal(core.upperTr("kadıköy belediye başkanlığı"), "KADIKÖY BELEDİYE BAŞKANLIĞI");
   const cases = { "Ankara Valiliği": "ANKARA VALİLİĞİNE", "Kadıköy Kaymakamlığı": "KADIKÖY KAYMAKAMLIĞINA",
-    "Okul Müdürlüğüne": "OKUL MÜDÜRLÜĞÜNE", "SGK": "SGK", "Fakülte Dekanlığı": "FAKÜLTE DEKANLIĞINA", "Okulu": "OKULUNA",
+    "Okul Müdürlüğüne": "OKUL MÜDÜRLÜĞÜNE", "SGK": "SGK", "Fakülte Dekanlığı": "FAKÜLTE DEKANLIĞINA", "Okulu": "OKULUNA", "Atatürk Ortaokulu": "ATATÜRK ORTAOKULUNA", "Cumhuriyet İlkokulu": "CUMHURİYET İLKOKULUNA", "Fen Lisesi": "FEN LİSESİNE",
     // r13 D1: abbreviations ending in İ or U must not get -NE/-NA ("İSKİNE" was wrong)
     "İSKİ": "İSKİ\n", "İZSU": "İZSU\n", "ASKİ": "ASKİ\n", "Ankara Büyükşehir Belediyesi": "ANKARA BÜYÜKŞEHİR BELEDİYESİNE" };
   for (const [k, v] of Object.entries(cases)) assert.ok(out({ kurum: k }).includes(v), k);
@@ -297,6 +298,13 @@ test("the form makes no network requests, stores nothing and never parses user t
   for (const tag of tags) {
     assert.ok(!/\s(src|href|action|formaction|srcset|poster|data|background)\s*=\s*["']?(?![#"'])/i.test(tag), "external resource attribute: " + tag);
   }
+  assertSafe(html);
+});
+
+// For both copies: no storage or network calls, no user text parsed as HTML, no inline handlers or redirects.
+function assertSafe(html) {
+  assert.ok(!/<[^>]*\son[a-z]+\s*=/i.test(html.replace(/<script>[\s\S]*?<\/script>/g, "")), "inline event handler");
+  assert.ok(!/http-equiv\s*=\s*["']?refresh/i.test(html), "redirect");
   for (const banned of ["fetch(", "XMLHttpRequest", "WebSocket", "EventSource", "sendBeacon", "localStorage", "sessionStorage",
     "indexedDB", "document.cookie", "innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function",
     "import(", "@import", "url(", "serviceWorker", "postMessage", "window.open"]) {
@@ -305,6 +313,26 @@ test("the form makes no network requests, stores nothing and never parses user t
   assert.match(html, /<meta http-equiv="Content-Security-Policy" content="default-src 'none'; [^"]*form-action 'none'; base-uri 'none'">/);
   assert.match(html, /<form id="f" autocomplete="off"/);
   assert.match(html, /<html lang="tr">/);
+}
+
+test("the website copy is the same form and program, sends nothing, and says it is a trial", () => {
+  const web = fs.readFileSync(WEB_PATH, "utf8");
+  const offline = fs.readFileSync(FORM_PATH, "utf8");
+  const part = (html, from, to) => { const i = html.indexOf(from), j = html.lastIndexOf(to); assert.ok(i >= 0 && j > i, from); return html.slice(i, j); };
+  assert.equal(part(web, '<main class="layout">', "</main>"), part(offline, '<main class="layout">', "</main>"), "the form differs");
+  assert.equal(part(web, "<script>", "</body>"), part(offline, "<script>", "</body>"), "the program differs");
+  const csp = /<meta http-equiv="Content-Security-Policy"[^>]*>/;
+  assert.equal(csp.exec(web)[0], csp.exec(offline)[0], "the security policy differs");
+  assertSafe(web);
+  // The only addresses are links the user has to click; they open in a new tab, so nothing typed is lost.
+  assert.deepEqual(web.match(/<a [^>]*href="(?!#)[^>]*>/g).filter((a) => !a.includes('target="_blank" rel="noopener')), []);
+  assert.deepEqual(web.match(/\s(?:src|href|action|srcset)="(?!#)[^"]*"/g), [' href="../"', ' href="https://github.com/Potatohh/everyday-claude/blob/main/LICENSE"',
+    ' href="https://github.com/Potatohh/everyday-claude/issues/new?template=petition-rc-feedback.yml"']);
+  assert.ok(!web.includes("Bu sayfa internete bağlanmaz"), "a web page can't say it never uses the internet");
+  assert.match(web, /deneme sürümüdür; bu formu henüz hiçbir avukat incelemedi/);
+  assert.match(web, /resmî bir devlet sitesi değildir ve dilekçenizi hiçbir kuruma göndermez/);
+  assert.match(web, /Anthropic ile bağlantısı yoktur/);
+  assert.match(web, /<meta name="robots" content="noindex">/);
 });
 
 // ---------------------------------------------------------------- real browser
@@ -405,6 +433,50 @@ async function openBrowser(exe) {
 }
 
 const browserExe = findBrowser();
+const open = async (b, file) => {
+  await b.send("Page.navigate", { url: "file:///" + file.replace(/\\/g, "/").replace(/^\//, "") });
+  for (let i = 0; i < 50; i++) {
+    if (await b.evaluate("document.readyState === 'complete' && !!window.PetitionCore").catch(() => false)) return;
+    await sleep(100);
+  }
+  throw new Error("the form didn't load: " + file);
+};
+
+test("real browser: both copies warn about the time limit for an itiraz, print without empty pages, and forget on Back",
+  { skip: browserExe || process.env.CI ? false : "no Chrome or Edge found", timeout: 60000 }, async () => {
+    assert.ok(browserExe, "no Chrome or Edge found (set CHROME_PATH)");
+    const b = await openBrowser(browserExe);
+    try {
+      await b.send("Network.enable");
+      await b.send("Page.enable");
+      const pages = async (landscape) => {
+        const r = await b.send("Page.printToPDF", { landscape, preferCSSPageSize: false, paperWidth: 8.27, paperHeight: 11.69 });
+        return Buffer.from(r.result.data, "base64").toString("latin1").match(/\/Type\s*\/Page\b/g).length;
+      };
+      const type = (n) => b.evaluate(`(() => { const t = document.querySelector('#olaylar textarea'); t.value = ${JSON.stringify("Uzun satır.\n")}.repeat(${n}); t.dispatchEvent(new Event('input', { bubbles: true })); if (!document.getElementById('onay').checked) document.getElementById('onay').click(); })()`);
+      for (const file of [FORM_PATH, WEB_PATH]) {
+        await open(b, file);
+        const hidden = () => b.evaluate("document.getElementById('itiraz-not').offsetHeight === 0");
+        assert.equal(await hidden(), true);
+        await b.evaluate("document.querySelector('input[value=itiraz]').click()");
+        assert.equal(await hidden(), false, "the itiraz warning must show");
+        await type(1);
+        assert.match(await b.evaluate("document.getElementById('durum').textContent"), /köşeli parantezli boş yerler var/);
+        assert.equal(await pages(false), 1, "a short petition is one page: " + file);
+        assert.equal(await pages(true), 1, "one page in landscape too: " + file);
+        await type(150);
+        assert.ok(await pages(true) >= 4, "a long petition must not be cut off in landscape: " + file);
+        // What the browser does when Back restores a page from its cache.
+        await b.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))");
+        assert.deepEqual(await b.evaluate("[document.querySelector('#olaylar textarea').value, document.getElementById('onay').checked]"), ["", false]);
+      }
+      const requests = b.events.filter((e) => e.method === "Network.requestWillBeSent").map((e) => e.params.request.url);
+      assert.deepEqual(requests.filter((u) => !u.startsWith("file:")), [], "unexpected requests");
+    } finally {
+      await b.close();
+    }
+  });
+
 test("real browser: offline form, preview equals the CLI, approval resets on change, no HTML injection",
   // In CI a missing browser is a failure, not a silent skip.
   { skip: browserExe || process.env.CI ? false : "no Chrome or Edge found", timeout: 60000 }, async () => {

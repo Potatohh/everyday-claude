@@ -1,5 +1,5 @@
 name: "Dilekçe deneme sürümü: geri bildirim (petition pre-release feedback)"
-description: v0.14.0-rc.1 dilekçe skill'ini ya da çevrimdışı formu uydurma bilgilerle denediniz. Ne olduğunu anlatın (yaklaşık 5 dakika).
+description: v0.14.0-rc.1 dilekçe skill'ini, sitedeki formu ya da çevrimdışı formu uydurma bilgilerle denediniz. Ne olduğunu anlatın (yaklaşık 5 dakika).
 title: "Petition RC test: [sohbet/form], [sonuç]"
 body:
   - type: markdown
@@ -18,6 +18,8 @@ body:
         - Sohbet, Claude uygulaması (chat, Claude app)
         - Sohbet, Claude Code
         - Sohbet, başka bir yapay zekâ aracı (another AI tool)
+        - Sitedeki form, bilgisayarda (website form, computer)
+        - Sitedeki form, telefonda (website form, phone)
         - Çevrimdışı form, bilgisayarda (offline form, computer)
         - Çevrimdışı form, telefonda (offline form, phone)
         - Emin değilim (not sure)
