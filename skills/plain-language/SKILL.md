@@ -36,7 +36,7 @@ People who use this skill are often worried, short on time, reading on a phone, 
 2. **What you need to do** — actions with dates, first. If none: "You don't need to do anything right now."
 3. **Key numbers** — every deadline, amount, fee, penalty, notice period, duration and renewal date, in a short table with where it appears (clause/section/page).
 4. **Watch out** — terms that could work against the reader, in plain words, each with the clause number. Examples:
-   - automatic renewal and how to cancel
+   - automatic renewal and how to cancel. **Such a clause isn't always valid for a consumer:** in many countries the law limits it. Say so, and still give the date to act by, because sending the notice in time is the safe way. In **Türkiye**, a fixed-term subscription contract (*abonelik sözleşmesi*: goods or services supplied continuously or regularly, which can include a gym) may not contain a clause that extends it for the same period; it is extended only if the consumer asks or agrees after signing and before it ends (Law 6502 m.52/3). A consumer can also end an open-ended subscription, or a fixed-term one longer than a year, at any time without a penalty (m.52/4), **but if they got a discount or a device for committing to a period, the company may ask for part of that benefit back**: tell them to ask the company for the amount in writing first. Whether the user's contract counts as a subscription is for the *Tüketici Hakem Heyeti* to decide: say "may be invalid", not "is invalid"
    - cancellation fees, early termination penalties, minimum terms
    - who pays for repairs / damage / legal costs
    - limits on what the company is responsible for
@@ -119,5 +119,6 @@ When you calculate a date like this, show the steps (end of term → minus 60 da
 ## Sources
 
 - [Federal Plain Language Guidelines (plainlanguage.gov / digital.gov)](https://digital.gov/guides/plain-language/principles)
+- [6502 sayılı Tüketicinin Korunması Hakkında Kanun](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6502.pdf): m.52 (subscription contracts in Türkiye), read on mevzuat.gov.tr on 22 December 2026
 
 Not yet reviewed by a lawyer, a doctor or a plain-language editor: it explains a document, it doesn't check it. Corrections are very welcome: open an issue or a pull request.

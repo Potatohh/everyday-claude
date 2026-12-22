@@ -37,6 +37,7 @@ const FULL = {
   konu: "Çukurun onarılması talebimin reddine itiraz",
   ilgi: "12.11.2026 tarihli ve 2026/1234 sayılı başvurum",
   karar: "02.12.2026 tarihli ve 2026/55 sayılı karar",
+  numara: "Dosya no 445566",
   olaylar: ["Sokağımızdaki çukur 3 aydır duruyor.", "Başvurum gerekçe gösterilmeden reddedildi."],
   talepler: ["Kararın geri alınmasını istiyorum."],
   ekler: [{ ad: "Ret yazısı", ekle: true }, { ad: "Fotoğraflar", ekle: false }, { ad: "Başvuru dekontu", ekle: true }],
@@ -50,7 +51,7 @@ const FULL = {
 
 function userStrings(input) {
   const d = core.normalize(input);
-  return ["kurum", "birim", "yer", "konu", "ilgi", "karar", "ad", "adres", "telefon", "eposta", "tarih"]
+  return ["kurum", "birim", "yer", "konu", "ilgi", "karar", "numara", "ad", "adres", "telefon", "eposta", "tarih"]
     .map((k) => d[k]).concat(d.olaylar, d.talepler, d.ekler.map((e) => e.ad)).filter(Boolean);
 }
 
@@ -133,6 +134,49 @@ test("random inputs: output is the user's text plus fixed lines only", () => {
   }
 });
 
+test("a fine gets a stop note; prisons, discipline, requests to fine others and the right court don't", () => {
+  const fine = (o) => core.fineNote(core.normalize(o)) !== "";
+  const FINES = ["Trafik cezasına itiraz", "TRAFIK CEZASI", "TRAFİK CEZASI", "Trafik  cezası", "Hiz cezasi yedim", "Belediye cezasına itiraz",
+    "Kırmızı ışık cezası", "EDS cezası geldi", "Emniyet kemeri cezası", "Hız sınırı cezası", "radar cezası", "park cezası",
+    "Trafikte ceza yedim", "Zabıta dükkanıma ceza kesti", "Bana ceza kesildi", "Yere çöp atma cezasına itiraz", "Gürültü cezası",
+    "ceza makbuzu geldi", "ceza tutanağı", "İdari yaptırım uygulandı", "İdari para cezası"];
+  for (const text of FINES) {
+    for (const o of [{ konu: text }, { olaylar: [text] }, { talepler: [text] }]) {
+      assert.ok(fine(o), "dilekce: " + text);
+      assert.ok(fine({ ...o, tur: "itiraz" }), "itiraz: " + text);
+    }
+    assert.ok(fine({ tur: "itiraz", karar: text }), "karar: " + text);
+  }
+  const OTHERS = ["Cezaevinde yatan kardeşime para gönderilmedi", "Park cezaevi inşaatı", "Oğluma verilen disiplin cezasına itiraz",
+    "Kaldırıma park edenlere ceza kesilsin", "Kaldırıma park edenlere ceza kesilmesini istiyorum", "Sorumluların cezalandırılmasını istiyorum",
+    "Ceza davası dosyası", "Eczane açılsın", "Su faturasına itiraz"];
+  for (const text of OTHERS) assert.ok(!fine({ konu: text, olaylar: [text] }), text);
+  assert.ok(!fine({ tur: "itiraz", kurum: "İstanbul Nöbetçi Sulh Ceza Hakimliği", konu: "Trafik cezasına itiraz" }));
+  assert.ok(!fine({ tur: "bilgi", talepler: ["2025 yılında kesilen park cezası sayısı"] }));
+  assert.ok(!fine(WATER) && !fine(FULL));
+  // SGK fines: the objection goes to SGK (5510 m.102), so no stop, but the 15 days are named.
+  for (const o of [{ kurum: "SGK", konu: "İdari para cezasına itiraz" }, { kurum: "Sosyal Güvenlik İl Müdürlüğü", olaylar: ["Bana ceza geldi"] }, { konu: "SGK cezası" }]) {
+    assert.ok(!fine({ ...o, tur: "itiraz" }));
+    assert.match(core.warnings(core.normalize({ ...o, tur: "itiraz" })).join("\n"), /15 gün içinde SGK'ya/);
+  }
+
+  // It stands above the draft, once.
+  const out = core.draft(core.normalize({ konu: "Trafik cezası" }));
+  assert.ok(out.startsWith("DURUN: "));
+  assert.equal(out.split("DURUN").length, 2);
+});
+
+test("a number without a name, a T.C. number and office names without the suffix get a note", () => {
+  const w = (o) => core.warnings(core.normalize(o)).join("\n");
+  assert.match(w({ numara: "1203344" }), /Abone no 1203344/);
+  assert.match(w({ numara: "12345678901" }), /T\.C\. kimlik numaranızsa silin/);
+  assert.doesNotMatch(w({ numara: "12345678901" }), /Abone no 1/);
+  assert.doesNotMatch(w({ numara: "Abone no 1203344" }), /Numara/);
+  for (const kurum of ["Kadıköy Devlet Hastane", "Çağlayan Adliye", "Kayseri belediye"]) assert.match(w({ kurum }), /ekiyle bitmeli/, kurum);
+  for (const kurum of ["PTT'A", "TÜİK'e", "TÜİK\u2019e", "Kayseri Belediyesi"]) assert.doesNotMatch(w({ kurum }), /ekiyle bitmeli/, kurum);
+  assert.match(core.render(core.normalize({ kurum: "Ege Üniversitesi", birim: "Öğrenci İşleri" })), /ÖĞRENCİ İŞLERİNE/);
+});
+
 test("only attachments marked to attach are listed, numbered in order", () => {
   const text = out(FULL);
   assert.ok(text.includes("EKLER :\n1- Ret yazısı\n2- Başvuru dekontu\n"));
@@ -176,12 +220,13 @@ test("Turkish and special characters survive; capitals follow Turkish rules", ()
   assert.ok(text.includes(input.olaylar[0]));
   assert.equal(core.upperTr("kadıköy belediye başkanlığı"), "KADIKÖY BELEDİYE BAŞKANLIĞI");
   const cases = { "Ankara Valiliği": "ANKARA VALİLİĞİNE", "Kadıköy Kaymakamlığı": "KADIKÖY KAYMAKAMLIĞINA",
-    "Okul Müdürlüğüne": "OKUL MÜDÜRLÜĞÜNE", "SGK": "SGK", "Fakülte Dekanlığı": "FAKÜLTE DEKANLIĞINA", "Okulu": "OKULUNA", "Atatürk Ortaokulu": "ATATÜRK ORTAOKULUNA", "Cumhuriyet İlkokulu": "CUMHURİYET İLKOKULUNA", "Fen Lisesi": "FEN LİSESİNE",
+    "Okul Müdürlüğüne": "OKUL MÜDÜRLÜĞÜNE", "SGK": "SGK'YA\n", "Fakülte Dekanlığı": "FAKÜLTE DEKANLIĞINA", "Okulu": "OKULUNA", "Atatürk Ortaokulu": "ATATÜRK ORTAOKULUNA", "Cumhuriyet İlkokulu": "CUMHURİYET İLKOKULUNA", "Fen Lisesi": "FEN LİSESİNE",
     // r13 D1: abbreviations ending in İ or U must not get -NE/-NA ("İSKİNE" was wrong)
-    "İSKİ": "İSKİ\n", "İZSU": "İZSU\n", "ASKİ": "ASKİ\n", "Ankara Büyükşehir Belediyesi": "ANKARA BÜYÜKŞEHİR BELEDİYESİNE" };
+    "İSKİ": "İSKİ'YE\n", "İZSU": "İZSU'YA\n", "buski": "BUSKİ'YE\n", "İŞKUR": "İŞKUR'A\n", "TOKİ": "TOKİ'YE\n", "PTT": "PTT\n", "ESKİ": "ESKİ'YE\n", "Ankara Büyükşehir Belediyesi": "ANKARA BÜYÜKŞEHİR BELEDİYESİNE" };
   for (const [k, v] of Object.entries(cases)) assert.ok(out({ kurum: k }).includes(v), k);
-  for (const k of ["SGK", "İSKİ", "İZSU"]) assert.ok(core.warnings(core.normalize({ kurum: k })).some((w) => w.includes("Hitap")), k);
-  assert.ok(!core.warnings(core.normalize({ kurum: "Kadıköy Belediye Başkanlığı" })).some((w) => w.includes("Hitap")));
+  for (const k of ["PTT", "Kayseri belediye"]) assert.ok(core.warnings(core.normalize({ kurum: k })).some((w) => w.includes("en üstündeki kurum adına")), k);
+  for (const k of ["SGK", "İSKİ"]) assert.ok(!core.warnings(core.normalize({ kurum: k })).some((w) => w.includes("en üstündeki")), k);
+  assert.ok(!core.warnings(core.normalize({ kurum: "Kadıköy Belediye Başkanlığı" })).some((w) => w.includes("en üstündeki")));
 });
 
 test("invisible direction and control characters are removed, emoji joiners kept", () => {
@@ -219,7 +264,7 @@ test("user text can't become HTML or code in the core", () => {
 test("the check code changes when any field changes", () => {
   const base = core.code(core.normalize(FULL));
   const edits = {
-    tur: "dilekce", kurum: "x", birim: "x", yer: "x", konu: "x", ilgi: "x", karar: "x", ad: "x", adres: "x",
+    tur: "dilekce", kurum: "x", birim: "x", yer: "x", konu: "x", ilgi: "x", karar: "x", numara: "x", ad: "x", adres: "x",
     telefon: "x", eposta: "x", tarih: "06.01.2027", eposta_cevap: false,
     olaylar: FULL.olaylar.slice(0, 1), talepler: ["Başka"],
     ekler: FULL.ekler.map((e, i) => (i === 1 ? { ...e, ekle: true } : e))
@@ -241,7 +286,10 @@ test("CLI: prepare, render with the right code, refuse a stale or missing code",
   assert.equal(p.status, 0);
   const code = /Kontrol kodu: ([0-9A-F]{4}-[0-9A-F]{4})/.exec(p.stdout)[1];
   assert.ok(p.stdout.includes("onayın kanıtı değildir"));
-  assert.ok(p.stdout.includes("Elinizde olan ama dilekçeye eklenmeyecek belgeler:\n  - Fotoğraflar"));
+  // The draft the user approves is the petition itself, whole and unchanged; notes come after it.
+  const [draft, notes] = p.stdout.split("=== TASLAĞIN SONU");
+  assert.ok(draft.includes(core.render(core.normalize(FULL))));
+  assert.ok(!draft.includes("Fotoğraflar") && notes.includes("EKLER'e yazılmayan belgeler: Fotoğraflar."));
   const r = cli(["render", file, "--kod", code]);
   assert.equal(r.status, 0);
   assert.equal(r.stdout, core.render(core.normalize(FULL)));
@@ -262,7 +310,7 @@ test("CLI: prepare, render with the right code, refuse a stale or missing code",
 test("CLI: stdin, bad JSON, unknown key, usage, template", () => {
   const s = cli(["prepare", "-"], JSON.stringify(WATER));
   assert.equal(s.status, 0);
-  assert.ok(s.stdout.includes("Dilekçeye ekleyeceğiniz belgeler (EKLER):\n  (yok)"));
+  assert.ok(!s.stdout.includes("EKLER :"));
   assert.equal(cli(["prepare", "-"], "{bozuk").status, 2);
   assert.equal(cli(["prepare", "-"], '{"zarar":"x"}').status, 2);
   assert.equal(cli(["prepare", "-"], "\uFEFF" + JSON.stringify(WATER)).status, 0);
@@ -495,7 +543,7 @@ test("real browser: offline form, preview equals the CLI, approval resets on cha
         const fire = (el) => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
         const set = (id, v) => { const el = document.getElementById(id); el.value = v; fire(el); };
         document.querySelector('input[name=tur][value=' + d.tur + ']').click();
-        for (const k of ['kurum','birim','yer','konu','ilgi','karar','ad','adres','telefon','eposta','tarih']) set(k, d[k] || '');
+        for (const k of ['kurum','birim','yer','konu','ilgi','karar','numara','ad','adres','telefon','eposta','tarih']) set(k, d[k] || '');
         const cb = document.getElementById('eposta_cevap'); if (cb.checked !== !!d.eposta_cevap) cb.click();
         const rows = async (list, btn, values, sel) => {
           while (document.querySelectorAll('#' + list + ' > .row').length < values.length) document.getElementById(btn).click();
@@ -549,6 +597,24 @@ test("real browser: offline form, preview equals the CLI, approval resets on cha
       await b.evaluate("document.querySelector('#olaylar > .row .row-head button').click()");
       s = await state();
       assert.deepEqual([s.onay, s.copy], [false, true], "deleting a row resets approval too");
+
+      // A fine: the note shows, and approval needs the extra tick. Taking the word out removes it.
+      const setKonu = (v) => b.evaluate(`(() => { const el = document.getElementById('konu'); el.value = ${JSON.stringify(v)}; el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+      const fineBox = () => b.evaluate("[getComputedStyle(document.getElementById('ceza-wrap')).display === 'none', document.getElementById('ceza-degil').checked, /DURUN/.test(document.getElementById('uyari-listesi').textContent)]");
+      await setKonu("Trafik cezasına itiraz");
+      assert.deepEqual(await fineBox(), [false, false, true]);
+      await b.evaluate("document.getElementById('onay').click()");
+      s = await state();
+      assert.deepEqual([s.onay, s.copy, s.print], [false, true, true], "a fine can't be approved without the extra tick");
+      await b.evaluate("document.getElementById('ceza-degil').click()");
+      await b.evaluate("document.getElementById('onay').click()");
+      s = await state();
+      assert.deepEqual([s.onay, s.copy, s.print], [true, false, false]);
+      await b.evaluate("document.getElementById('ceza-degil').click()");
+      s = await state();
+      assert.deepEqual([s.onay, s.copy], [false, true], "unticking it cancels the approval");
+      await setKonu("Su faturası");
+      assert.deepEqual(await fineBox(), [true, false, false]);
 
       // Nothing is stored and nothing leaves the page.
       assert.equal(await b.evaluate("localStorage.length + sessionStorage.length"), 0);

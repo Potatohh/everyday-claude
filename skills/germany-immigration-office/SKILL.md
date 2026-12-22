@@ -78,8 +78,8 @@ hiermit beantrage ich die Verlängerung meines Aufenthaltstitels
 [Art, z. B. "Blaue Karte EU" / "Aufenthaltserlaubnis nach § ... AufenthG",
 wie auf der Karte angegeben], der am [TT.MM.JJJJ] abläuft.
 
-Einen Termin konnte ich trotz mehrerer Versuche [seit TT.MM.JJJJ] nicht
-erhalten. Ich stelle den Antrag daher schriftlich, damit er vor Ablauf meines
+[Falls zutreffend: Einen Termin konnte ich trotz mehrerer Versuche seit
+TT.MM.JJJJ nicht erhalten.] Ich stelle den Antrag schriftlich, damit er vor Ablauf meines
 Aufenthaltstitels bei Ihnen eingeht.
 
 Ich bitte um

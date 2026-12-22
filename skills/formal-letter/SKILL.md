@@ -81,10 +81,10 @@ to [specific remedy]. Please respond within [14] days of receiving this
 letter, by [date].
 
 [Para 5 — Next step if not resolved, stated calmly.] If I do not receive a
-satisfactory response by then, I will [escalate to the relevant ombudsman /
-regulator / card issuer / small claims process].
+satisfactory response by then, I will [contact the relevant ombudsman /
+regulator / consumer advice service / my card issuer].
 
-I enclose copies of [list].
+[Only documents the user said they have:] I enclose copies of [list].
 
 Yours sincerely,            (if you used their name: "Yours sincerely";
 [Name]                       if "Sir or Madam": "Yours faithfully" — UK)
@@ -99,6 +99,8 @@ Enclosures: [1. Receipt dated…  2. Photos of…]
 - **A reasonable deadline.** 14 days is the common default in UK consumer templates; adjust to the situation (urgent repairs: shorter).
 - **Facts, not feelings.** The reader probably didn't cause the problem but can solve it. No sarcasm, threats, insults or ALL CAPS.
 - **Short.** One page. Details go into enclosures.
+- **Only what the user said they have goes in as enclosed.** Otherwise keep it in brackets: `[If you have them: I enclose copies of the order confirmation and photos.]` Never write "I attach a video" because you advised making one.
+- **Court only if the user raised it.** Naming small claims in the letter is a threat the user may not want: leave it out, and offer it under the letter as a sentence they can add.
 - **Copies, not originals.** Enclose copies; keep the originals.
 - **Don't over-claim.** Don't state legal rights you're not sure apply in the user's country. A wrong legal claim weakens a strong factual case.
 - **Don't admit fault or speculate** ("I may have dropped it") unless the user wants to.
@@ -125,7 +127,7 @@ Asking for the wrong remedy lets the retailer refuse. Under the Consumer Rights 
 | Up to 6 months | The fault is presumed to have existed at delivery. It's up to the retailer to prove otherwise |
 | After 6 months | The user may need to show the fault existed at delivery (e.g., an independent report) |
 
-**Bought online, by phone or by mail order?** Separately from faults, the Consumer Contracts Regulations 2013 usually give a **14-day right to cancel** from the day the goods arrive, for any reason (some exceptions, e.g. personalised items). If the user is inside that window, mention it as an extra option. For a faulty item, the Consumer Rights Act route is still the stronger one to cite.
+**Bought online, by phone or by mail order?** Separately from faults, the Consumer Contracts Regulations 2013 usually give a **14-day right to cancel** from the day the goods arrive, for any reason (some exceptions, e.g. personalised items). If the user is inside that window, mention it in one or two lines with its last day, as a separate choice, and let the user pick. A cancellation must be a clear statement that they are cancelling (reg. 32), so never write it as a condition ("if you do not accept the fault, treat this as cancellation"): it may not count. If they choose it, write "I am cancelling order [number] under the Consumer Contracts Regulations 2013", and say what it costs: the goods must go back within 14 days, usually at their own expense, and the refund can wait until the shop has them (regs 34–35). When rejecting faulty goods, the shop bears the reasonable return cost. For a faulty item, the Consumer Rights Act route is still the stronger one to cite.
 
 ### US credit card billing errors
 
@@ -153,17 +155,17 @@ Tell the user to:
 
 > Re: Order 88231 — faulty washing machine
 >
-> On 14 February I bought a Model WX-200 washing machine from you (order 88231) for £399. Since 10 March it has leaked water from the base on every wash. I contacted your customer service by phone on 12 March and 18 March and was told to contact the manufacturer.
+> On [purchase date] I bought a washing machine from you (order 88231) for £399. It leaks. I have contacted you about this [on (dates)] and was told each time to contact the manufacturer.
 >
-> My contract is with you as the retailer. Under the Consumer Rights Act 2015, goods must be of satisfactory quality. A machine that leaks after five weeks is not.
+> My contract is with you as the retailer. Under the Consumer Rights Act 2015, goods must be of satisfactory quality. A washing machine that leaks after five weeks is not.
 >
-> Please arrange a repair or replacement at no cost to me within 14 days of receiving this letter, by 5 April. If you are unable to do this, I would like a refund.
+> Please arrange a repair or replacement at no cost to me within 14 days of receiving this letter, by [date]. If you are unable to do this, I would like a refund.
 >
-> If I don't receive a satisfactory response by then, I will refer the matter to Citizens Advice and consider the small claims process.
+> If I don't receive a satisfactory response by then, I will ask Citizens Advice for help with the next step.
 >
-> I enclose a copy of my order confirmation and photos of the leak.
+> [If you have them: I enclose copies of my order confirmation and photos of the leak.]
 
-**Why it works:** reference first, dated facts, previous contact logged, the retailer's responsibility stated correctly, one remedy with a date, a calm escalation path, evidence enclosed.
+**Why it works:** reference first, dated facts, previous contact logged, the retailer's responsibility stated correctly, one remedy with a date, a calm next step. Everything the user didn't say (dates, model, photos) is a blank to fill in, not a guess.
 
 **Bad version:** "I am EXTREMELY disappointed. Your company is a joke and I want my money back NOW or I'll sue and post everywhere." — no reference, no facts, no specific remedy, threats.
 
@@ -183,6 +185,7 @@ Tell the user to:
 - [CFPB — How do I dispute a charge on my credit card bill?](https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/)
 - [Acas — Early conciliation](https://www.acas.org.uk/early-conciliation)
 - [Citizens Advice — Cancelling something you bought online, by phone or mail order](https://www.citizensadvice.org.uk/consumer/changed-your-mind/)
+- [Consumer Contracts Regulations 2013 (SI 2013/3134)](https://www.legislation.gov.uk/uksi/2013/3134/contents): regs 32, 34 and 35 (clear statement, refund, return of goods)
 - [Shelter — Repairs](https://england.shelter.org.uk/housing_advice/repairs)
 
 Not yet reviewed by a lawyer or a consumer adviser. Corrections are very welcome: open an issue or a pull request.

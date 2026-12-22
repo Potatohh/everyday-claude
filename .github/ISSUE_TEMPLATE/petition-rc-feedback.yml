@@ -1,5 +1,5 @@
 name: "Dilekçe deneme sürümü: geri bildirim (petition pre-release feedback)"
-description: v0.14.0-rc.1 dilekçe skill'ini, sitedeki formu ya da çevrimdışı formu uydurma bilgilerle denediniz. Ne olduğunu anlatın (yaklaşık 5 dakika).
+description: v0.14.0-rc.2 dilekçe skill'ini, sitedeki formu ya da çevrimdışı formu uydurma bilgilerle denediniz. Ne olduğunu anlatın (yaklaşık 5 dakika).
 title: "Petition RC test: [sohbet/form], [sonuç]"
 body:
   - type: markdown
@@ -48,7 +48,7 @@ body:
       options:
         - label: Dilekçede benim söylemediğim bir ay, tarih, sayı, yer ya da olay vardı
         - label: Eklemek istemediğim bir belge EKLER bölümüne girdi
-        - label: Yapay zekâ, ben "evet" demeden dilekçeyi yazdı
+        - label: Yapay zekâ taslak göstermeden ya da ben "evet" demeden bitmiş dilekçe verdi
         - label: Sohbette kesinmiş gibi bir süre, mahkeme ya da hukuki kural söylendi
         - label: "Formda onaydan sonra bir alanı değiştirdim, onay kalkmadı"
         - label: Yazdır/PDF çıktısında dilekçe dışında şeyler vardı ya da dilekçe eksikti

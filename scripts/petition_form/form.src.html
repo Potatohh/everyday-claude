@@ -77,6 +77,7 @@ button:disabled { cursor: not-allowed; opacity: 1; background: #e6e9ee; color: #
 .confirm .choice { font-weight: 600; margin: 0; }
 #print-note { display: none; }
 footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
+[hidden] { display: none !important; }
 @media print {
   @page { margin: 2.2cm 2cm; }
   body { background: #fff; }
@@ -90,6 +91,8 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
   .layout, .preview-pane { display: block; position: static; max-width: none; max-height: none; overflow: visible; margin: 0; padding: 0; border: 0; }
   #preview { border: 0; padding: 0; font-size: 12pt; }
   #preview .ph { background: none; }
+  /* Our own blanks print as an empty line to write on, not as [Ad Soyad]. */
+  #preview .ph.blank { color: transparent; border-bottom: 1px dotted #000; display: inline-block; min-width: 6cm; }
 }
 </style>
 </head>
@@ -98,11 +101,10 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
 <p id="print-note">Dilekçe henüz onaylanmadı. Önizlemeyi okuyup onay kutusunu işaretledikten sonra yazdırın.</p>
 <header>
   <h1>Dilekçe hazırlama formu</h1>
-  <p class="lead">Bilgilerinizi yazın; dilekçe siz yazdıkça önizlemede oluşur (telefonda önizleme formun altındadır). Dilekçede yalnızca sizin yazdıklarınız yer alır: boş bıraktığınız bir şey dilekçede "olmadı" diye yazılmaz, köşeli parantezle boş kalır.</p>
+  <p class="lead">Kutuları doldurun; dilekçe siz yazdıkça oluşur (telefonda formun altında). Dilekçeye yalnızca sizin yazdıklarınız ve kalıp cümleler girer. Doldurmanız gereken boş yerler [böyle] görünür.</p>
   <div class="note">
     <p><strong>Bu sayfa internete bağlanmaz.</strong> Yazdıklarınız hiçbir yere gönderilmez ve kaydedilmez; sayfayı kapatınca silinir. Kopyaladığınız metin panoda, kaydettiğiniz PDF cihazda kalır; ortak cihazda silin.</p>
-    <p><strong>Yalnızca kamu kurumlarına yazılan dilekçeler içindir.</strong> Dava, icra, savcılığa veya polise suç şikâyeti ve özel şirketlere şikâyet için kullanmayın; bunların yolu ve süresi farklıdır.</p>
-    <p>Bu form hukuki danışmanlık değildir ve süre hesaplamaz. <strong>Trafik veya belediye para cezasına itiraz bu formla yapılmaz:</strong> genellikle cezanın size bildirildiği (elden verildiği veya tebliğ edildiği) tarihten itibaren 15 gün içinde sulh ceza hakimliğine yapılır; cezanın üzerinde yazan yolu ve süreyi izleyin. Dava açmayı düşünüyorsanız hemen bir avukata veya barodaki adli yardım bürosuna danışın.</p>
+    <p><strong>Trafik veya belediye para cezası, dava, icra, suç şikâyeti ya da özel şirket için kullanmayın.</strong> Bunların yolu ve süresi farklıdır: trafik cezasında ve çoğu belediye cezasında genellikle 15 gün içinde adliyedeki sulh ceza hakimliğine başvurulur. Bu form hukuki danışmanlık değildir ve süre hesaplamaz.</p>
   </div>
 </header>
 
@@ -113,8 +115,9 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     <label class="choice"><input type="radio" name="tur" value="dilekce" checked> <span>Bir şey yapılsın istiyorum ya da bir sorunu bildiriyorum (talep / şikâyet)</span></label>
     <label class="choice"><input type="radio" name="tur" value="itiraz"> <span>Bana verilen bir karara itiraz ediyorum</span></label>
     <div aria-live="polite"><div class="note" id="itiraz-not" hidden>
-      <p><strong>Önce süreye bakın.</strong> Kuruma itiraz etmek dava açmak değildir ve dava süresini her durumda durdurmaz; cevap beklerken dava hakkınızı kaybedebilirsiniz. Süre çoğu zaman kararın size bildirilmesiyle başlar ve kısa olabilir. Kararın üzerinde yazan yolu ve süreyi bugün kontrol edin.</p>
-      <p><strong>Trafik veya belediye para cezası için bu formu kullanmayın.</strong> Ödeme emri geldiyse veya emin değilseniz hemen bir avukata ya da barodaki adli yardım bürosuna sorun.</p>
+      <p><strong>Önce süreye bakın.</strong> Kuruma itiraz etmek dava açmak değildir. Siz cevap beklerken dava açma süreniz dolabilir. Kararın üzerinde yazan yolu ve süreyi bugün kontrol edin. Dava açmayı düşünüyorsanız cevabı beklemeden bir avukata sorun.</p>
+      <p><strong>Kâğıtta süre yazmıyorsa ya da ödeme emri geldiyse</strong> (borcunuzu ödemenizi isteyen resmî yazı), bugün bir avukata veya baronun adli yardım bürosuna (geliri yetmeyenlere ücretsiz) sorun.</p>
+      <p><strong>Trafik veya belediye para cezası mı? Bu formu kullanmayın.</strong> Genellikle cezanın size bildirildiği günden itibaren <strong>15 gün</strong> içinde adliyedeki sulh ceza hakimliğine (para cezası itirazlarına da bakan yer) başvurulur. Ceza kâğıdını yanınıza alıp <strong>beklemeden adliyeye gidin</strong>, nereye başvuracağınızı danışmada sorun. İmar ve vergi cezalarının yolu farklıdır; SGK cezasına ise 15 gün içinde SGK'ya itiraz edilir. Her zaman kâğıtta yazan yere ve süreye uyun.</p>
     </div></div>
     <label class="choice"><input type="radio" name="tur" value="bilgi"> <span>Kurumdaki bir bilginin veya belgenin kopyasını istiyorum (bilgi edinme)</span></label>
   </fieldset>
@@ -145,6 +148,9 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     <label for="ilgi">Önceki yazı veya başvuru numarası (varsa)</label>
     <span class="hint" id="ilgi-h">Örnek: 12.11.2026 tarihli ve 2026/1234 sayılı başvurum. Yoksa boş bırakın.</span>
     <input type="text" id="ilgi" name="ilgi" aria-describedby="ilgi-h">
+    <label for="numara">Abone, dosya veya öğrenci numaranız (varsa)</label>
+    <span class="hint" id="numara-h">Kurum sizi bununla daha kolay bulur. Örnek: Abone no 12345678. T.C. kimlik numaranızı yazmayın.</span>
+    <input type="text" id="numara" name="numara" aria-describedby="numara-h">
   </fieldset>
 
   <fieldset>
@@ -193,13 +199,14 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
 
 <section class="preview-pane card" aria-labelledby="onizleme-baslik">
   <h2 id="onizleme-baslik">Dilekçenin önizlemesi</h2>
-  <div class="warnings" id="uyarilar" hidden>
+  <div aria-live="polite"><div class="warnings" id="uyarilar" hidden>
     <strong>Kontrol edin:</strong>
     <ul id="uyari-listesi"></ul>
-  </div>
+  </div></div>
   <div id="preview" translate="no" tabindex="0" role="document" aria-label="Dilekçe metni"></div>
   <div class="confirm">
-    <label class="choice"><input type="checkbox" id="onay"> <span>Önizlemeyi baştan sona okudum. İçindeki her bilgi benim beyanımdır ve doğrudur.</span></label>
+    <label class="choice" id="ceza-wrap" hidden><input type="checkbox" id="ceza-degil"> <span>Bu dilekçe bir para cezasına itiraz değil ya da ceza kâğıdında itirazın bu kuruma yapılacağı yazıyor.</span></label>
+    <label class="choice"><input type="checkbox" id="onay"> <span>Önizlemeyi baştan sona okudum. İçindeki bütün bilgiler doğru.</span></label>
   </div>
   <p class="status" id="durum" role="status" aria-live="polite">Henüz onaylamadınız. Kopyalamak veya yazdırmak için önce önizlemeyi okuyup onaylayın.</p>
   <div class="actions">
@@ -207,7 +214,8 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     <button type="button" class="primary" id="yazdir" disabled>Yazdır / PDF olarak kaydet</button>
     <button type="button" class="danger" id="temizle">Formu temizle</button>
   </div>
-  <p class="hint" style="margin-top:.9rem">Teslim: iki nüsha yazdırın ve imzalayın. Kurumun evrak kayıt biriminde verip evrak kayıt numarasını kendi nüshanıza yazdırın; bu sizin kanıtınızdır. Yazıcınız yoksa PDF olarak kaydedip bir kırtasiyede yazdırın ya da metni kâğıda elle yazıp imzalayın.</p>
+  <p class="hint" style="margin-top:.9rem"><strong>Nasıl verilir?</strong> İki kopya yazdırıp ikisini de imzalayın. Kurumda gelen evrakı kaydeden masaya (evrak kayıt) götürün. Görevliden, sizde kalan kopyaya kayıt numarasını ve tarihi yazmasını isteyin; kanıtınız budur.</p>
+  <p class="hint"><strong>Yazıcınız yoksa:</strong> "Yazdır" düğmesine basın, "PDF olarak kaydet"i seçin. PDF'i WhatsApp veya e-postayla bir kırtasiyeye gönderin, orada iki kopya yazdırın; adınız ve adresiniz içinde olduğu için işiniz bitince silmelerini isteyin. Ya da metni kâğıda elle yazıp imzalayın.</p>
 </section>
 </main>
 
@@ -261,9 +269,11 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
   }
 
   var NAMES = { olay: "Olay", talep: "İstek", ek: "Belge" };
+  var BILGI_NAMES = { olay: "Açıklama", talep: "İstediğiniz bilgi veya belge" };
+  var tur = "dilekce";
   function renumber(list) {
     Array.prototype.forEach.call(list.children, function (r, i) {
-      var name = NAMES[r.getAttribute("data-kind")] + " " + (i + 1);
+      var name = (tur === "bilgi" && BILGI_NAMES[r.getAttribute("data-kind")] || NAMES[r.getAttribute("data-kind")]) + " " + (i + 1);
       r.querySelector(".row-head label").textContent = r.getAttribute("data-kind") === "ek" ? name + " — adı" : name;
       r.querySelector(".row-head button").setAttribute("aria-label", name + " silinsin");
     });
@@ -278,7 +288,7 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     return {
       tur: tur ? tur.value : "dilekce",
       kurum: $("kurum").value, birim: $("birim").value, yer: $("yer").value,
-      konu: $("konu").value, ilgi: $("ilgi").value, karar: $("karar").value,
+      konu: $("konu").value, ilgi: $("ilgi").value, karar: $("karar").value, numara: $("numara").value,
       olaylar: texts("olaylar"), talepler: texts("talepler"),
       ekler: Array.prototype.map.call($("ekler").children, function (r) {
         return { ad: r.querySelector(".ek-ad").value, ekle: r.querySelector(".ek-ekle").checked };
@@ -289,11 +299,12 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
   }
 
   /* Placeholders are highlighted, but every piece is still set with textContent. */
+  var BLANKS = Object.keys(C.PLACEHOLDERS).map(function (k) { return C.PLACEHOLDERS[k]; });
   function fillLine(div, text) {
     var re = /\[[^\]\n]*\]/g, last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) div.appendChild(document.createTextNode(text.slice(last, m.index)));
-      div.appendChild(el("span", { "class": "ph" }, m[0]));
+      div.appendChild(el("span", { "class": BLANKS.indexOf(m[0]) === -1 ? "ph" : "ph blank" }, m[0]));
       last = m.index + m[0].length;
     }
     if (last < text.length) div.appendChild(document.createTextNode(text.slice(last)));
@@ -311,14 +322,22 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     });
   }
 
+  var shownWarnings = "";
   function untouched(data) { return C.code(data) === C.code(C.normalize({ tur: data.tur })); }
 
   function showWarnings(data) {
     var list = $("uyari-listesi");
-    clear(list);
     // An untouched form gets no list of problems: the user hasn't started yet.
     var w = untouched(data) ? [] : C.warnings(data);
-    w.forEach(function (text) { list.appendChild(el("li", {}, text)); });
+    // Rebuilt only when it changes, so a screen reader doesn't repeat it on every key press.
+    if (w.join("\n") !== shownWarnings) {
+      shownWarnings = w.join("\n");
+      clear(list);
+      w.forEach(function (text) { list.appendChild(el("li", {}, text)); });
+    }
+    var fine = C.fineNote(data) !== "";
+    $("ceza-wrap").hidden = !fine;
+    if (!fine) $("ceza-degil").checked = false;
     $("uyarilar").hidden = w.length === 0;
   }
 
@@ -342,7 +361,12 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
     bilgi: ["4. Kısa açıklama (isteğe bağlı)", "Gerekirse neden istediğinizi kısaca yazın; zorunlu değildir.",
             "5. İstediğiniz bilgi ve belgeler", "Her kutuya bir bilgi veya belge yazın, açıkça. Örnek: 2026 yılında sokağımız için yapılan asfalt işinin sözleşmesinin bir örneği."]
   };
-  function applyType(tur) {
+  function applyType(next) {
+    if (next !== tur) {
+      tur = next;
+      renumber($("olaylar"));
+      renumber($("talepler"));
+    }
     var t = TEXTS[tur] || TEXTS.dilekce;
     $("karar-wrap").hidden = tur !== "itiraz";
     $("itiraz-not").hidden = tur !== "itiraz";
@@ -381,12 +405,18 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
   form.addEventListener("change", changed);
   form.addEventListener("submit", function (e) { e.preventDefault(); });
 
+  $("ceza-degil").addEventListener("change", changed);
   $("onay").addEventListener("change", function () {
+    if (this.checked && current && C.fineNote(current) && !$("ceza-degil").checked) {
+      this.checked = false;
+      setStatus("changed", "Durun: para cezasına itiraz çoğu zaman mahkemeye yapılır. Ceza kâğıdına bakın; size uyuyorsa önce üstteki kutuyu işaretleyin.");
+      return;
+    }
     if (this.checked && current) {
       confirmed = true;
       confirmedCode = C.code(current);
       setStatus("ok", "Onayladınız. Artık kopyalayabilir veya yazdırabilirsiniz. Kontrol kodu: " + confirmedCode + " (yalnızca karşılaştırma içindir; onayın kanıtı değildir)." +
-        (/\[[^\]\n]+\]/.test(C.render(current)) ? " Dikkat: dilekçede hâlâ köşeli parantezli boş yerler var; kâğıda aynen basılır." : ""));
+        (/\[[^\]\n]+\]/.test(C.render(current)) ? " Dikkat: dilekçede hâlâ köşeli parantezli boş yerler var. Yazdırınca yerlerinde çizgi çıkar; elle doldurun." : ""));
     } else {
       this.checked = false;
       confirmed = false;
@@ -416,7 +446,7 @@ footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
   $("kopyala").addEventListener("click", function () {
     if (!stillConfirmed()) { changed(); return; }
     var text = C.render(current);
-    var done = function () { setStatus("ok", "Metin kopyalandı. Bir belgeye yapıştırıp yazdırabilirsiniz. Kontrol kodu: " + confirmedCode + "."); };
+    var done = function () { setStatus("ok", "Metin kopyalandı. WhatsApp, e-posta veya Word'e yapıştırabilirsiniz. Yazdırmak için PDF daha düzgün çıkar."); };
     var fail = function () {
       if (fallbackCopy(text)) done();
       else setStatus("changed", "Kopyalanamadı. Önizlemedeki metni seçip elle kopyalayın.");

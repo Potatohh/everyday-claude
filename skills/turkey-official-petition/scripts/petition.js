@@ -5,7 +5,7 @@
  * a placeholder in [brackets], or one of the fixed lines below (headings, the closing formula,
  * the 4982 sentence for a bilgi edinme request).
  *
- * Node:   node petition.js prepare veri.json        (list to show the user, plus a check code)
+ * Node:   node petition.js prepare veri.json        (draft to show the user, plus a check code)
  *         node petition.js render veri.json --kod XXXX-XXXX
  *         node petition.js template [dilekce|itiraz|bilgi]
  *         ("-" instead of a file name reads the JSON from standard input)
@@ -18,7 +18,7 @@
 (function (root) {
   "use strict";
 
-  var VERSION = "1";
+  var VERSION = "2";
   var WIDTH = 72;
   var MAX_INPUT = 1000000;
 
@@ -27,7 +27,7 @@
     itiraz: "Bir karara itiraz",
     bilgi: "Bilgi edinme başvurusu (4982)"
   };
-  var TEXT_FIELDS = ["kurum", "birim", "yer", "konu", "ilgi", "karar", "ad", "adres", "telefon", "eposta", "tarih"];
+  var TEXT_FIELDS = ["kurum", "birim", "yer", "konu", "ilgi", "karar", "numara", "ad", "adres", "telefon", "eposta", "tarih"];
   var FIELDS = ["tur"].concat(TEXT_FIELDS, ["olaylar", "talepler", "ekler", "eposta_cevap"]);
 
   var P = {
@@ -173,10 +173,14 @@
   /* Adds the dative suffix only where it is certain: the last word is an office word with the
    * possessive ending (BAŞKANLIĞI → BAŞKANLIĞINA, MÜDÜRLÜĞÜ → MÜDÜRLÜĞÜNE, BELEDİYESİ →
    * BELEDİYESİNE). Anything else, such as an abbreviation (İSKİ, İZSU, SGK), is left exactly as
-   * typed, and the user is told to check it: "İSKİNE" would be wrong (r13 D1, 21 Dec 2026). */
-  var OFFICE_WORDS = /^(?:.*(?:LIĞI|LİĞİ|LUĞU|LÜĞÜ)|BELEDİYESİ|DAİRESİ|MERKEZİ|KURUMU|KURULU|OKULU|İLKOKULU|ORTAOKULU|LİSESİ|FAKÜLTESİ|ÜNİVERSİTESİ|HASTANESİ|İDARESİ|ŞUBESİ|BİRİMİ|KOMİSYONU|ENSTİTÜSÜ|YÜKSEKOKULU)$/;
+   * typed, and the user is told to check it: "İSKİNE" would be wrong (r13 D1, 21 Dec 2026).
+   * A few well-known abbreviations have one certain form with an apostrophe (İSKİ'YE, SGK'YA). */
+  var SHORT_NAMES = { "SGK": "YA", "İZSU": "YA", "TOKİ": "YE", "İŞKUR": "A" };
+  var OFFICE_WORDS = /^(?:.*(?:LIĞI|LİĞİ|LUĞU|LÜĞÜ)|BELEDİYESİ|DAİRESİ|MERKEZİ|KURUMU|KURULU|OKULU|İLKOKULU|ORTAOKULU|LİSESİ|FAKÜLTESİ|ÜNİVERSİTESİ|HASTANESİ|İDARESİ|ŞUBESİ|İŞLERİ|BİRİMİ|KOMİSYONU|ENSTİTÜSÜ|YÜKSEKOKULU)$/;
   function dative(upper) {
     var words = upper.split(/\s+/);
+    if (/^[A-ZÇĞİÖŞÜ]{1,3}SKİ$/.test(upper)) return upper + "'YE"; // water authorities: İSKİ, ASKİ, BUSKİ
+    if (Object.prototype.hasOwnProperty.call(SHORT_NAMES, upper)) return upper + "'" + SHORT_NAMES[upper];
     if (!OFFICE_WORDS.test(words[words.length - 1])) return upper;
     var last = upper.slice(-1);
     if (last === "I" || last === "U") return upper + "NA";
@@ -223,6 +227,7 @@
     add("KONU : " + (data.konu || P.konu));
     if (data.ilgi) add("İLGİ : " + data.ilgi);
     if (data.tur === "itiraz") add("İTİRAZ ETTİĞİM KARAR : " + (data.karar || P.karar));
+    if (data.numara) add("NUMARA : " + data.numara);
     add("");
     if (data.tur === "bilgi") {
       if (data.olaylar.length) {
@@ -274,72 +279,70 @@
     }).join("\n") + "\n";
   }
 
+  /* A money fine goes to a court within a short time, not to the office. True when the text
+   * looks like the user got one. It reads loosely on purpose (TRAFIK, "ceza yedim", "EDS
+   * cezası"), but not prisons, school discipline, criminal courts, or asking that others be
+   * fined. The note is worded as a question of fact ("ediyorsanız"), so a wrong guess is cheap. */
+  var FINE_NOTE = "DURUN: Bir para cezasına itiraz ediyorsanız bu dilekçe yanlış yere gidebilir ve süreniz dolabilir. Trafik cezasında ve çoğu belediye cezasında genellikle 15 gün içinde adliyedeki sulh ceza hakimliğine başvurulur. İmar ve vergi cezalarının yolu farklıdır. Ceza kâğıdında yazan yere ve süreye uyun.";
+  // SGK fines are the other way round: the objection goes to SGK itself (5510 m.102).
+  var SGK_FINE_NOTE = "SGK para cezasına itiraz, cezanın size bildirilmesinden itibaren 15 gün içinde SGK'ya verilir (5510 m.102). Ceza kâğıdında yazan birime ve süreye bakın, geç kalmayın.";
+  function plain(text) {
+    return text.toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/\s+/g, " ");
+  }
+  function isSgk(data) {
+    return /(^|[^a-z])sgk([^a-z]|$)|sosyal g[uü]venlik/.test(plain([data.kurum, data.birim, data.konu, data.karar].concat(data.olaylar).join("\n")));
+  }
+  function mentionsFine(data) {
+    if (data.tur === "bilgi" || /sulh ceza/.test(plain(data.kurum + " " + data.birim))) return false;
+    var text = plain([data.konu, data.ilgi, data.karar].concat(data.olaylar, data.talepler).join("\n"))
+      .replace(/ceza(evi|evl|land|si[zl])\S*|(disiplin|hapis) ceza\S*|(sulh|agir|ağir|asliye) ceza|ceza (dava|mahkeme|hakim|infaz|kurul)\S*/g, "");
+    if (data.tur !== "itiraz") {
+      text = text.replace(/ceza\S* (kesil|yazil|veril|uygulan)(sin|mesin|masin|mesi|masi|meli|mali)\S*/g, "");
+    }
+    return /ceza|idari yaptirim/.test(text);
+  }
+  function fineNote(data) { return mentionsFine(data) && !isSgk(data) ? FINE_NOTE : ""; }
+
   /* Notes for the user. They never change the petition. */
   function warnings(data) {
     var w = [];
-    if (!data.ad) w.push("Ad soyad boş: imzalamadan önce kâğıda elle yazın. Adı, imzası ve adresi olmayan dilekçe incelenmez (3071 m.6/c).");
-    if (!data.adres) w.push("Adres boş: kâğıda elle yazın. Adresi olmayan dilekçe incelenmez (3071 m.6/c).");
+    var stop = fineNote(data);
+    if (stop) w.push(stop);
+    else if (mentionsFine(data)) w.push(SGK_FINE_NOTE);
+    if (!data.ad) w.push("Ad soyad boş: imzalamadan önce yazın. Adı, imzası ve adresi olmayan dilekçe incelenmez (3071 m.6/c).");
+    if (!data.adres) w.push("Adres boş: imzalamadan önce yazın. Adresi olmayan dilekçe incelenmez (3071 m.6/c).");
     if (!data.konu) w.push("Konu boş: konusu belli olmayan dilekçe incelenmez (3071 m.6/a).");
     if (!data.kurum) w.push("Kurum boş: dilekçenin kime gideceğini yazın.");
     if (!data.olaylar.length && data.tur !== "bilgi") w.push("Olanlar kısmı boş: ne olduğunu kendi sözlerinizle yazın.");
     if (!data.talepler.length) w.push(data.tur === "bilgi" ? "İstediğiniz bilgi veya belge yazılmadı." : "Ne istediğiniz yazılmadı.");
     if (data.tur === "itiraz" && !data.karar) w.push("İtiraz ettiğiniz kararın tarihi ve sayısı yazılmadı.");
+    if (/^[1-9]\d{10}$/.test(data.numara.replace(/\s/g, ""))) w.push("Numara 11 haneli: T.C. kimlik numaranızsa silin. Değilse başına ne olduğunu yazın (örnek: Abone no …).");
+    else if (/^[\d\s.\/-]+$/.test(data.numara)) w.push("Numaranın başına ne olduğunu yazın (örnek: Abone no " + data.numara + ").");
     if (data.konu.indexOf("\n") !== -1) w.push("Konu tek satır olmalı.");
     if (data.tarih && !/^\d{2}\.\d{2}\.\d{4}$/.test(data.tarih)) w.push("Tarihi GG.AA.YYYY biçiminde yazın (örnek: 05.01.2027).");
     var lastWord = data.birim || data.kurum;
-    if (lastWord && dative(upperTr(lastWord)) === upperTr(lastWord) && !/(NA|NE|YA|YE)$/.test(upperTr(lastWord))) {
-      w.push("Hitap satırının sonuna gerekirse eki kendiniz ekleyin (örnek: … MÜDÜRLÜĞÜNE, İSKİ'YE, SGK'YA).");
+    if (lastWord && dative(upperTr(lastWord)) === upperTr(lastWord) && (!/(NA|NE|YA|YE|['’][AE])$/.test(upperTr(lastWord)) || /(BELED[Iİ]YE|ADL[Iİ]YE|ANE)$/.test(upperTr(lastWord)))) {
+      w.push("Dilekçenin en üstündeki " + (data.birim ? "birim" : "kurum") + " adına bakın: \"-e\" ya da \"-a\" ekiyle bitmeli (örnek: … BELEDİYE BAŞKANLIĞINA, … MÜDÜRLÜĞÜNE). Bitmiyorsa tam adını yazın ya da eki kendiniz ekleyin.");
     }
     if (data.eposta && !data.eposta_cevap) w.push("E-posta yazdınız ama cevabın e-postayla da gönderilmesini seçmediniz.");
     return w;
   }
 
-  function indent(text) { return text.replace(/\n/g, "\n     "); }
-  function shown(value, empty) { return value ? indent(value) : empty; }
-
-  /* What the user must read and approve before the petition is produced. */
-  function summary(data) {
-    var e = "(boş)";
-    var out = [];
-    out.push("DİLEKÇEYE GİRECEK BİLGİLER — yalnızca sizin söyledikleriniz");
-    out.push("");
-    out.push("Tür: " + TYPES[data.tur]);
-    out.push("Kurum: " + shown(data.kurum, e));
-    out.push("Birim: " + shown(data.birim, e));
-    out.push("Yer (ilçe / il): " + shown(data.yer, e));
-    out.push("Konu: " + shown(data.konu, e));
-    out.push("İlgi (önceki yazı, başvuru no): " + shown(data.ilgi, e));
-    if (data.tur === "itiraz") out.push("İtiraz ettiğiniz karar: " + shown(data.karar, e));
-    out.push(data.tur === "bilgi" ? "Açıklama:" : "Olanlar (sizin sözlerinizle):");
-    if (data.olaylar.length) data.olaylar.forEach(function (o, i) { out.push("  " + (i + 1) + ". " + indent(o)); });
-    else out.push("  " + e);
-    out.push(data.tur === "bilgi" ? "İstediğiniz bilgi ve belgeler:" : "İstekleriniz:");
-    if (data.talepler.length) data.talepler.forEach(function (t, i) { out.push("  " + (i + 1) + ". " + indent(t)); });
-    else out.push("  " + e);
-    var yes = data.ekler.filter(function (x) { return x.ekle; });
+  /* What the user reads and approves: the petition itself, as a draft, then notes that are not
+   * part of it. (Until v0.14.0-rc.1 this was a separate list; in chat tests people said "yes"
+   * and still had no petition.) */
+  function draft(data) {
+    var stop = fineNote(data);
+    var out = (stop ? [stop, ""] : []).concat(["=== DİLEKÇE TASLAĞI (" + TYPES[data.tur] + ") ===", "", render(data).replace(/\n$/, ""), "", "=== TASLAĞIN SONU: aşağısı dilekçeye girmez ==="]);
+    var w = warnings(data).filter(function (x) { return x !== stop; });
     var no = data.ekler.filter(function (x) { return !x.ekle; });
-    out.push("Dilekçeye ekleyeceğiniz belgeler (EKLER):");
-    if (yes.length) yes.forEach(function (x, i) { out.push("  " + (i + 1) + ". " + indent(x.ad)); });
-    else out.push("  (yok)");
-    if (no.length) {
-      out.push("Elinizde olan ama dilekçeye eklenmeyecek belgeler:");
-      no.forEach(function (x) { out.push("  - " + indent(x.ad)); });
-    }
-    out.push("Ad soyad: " + shown(data.ad, "(boş — kâğıda elle yazacaksınız)"));
-    out.push("Adres: " + shown(data.adres, "(boş — kâğıda elle yazacaksınız)"));
-    out.push("Telefon: " + shown(data.telefon, e));
-    out.push("E-posta: " + shown(data.eposta, e));
-    out.push("Cevap e-postayla da gönderilsin: " + (data.eposta_cevap ? "Evet" : "Hayır"));
-    out.push("Tarih: " + shown(data.tarih, "(boş — imzalarken yazacaksınız)"));
-    var w = warnings(data);
+    if (no.length) w.push("EKLER'e yazılmayan belgeler: " + no.map(function (x) { return x.ad.replace(/\n/g, " "); }).join("; ") + ". Ekleyecekseniz söyleyin.");
     if (w.length) {
-      out.push("");
       out.push("Notlar:");
       w.forEach(function (x) { out.push("  - " + x); });
     }
-    out.push("");
     out.push("Kontrol kodu: " + code(data) + " (yalnızca karşılaştırma içindir; onayın kanıtı değildir)");
-    out.push("Bu liste doğru ve eksiksizse \"onaylıyorum\" yazın. Yanlış ya da eksik bir şey varsa söyleyin; düzeltip listeyi yeniden gösteririm.");
+    out.push("Her satırı okuyun: bilgileriniz aktarılırken hata olmuş olabilir. Doğruysa \"evet\" yazın; yanlış ya da eksik varsa söyleyin.");
     return out.join("\n") + "\n";
   }
 
@@ -354,8 +357,9 @@
     code: code,
     lines: lines,
     render: render,
-    summary: summary,
+    draft: draft,
     warnings: warnings,
+    fineNote: fineNote,
     upperTr: upperTr
   };
 
@@ -374,20 +378,21 @@
       }
       var data = parse(io.read(argv[1]));
       if (cmd === "prepare") {
-        io.out(summary(data));
+        io.out(draft(data));
         return 0;
       }
       var k = argv.indexOf("--kod");
       var given = k !== -1 ? String(argv[k + 1] || "").trim().toUpperCase() : "";
       if (!given) {
-        io.err("render için --kod gerekli. Önce prepare çalıştırın, listeyi kullanıcıya gösterin ve onayını alın.\n");
+        io.err("render için --kod gerekli. Önce prepare çalıştırın, taslağı kullanıcıya gösterin ve onayını alın.\n");
         return 2;
       }
       if (given !== code(data)) {
-        io.err("Kod uyuşmuyor (" + given + " ≠ " + code(data) + "): bilgiler onaydan sonra değişmiş. prepare çalıştırıp yeni listeyi kullanıcıya yeniden onaylatın.\n");
+        io.err("Kod uyuşmuyor (" + given + " ≠ " + code(data) + "): bilgiler onaydan sonra değişmiş. prepare'i yeniden çalıştırın. Kullanıcının onay mesajında kendi yazdığı bir ekleme dışında bir şey değiştiyse yeni taslağı yeniden onaylatın.\n");
         return 3;
       }
       io.out(render(data));
+      if (fineNote(data)) io.err(FINE_NOTE + "\n");
       io.err("Not: kod yalnızca bilgilerin prepare'den sonra değişmediğini gösterir; kullanıcının onayının kanıtı değildir.\n");
       return 0;
     } catch (e) {

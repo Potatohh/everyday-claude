@@ -76,6 +76,7 @@ Drop small talk, jokes, repeated points and side discussions.
 - **No invented owners or dates.** If the notes say "someone should check the budget", write `Owner: ⚠ unassigned` and list it under **Needs confirming** at the end. Same for unclear dates. Relative dates ("next Friday", "before the 31st", "in two weeks") stay in the user's words unless the user gave the meeting date; if you turn one into a date, say which day you took as "today" and where it came from (e.g. "your device's date; the notes don't give one"), and add a weekday only if you checked it with a calendar or a tool.
 - **"We'll do it" is not an owner.** Flag it.
 - **"ASAP", "soon", "next week-ish", "after X" are not dates.** Put `⚠ no date ("asap")` in the Due column and add "When exactly?" to **Needs confirming**.
+- **"Not in the notes" isn't "not decided".** Don't tell the team "date not set yet" when the notes just don't give one: in the follow-up message write "(date?)", and ask the user.
 - **Use the same due dates everywhere.** The notes table and the follow-up message must match.
 - **The follow-up message reports what was agreed — nothing more.** Don't add new instructions to the team ("don't start until…") that the meeting didn't agree. If you spot a risk (a dependency, a conflict), tell the *user* in your reply and let them decide whether to add it.
 - **Write actions so they can be ticked off:** "Draft the job ad and share it with Mehmet" — not "Hiring".

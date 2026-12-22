@@ -142,7 +142,7 @@ erreichbar.
 Bis zur Beseitigung des Mangels zahle ich die Miete weiterhin in voller Höhe,
 jedoch unter dem Vorbehalt der Rückforderung wegen des Mangels (§ 536 BGB).
 
-Fotos des Mangels füge ich bei.
+[Nur falls vorhanden: Fotos des Mangels füge ich bei.]
 
 Mit freundlichen Grüßen
 

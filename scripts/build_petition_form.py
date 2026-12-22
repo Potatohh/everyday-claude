@@ -36,10 +36,10 @@ WEB_EDITS = [
      '<header>\n  <p><a href="../" target="_blank" rel="noopener">Everyday Claude</a></p>\n  <h1>Dilekçe hazırlama formu <small>(deneme sürümü)</small></h1>'),
     ('<p><strong>Bu sayfa internete bağlanmaz.</strong> Yazdıklarınız hiçbir yere gönderilmez ve kaydedilmez; sayfayı kapatınca silinir. Kopyaladığınız metin panoda, kaydettiğiniz PDF cihazda kalır; ortak cihazda silin.</p>',
      '<p><strong>Bu resmî bir devlet sitesi değildir ve dilekçenizi hiçbir kuruma göndermez.</strong> Yazdırıp imzalar, kuruma siz verirsiniz.</p>\n'
-     '    <p><strong>Bu bir deneme sürümüdür; bu formu henüz hiçbir avukat incelemedi.</strong> Hukuki notları yapay zekâ resmî metinlerle karşılaştırdı. Denerken uydurma bilgi yazın. Gerçek bir işiniz için kullanırsanız imzalamadan önce her satırı ve süreyi kendiniz kontrol edin.</p>\n'
+     '    <p><strong>Bu bir deneme sürümüdür; bu formu henüz hiçbir avukat incelemedi.</strong> Denerken uydurma bilgi yazın. Gerçek bir iş için imzalamadan önce her satırı ve süreyi kendiniz kontrol edin.</p>\n'
      '    <p><strong>Bu sayfa yazdıklarınızı göndermez ve kaydetmez;</strong> kapatınca veya yenileyince silinir.</p>\n'
-     '    <details><summary>Gizlilik ayrıntıları</summary><p>Tarayıcınızın çeviri özelliği veya eklentileri ayrıca çalışabilir. Kopyaladığınız metin panoda, kaydettiğiniz PDF cihazda kalır; ortak cihazda silin. Sayfa GitHub üzerinden açılır; GitHub ziyaretçilerin IP adresini kaydeder.</p></details>\n'
-     '    <p><strong>WhatsApp veya Instagram içinden açtıysanız,</strong> yazmaya başlamadan önce sayfayı Chrome veya Safari\'de açın; yazdırma orada çalışmayabilir. Bitirmeden sayfadan ayrılmayın: telefonda başka uygulamaya geçmek bile yazdıklarınızı silebilir.</p>'),
+     '    <details><summary>Ayrıntılar</summary><p>Hukuki notları yapay zekâ resmî metinlerle karşılaştırdı. Tarayıcınızın çeviri özelliği veya eklentileri ayrıca çalışabilir. Kopyaladığınız metin panoda, kaydettiğiniz PDF cihazda kalır; ortak cihazda silin. Sayfa GitHub üzerinden açılır; GitHub ziyaretçilerin IP adresini kaydeder.</p></details>\n'
+     '    <p><strong>WhatsApp veya Instagram içinden açtıysanız,</strong> önce Chrome veya Safari\'de açın; yoksa yazdırma çalışmayabilir. Bitirmeden sayfadan ayrılmayın, yazdıklarınız silinebilir.</p>'),
     ('<p>everyday-claude · turkey-official-petition · MIT lisansı. Bu form bir avukat tarafından incelenmedi.</p>',
      '<p>Everyday Claude bağımsız bir topluluk projesidir; Anthropic ile bağlantısı yoktur. Formu doldururken yapay zekâ çalışmaz. '
      '<a href="' + LICENSE_URL + '" target="_blank" rel="noopener noreferrer">MIT lisansı</a>, © 2026 everyday-claude contributors.</p>\n'

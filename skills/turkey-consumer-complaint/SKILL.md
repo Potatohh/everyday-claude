@@ -64,6 +64,7 @@ The seller, the manufacturer and the importer are jointly responsible; the consu
 
 Key timing rules (state them as rules, not as calculated dates):
 
+- **Fault within 6 months of delivery:** it is presumed to have existed at delivery, and the **seller** must prove otherwise, unless this doesn't fit the nature of the product or the fault (TKHK m.10/1). Say it early whenever the fault appeared in the first 6 months, above all when the service blames the user (*kullanıcı hatası*): it is often the user's strongest point. It isn't a guarantee: visible impact or liquid damage can still count against the user, and the committee may ask an expert.
 - **Repair or replacement** must be done within **30 business days** of the request (60 for housing). For goods on the after-sales service list (most electronics and appliances), the maximum repair time set by the regulation applies instead, commonly **20 business days**; check the warranty certificate. If the time is exceeded, the consumer can switch to another of the four rights (TKHK m.11, m.56).
 - **Repeated faults:** if a product under warranty keeps breaking after repair, the consumer can switch to another right (TKHK m.56/3).
 - **Time limit for defect claims:** generally **2 years from delivery**, even if the fault appears later; longer if the seller hid the defect through fraud or gross negligence (TKHK m.12).
@@ -87,7 +88,9 @@ KONU : [Fatura tarihi] tarihli ve [Fatura No] numaralı faturayla satın aldığ
 
         [Tarih] tarihinde mağazanızdan / internet sitenizden [ürün]'ü [tutar] TL
 bedelle satın aldım. Ürün [tarih] tarihinde [sorun] arızası verdi. [Yapılan
-işlemler: servis kaydı, tarih, servis fiş no.]
+işlemler: servis kaydı, tarih, servis fiş no.] [Arıza teslimden sonraki ilk 6 ayda
+çıktıysa: Arıza teslimden itibaren altı ay içinde ortaya çıkmıştır; 6502 sayılı
+Kanun'un 10. maddesine göre malın ayıplı olmadığını ispat yükü size aittir.]
 
         6502 sayılı Tüketicinin Korunması Hakkında Kanun'un 11. maddesi uyarınca
 [ürün bedelinin iadesini / ürünün ayıpsız misliyle değiştirilmesini / ...]
@@ -98,8 +101,10 @@ Tüketici Hakem Heyeti'ne başvuracağımı bildiririm.
                                                               [İmza]
 Adres  : [Adres]
 Telefon: [Telefon]
-Ekler  : 1- Fatura  2- Servis fişi  3- Fotoğraflar
+Ekler  : [yalnızca elinizde olanlar: fatura, servis fişi, fotoğraflar]
 ```
+
+If the product has visible impact or liquid damage, tell the user the m.10 sentence will probably be disputed. Tell the user in one line that the 7 days and the sentence about the Hakem Heyeti are your suggestion, and that they can change them.
 
 ### B. Tüketici Hakem Heyeti application
 
@@ -119,21 +124,25 @@ KONU         : [Ürün/hizmet] nedeniyle [seçilen hak] talebi
 AÇIKLAMALAR :
 1- [Tarih] tarihinde karşı taraftan [ürün/hizmet]'i [tutar] TL bedelle satın
    aldım (Ek-1: fatura).
-2- [Sorun ve tarihi.] [Servis kayıtları, tarih ve numaralarıyla.] (Ek-2)
+2- [Sorun ve tarihi.] [Servis kayıtları, tarih ve numaralarıyla.] (Ek-2) [Arıza teslimden
+   sonraki ilk 6 ayda çıktıysa: Arıza teslimden itibaren altı ay içinde ortaya
+   çıkmıştır; malın ayıplı olmadığını satıcı ispatlamalıdır (6502 m.10/1).]
 3- [Tarih] tarihinde satıcıya yazılı olarak başvurdum (Ek-3); [cevap verilmedi /
    talebim reddedildi].
 
-HUKUKİ NEDENLER : 6502 sayılı Tüketicinin Korunması Hakkında Kanun m.11 [ve ilgili
-                  diğer maddeler]
+HUKUKİ NEDENLER : 6502 sayılı Tüketicinin Korunması Hakkında Kanun [m.10,] m.11
+                  [ve ilgili diğer maddeler]
 
 SONUÇ VE İSTEM : Yukarıda açıklanan nedenlerle, [ürün bedeli olan [tutar] TL'nin
 tarafıma iadesine / ...] karar verilmesini saygılarımla arz ederim.
 
                                                               [Ad SOYAD]
                                                               [İmza]
-EKLER:
-1- Fatura  2- Servis fişleri  3- Satıcıya gönderilen yazı ve cevap  4- Fotoğraflar
+EKLER: [yalnızca elinizde olanlar, numaralı: fatura, servis fişleri, satıcıya
+gönderilen yazı ve cevap, fotoğraflar]
 ```
+
+List a document as attached only if the user said they have it, and keep the Ek numbers in the text in step with this list.
 
 ### Rules a professional follows
 
@@ -180,6 +189,7 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 
 - Route: consumer dispute, 24.000 TL is below the 2026 limit (186.000 TL), so the Tüketici Hakem Heyeti is the right place; applying is free.
 - Rights: two repairs and it's still faulty, so the user can switch from repair to a refund (TKHK m.11, m.56/3).
+- The fault appeared within 6 months of delivery, so the seller must prove the machine wasn't faulty (TKHK m.10/1).
 - Documents: invoice, both service forms (dates and numbers), photos or a video of the leak.
 - First, a short written notice to the store asking for a refund within 7 days. If refused or no answer, apply online via e-Devlet with the drafted text.
 - Asks only for what's missing: invoice number and date, service form numbers, the user's district.
@@ -196,7 +206,7 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 
 **When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
 
-- [6502 sayılı Tüketicinin Korunması Hakkında Kanun (Ticaret Bakanlığı, güncel metin)](https://tuketici.ticaret.gov.tr/data/6401f7ae13b876ad78bc841c/Kanun%20Son.pdf): m.3 (definitions), m.11 (four rights, 30/60 business days), m.12 (2-year limit), m.15 (faulty services), m.48 (withdrawal), m.56 (warranty), m.68 (limit and where to apply), m.70 (decisions, objection), m.73/A (mediation), m.83 (general rules where the law is silent)
+- [6502 sayılı Tüketicinin Korunması Hakkında Kanun (Ticaret Bakanlığı, güncel metin)](https://tuketici.ticaret.gov.tr/data/6401f7ae13b876ad78bc841c/Kanun%20Son.pdf): m.3 (definitions), m.10 (fault within 6 months, seller's burden of proof; read on mevzuat.gov.tr on 22 December 2026), m.11 (four rights, 30/60 business days), m.12 (2-year limit), m.15 (faulty services), m.48 (withdrawal), m.56 (warranty), m.68 (limit and where to apply), m.70 (decisions, objection), m.73/A (mediation), m.83 (general rules where the law is silent)
 - [6502 sayılı Kanun, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6502.pdf)
 - 2026 limit: Ticaret Bakanlığı tebliği, Resmî Gazete 23.12.2025, sayı 33116 (değeri 186.000 TL'nin altındaki uyuşmazlıklar)
 - Tüketici Hakem Heyetleri Yönetmeliği (Resmî Gazete 21.09.2022): m.21 (6 months + 3)

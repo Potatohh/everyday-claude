@@ -59,7 +59,7 @@ Many users are stressed, short of money, read on a phone, and may not know US le
 | --- | --- | --- | --- |
 | **California** | **21 days**: refund and itemized statement; receipts for work over $125 | Cap: generally one month's rent for deposits taken from 1 July 2024; landlords must take photos before and after repairs/cleaning (from April 2025) and send them with the statement; since 1 Jan 2026, if the tenant paid the deposit or rent electronically, the landlord must return it electronically to an account the tenant names in writing, unless both agree otherwise (so put that request in the letter) | Up to **twice the deposit** in addition to the amount withheld (Civ. Code § 1950.5) |
 | **New York** | **14 days**: itemized statement and the rest of the deposit | Cap: one month's rent; tenant may ask for an inspection before moving out; no statement in 14 days → the landlord loses the right to keep any of it | Up to **twice the deposit** for willful violations (Gen. Oblig. Law § 7-108) |
-| **Texas** | **30 days** after the tenant surrenders the home (small claims here are called **justice court**) | The landlord's duty depends on getting a **written forwarding address**; the tenant must not withhold the last month's rent against the deposit; if the lease requires advance move-out notice for a refund and that clause is underlined or in bold, the tenant must give that notice (check the lease) | **$100 + three times** the wrongly withheld amount + attorney's fees (Prop. Code § 92.109; deadline § 92.103, forwarding address § 92.107). The tenant-side penalty for skipping the last month's rent is § 92.108: don't list it as a landlord penalty |
+| **Texas** | **30 days** after the tenant surrenders the home (small claims here are called **justice court**) | The landlord's duty depends on getting a **written forwarding address**; the tenant must not withhold the last month's rent against the deposit; if the lease requires advance move-out notice for a refund and that clause is underlined or in bold, the tenant must give that notice (check the lease). **If the address was given only by phone or by text:** the landlord isn't obligated until the tenant gives a *written statement* of it (§ 92.107). A phone call isn't one; a text may be disputed. So don't say the landlord is late: this letter gives the address in writing, asks for the money **within 30 days of receiving it**, and leaves out the "deadline has passed" sentence, the penalty and the court sentence. If nothing comes by then, a second letter can have them | **$100 + three times** the wrongly withheld amount + attorney's fees (Prop. Code § 92.109; deadline § 92.103, forwarding address § 92.107). The tenant-side penalty for skipping the last month's rent is § 92.108: don't list it as a landlord penalty |
 | **Florida** | **15 days** to return it if no claim; **30 days** to send written notice of a claim (certified mail or agreed e-mail) | The tenant has **15 days after receiving the notice to object in writing**; no notice in 30 days → the landlord loses the right to claim against the deposit. **But:** a tenant who leaves before the lease ends, or ends a month-to-month (or similar) tenancy, must give at least **7 days' written notice** by certified mail or hand delivery, with an address to reach them; otherwise the landlord is freed from the 30-day notice rule (the tenant still keeps the right to the deposit) | Court costs and attorney's fees to the winner (Fla. Stat. § 83.49) |
 | **Washington** | **30 days**: full and specific statement with documentation, and the rest | For tenancies from 23 July 2023: receipts, invoices or estimates must support deductions; a deposit may only be taken with a written move-in checklist (RCW 59.18.260) | Up to **twice the deposit** for intentional refusal (RCW 59.18.280) |
 | **Arizona** | **14 days, not counting weekends and legal holidays**, after the tenancy ends, the tenant moves out **and asks for the deposit** | Itemized list of deductions; deposit cap 1.5 months' rent | **Twice** the amount wrongfully withheld (A.R.S. § 33-1321) |
@@ -121,14 +121,15 @@ normal wear and tear / was already damaged at move-in / no receipt].
 Please send $[amount] to the address above by [date, about 10–14 days from now].
 [California, if you paid the deposit or rent electronically: Please return it
 electronically to this account: [account details: fill in yourself].]
-If I do not receive it by then, I intend to file a claim in small claims court
-for the deposit and any penalty allowed under [State] law.
+[Only if the deadline has clearly passed:] If I do not receive it by then, I intend
+to file a claim in small claims court for the deposit and any penalty allowed under
+[State] law.
 
 Sincerely,
 [Signature]
 [Your Name]
 
-Enclosures: [move-out photos, move-in checklist, lease page, receipt for the deposit]
+Enclosures: [only what you have: move-out photos, move-in checklist, lease page, receipt for the deposit]
 ```
 
 ### A2. Florida: objection to the landlord's notice of claim (within 15 days of receiving it)
@@ -166,7 +167,7 @@ These conditions affect the health and safety of my household. Please make the
 repairs by [date: a few days for heat, water or safety; about 14 days otherwise].
 I can be reached at [phone] to arrange access.
 
-Photos are attached. I will continue to pay rent as due.
+[If you have them: Photos are attached.] I will continue to pay rent as due.
 
 Sincerely,
 [Signature]
