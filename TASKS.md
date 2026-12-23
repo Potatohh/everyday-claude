@@ -40,6 +40,10 @@ Use ZCode, Gemini CLI, Qwen Code or Windsurf / Devin Desktop? They are only **do
 - [ ] Add one missing term to the glossary, about 5 minutes ([#5](https://github.com/Potatohh/everyday-claude/issues/5))
 - [ ] Proofread a guide and fix typos or unclear sentences ([#6](https://github.com/Potatohh/everyday-claude/issues/6))
 - [ ] Check that menu names in one guide still match the current Claude apps ([#17](https://github.com/Potatohh/everyday-claude/issues/17))
+- [ ] Show where to see your remaining usage, about 10 minutes ([#70](https://github.com/Potatohh/everyday-claude/issues/70))
+- [ ] Mac steps for opening the hidden settings folder, about 10 minutes, needs a Mac ([#71](https://github.com/Potatohh/everyday-claude/issues/71))
+- [ ] Add one screenshot to the PDF guide, about 10 minutes ([#72](https://github.com/Potatohh/everyday-claude/issues/72))
+- [ ] Try adding a skill using only a phone, about 15 minutes: iPhone ([#73](https://github.com/Potatohh/everyday-claude/issues/73)) or Android ([#74](https://github.com/Potatohh/everyday-claude/issues/74))
 - [ ] Share one way you use Claude in everyday life, one line in [USE-CASES.md](USE-CASES.md) ([#16](https://github.com/Potatohh/everyday-claude/issues/16))
 
 ## Translations
