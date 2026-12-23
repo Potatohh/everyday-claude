@@ -15,7 +15,11 @@ Ayar dosyası şurada durur:
 - Windows: `C:\Users\KULLANICI\.claude\settings.json`
 - macOS / Linux: `~/.claude/settings.json`
 
-Dosyayı Not Defteri ile aç ve `"env"` bölümüne bak. Şunlardan biri varsa dikkat:
+**Windows'ta:** Dosya Gezgini'ni aç, adres çubuğuna tıkla, `%USERPROFILE%\.claude` yapıştır ve Enter'a bas. `settings.json` dosyasına (sadece `settings` diye görünebilir) sağ tıkla, **Birlikte aç → Not Defteri**'ni seç. Sadece bakmak istiyorsan kaydetmeden kapat.
+
+**Mac veya Linux'ta:** `.claude` gizli bir klasördür. Dosyayı düz metin düzenleyiciyle aç.
+
+`"env"` bölümüne bak. Şunlardan biri varsa dikkat:
 
 | Ayar | Ne anlama gelir |
 | --- | --- |
@@ -24,6 +28,38 @@ Dosyayı Not Defteri ile aç ve `"env"` bölümüne bak. Şunlardan biri varsa d
 | `ANTHROPIC_DEFAULT_..._MODEL` | Claude modellerinin yerine konan başka modeller |
 
 Şirketin bilinçli olarak böyle bir ayar yapmış olabilir (örneğin kurumsal bir ağ geçidi). Ama bunu sen veya şirketin yapmadıysa, bu satırlar orada olmamalı.
+
+### Dosya yoksa ya da içinde bir şey çıkmadıysa
+
+Bu iyi bir işaret, ama **güvende olduğunu kanıtlamaz**. Aynı ayarlar şuralarda da olabilir:
+
+- **Proje klasöründe:** Claude Code'da açtığın klasörün içindeki `.claude` klasöründe `settings.json` ve `settings.local.json` dosyalarına bak.
+- **Bilgisayarının ortam değişkenlerinde** (programların açılırken okuduğu ayarlar). Aşağıdaki kontrole bak.
+- **Masaüstü uygulamasının kendi ayarlarında:** Claude hesabınla giriş yaptıysan Code sekmesi kendiliğinden Anthropic'in adresini kullanır. Ama uygulama başka bir sağlayıcıyla çalışacak şekilde de ayarlanabilir ("third-party inference"). Bunu görüyorsan ve sen ayarlamadıysan yardım iste.
+- **İşvereninin ayarlarında**, iş bilgisayarı kullanıyorsan.
+
+**Ortam değişkenini kontrol et.** Terminali aç: Windows'ta `Win + X` tuşlarına basıp **Windows PowerShell** veya **Terminal**'i seç; Mac'te `Cmd + Boşluk` tuşlarına bas, `Terminal` yazıp Enter'a bas. Hiçbir şey kurman gerekmez. Sistemine uyan satırı yapıştır ve Enter'a bas.
+
+Windows:
+
+```powershell
+$env:ANTHROPIC_BASE_URL
+```
+
+Mac veya Linux:
+
+```bash
+echo $ANTHROPIC_BASE_URL
+```
+
+Boş cevap, orada ayarlı olmadığını gösterir. `https://api.anthropic.com` Anthropic'in kendi adresidir.
+
+**Başka bir adres mi çıktı?** İş bilgisayarındaysan bilgi işlem birimine sor; bilerek ayarlanmış olabilir. Değilse kaldırılana kadar Claude Code'u kullanma:
+
+- **Windows:** Başlat menüsünde "ortam değişkenleri" diye ara, **Hesabınız için ortam değişkenlerini düzenleyin**'i aç, varsa `ANTHROPIC_BASE_URL` ve `ANTHROPIC_AUTH_TOKEN` satırlarını sil. Sonra bilgisayarı yeniden başlat ve tekrar kontrol et.
+- **Mac veya Linux:** genellikle `~/.zshrc` veya `~/.bashrc` gibi gizli bir dosyadaki bir satırdır. Nasıl düzenleyeceğinden emin değilsen güvendiğin birinden yardım iste.
+
+Yardım mı lazım? [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a) bölümünde sor (Türkçe yazabilirsin). Orası herkese açık: **dosyayı, adresi veya anahtarı asla paylaşma** ve kimseye bilgisayarına uzaktan erişim verme.
 
 ## Temizlemek
 

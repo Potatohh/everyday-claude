@@ -4,7 +4,7 @@
 
 **What has been tested:** see the [compatibility table](../README.md#use-with-other-ai-tools) in the README. Besides Claude, nine tools are **verified** in their command-line versions (we ran our skills in them once per check, mostly from a project folder rather than the home folder used below). The others are **documented only**: their official docs say they read this format, but use is not verified yet. If you use one of them, you can [report how it went](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml) (no coding).
 
-Using Claude? You don't need this guide: see [How to use them](../README.md#how-to-use-them). These steps need a computer; on a phone, use the Claude app ([guide 8](08-skills-in-the-claude-app.md)).
+Using Claude? You don't need this guide: see [How to use them](../README.md#how-to-use-them). These steps need a computer; on a phone, you can try the Claude app ([guide 8](08-skills-in-the-claude-app.md)), but we haven't tested uploading a skill from a phone.
 
 ---
 
@@ -22,7 +22,7 @@ Most tools read the shared folder. Pick the row for your tool. **For you (all pr
 | ZCode (Z.ai) | `~/.zcode/skills` (or Import, see [section 4](#4-check-that-it-works)) | `.zcode/skills` | [zcode.z.ai](https://zcode.z.ai/en/docs/skill) |
 | Cline | `~/.cline/skills` | `.cline/skills` | [docs.cline.bot](https://docs.cline.bot/features/skills) |
 | Claude Code | `~/.claude/skills` (or the plugin) | `.claude/skills` | [code.claude.com](https://code.claude.com/docs/en/skills) |
-| Claude app (claude.ai, desktop, phone) | no folder: upload a ZIP ([guide 8](08-skills-in-the-claude-app.md)) | no folder | [support.claude.com](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
+| Claude app (claude.ai, desktop; phone not tested) | no folder: upload a ZIP ([guide 8](08-skills-in-the-claude-app.md)) | no folder | [support.claude.com](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 
 Not sure? Use the **For you** folder: it's the easy choice, and sections 2 and 3 below install there.
 

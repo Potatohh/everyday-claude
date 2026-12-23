@@ -11,7 +11,7 @@ A little. Each MCP server gives Claude a list of the tools it offers. Recent Cla
 
 ## See which servers you have
 
-In a terminal:
+In a terminal ([how to open one, and what to install first](02-installing-plugins.md#2-from-a-terminal)):
 
 ```
 claude mcp list

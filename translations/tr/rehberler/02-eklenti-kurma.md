@@ -13,7 +13,9 @@ Eklentiler "marketplace" (pazar yeri) denen listelerde durur:
 
 ### 1. Claude Code içinden (en kolayı)
 
-Claude Code'a şunu yaz:
+**Claude masaüstü uygulamasını mı kullanıyorsun?** Aşağıdaki `/plugin` menüsü terminal sürümü içindir. **Code** sekmesinde mesaj kutusunun yanındaki **+** düğmesine tıkla ve **Add plugins** ya da **Plugins → Browse plugins** seçeneğini seç (veya **Manage plugins**; kaldırmak için de bu). Türkçe arayüzde adlar farklı olabilir. Burada sadece zaten ekli olan pazar yerlerindeki eklentiler görünür. Buradan yeni bir pazar yeri eklemenin resmî bir yolunu bulamadık; bu yüzden bu projenin skill'leri için ZIP dosyalarını yükle ([rehber 8](08-skill-uygulamada.md)).
+
+**Terminal sürümünde** şunu yaz:
 
 ```
 /plugin
@@ -32,7 +34,14 @@ Resmî pazar yeri zaten ekli olduğu için oradaki eklentilerde sadece ikinci sa
 
 ### 2. Terminalden
 
-Aynı işlemler terminalde `claude plugin` komutuyla da yapılır:
+**Terminal**, tıklamak yerine komut yazdığın bir penceredir.
+
+1. **Terminali aç.** Windows: `Win + X` tuşlarına bas, **Windows PowerShell** veya **Terminal**'i seç. Mac: `Cmd + Boşluk` tuşlarına bas, `Terminal` yazıp Enter'a bas. Linux: uygulamalarında "Terminal"i ara.
+2. **Claude Code'un terminal sürümünü kur** (henüz kurmadıysan). Bu ayrı bir kurulumdur: masaüstü uygulaması `claude` komutunu eklemez. Masaüstündeki gibi bu da ücretsiz plana dahil değildir. Resmî [yeni başlayanlar için terminal rehberini](https://code.claude.com/docs/en/terminal-guide) (İngilizce) izle. Sonra yeni bir terminal penceresi aç. "command not found" veya "tanınmıyor" gibi bir hata görürsen aynı rehberde sorun giderme bölümü var.
+
+Sadece güvendiğin bir kaynaktan gelen komutları yapıştır. Bir komutun ne yaptığını bilmiyorsan önce sor.
+
+Bundan sonra aynı işlemler `claude plugin` komutuyla da yapılır:
 
 ```
 claude plugin marketplace add Potatohh/everyday-claude
@@ -53,11 +62,11 @@ Kurmadan önce kendine sor:
 
 ## Kaldırmak
 
+Claude Code'daki `/plugin` menüsünden veya terminalde:
+
 ```
 claude plugin uninstall EKLENTI_ADI
 ```
-
-veya Claude Code'da `/plugin` menüsünden.
 
 ---
 

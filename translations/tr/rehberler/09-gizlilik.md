@@ -31,7 +31,7 @@ Claude dilekçeyi ya da mektubu yer tutucularla yazar, sen göndermeden önce do
 | Ayar | Ne yapar | Nerede |
 | --- | --- | --- |
 | **Model Improvement** | Açıkken sohbetlerin gelecekteki Claude modellerini geliştirmek için kullanılabilir (kimliksizleştirilerek 5 yıla kadar saklanır). İstemiyorsan kapat. | [Gizlilik ayarları](https://claude.ai/settings/data-privacy-controls) |
-| **Gizli (incognito) sohbet** | Bu sohbetler, Model Improvement açık olsa bile Claude'u geliştirmek için kullanılmaz. Hassas, tek seferlik sorular için iyi. | Yeni sohbet başlatırken |
+| **Gizli (incognito) sohbet** | Bu sohbetler, Model Improvement açık olsa bile Claude'u geliştirmek için kullanılmaz. Hassas, tek seferlik sorular için iyi. Geçmişinde görünmez, ama hemen silinmez: genellikle 30 gün, bazen daha uzun saklanır. İş veya okul hesabında (Team, Enterprise) kuruluşunun yöneticileri (Owner) bu sohbetleri dışa aktarılan verilerde görebilir. | Web'de: yeni bir sohbet aç (bir projenin içinde değilken) ve sağ üstteki hayalet simgesine tıkla ([resmî yardım, İngilizce](https://support.claude.com/en/articles/12260368-use-incognito-chats)). Telefon uygulamasını kontrol etmedik |
 | **Sohbeti silmek** | Geçmişinden hemen, Anthropic'in sistemlerinden 30 gün içinde silinir. | Sohbetin menüsü |
 
 İnsanların beklemediği iki şey:
@@ -56,7 +56,7 @@ Claude Code, içinde açtığın klasördeki dosyaları okuyabilir.
 3. Başka birini mi ilgilendiriyor? → Sadece işin gerektirdiğini paylaş.
 4. Çok mu hassas? → Gizli sohbet kullan ve puanlama.
 
-*Anthropic gizlilik merkeziyle son kontrol: 3 Aralık 2026.*
+*Anthropic gizlilik merkeziyle son kontrol: 3 Aralık 2026. Gizli sohbet: resmî yardım sayfası, 23 Aralık 2026.*
 
 ---
 

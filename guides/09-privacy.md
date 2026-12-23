@@ -31,7 +31,7 @@ Claude writes the letter with the placeholders, and you fill them in before send
 | Setting | What it does | Where |
 | --- | --- | --- |
 | **Model Improvement** | When on, your chats may be used to improve future Claude models (kept de-identified for up to 5 years). Turn it off if you prefer they aren't. | [Privacy settings](https://claude.ai/settings/data-privacy-controls) |
-| **Incognito chat** | These chats aren't used to improve Claude, even if Model Improvement is on. Good for sensitive one-off questions. | When starting a new chat |
+| **Incognito chat** | These chats aren't used to improve Claude, even if Model Improvement is on. Good for sensitive one-off questions. They don't appear in your history, but they aren't erased at once: they are usually kept for 30 days, and sometimes longer. On a work or school account (Team, Enterprise), your organisation's admins (Owners) can see them in data exports. | On the web: start a new chat (not inside a project) and click the ghost icon at the top right ([official help](https://support.claude.com/en/articles/12260368-use-incognito-chats)). We haven't checked the phone app |
 | **Deleting a chat** | Removed from your history right away, and from Anthropic's systems within 30 days. | The chat's menu |
 
 Two things people don't expect:
@@ -56,7 +56,7 @@ Claude Code can read files in the folder you open it in.
 3. Is it about someone else? → Share only what the task needs.
 4. Is it very sensitive? → Use an incognito chat, and don't rate it.
 
-*Last checked against Anthropic's privacy center: 3 December 2026.*
+*Last checked against Anthropic's privacy center: 3 December 2026. Incognito chats: official help page, 23 December 2026.*
 
 ---
 

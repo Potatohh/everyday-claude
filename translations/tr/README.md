@@ -98,7 +98,7 @@ Skill, Claude'a belirli bir işi nasıl yapacağını anlatan bir talimat dosyas
 
 ## Skill'leri tek komutla kur
 
-Claude Code içinde şu iki komutu yaz:
+Claude Code'un terminal sürümünde şu iki komutu yaz:
 
 ```
 /plugin marketplace add Potatohh/everyday-claude

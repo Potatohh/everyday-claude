@@ -3,6 +3,15 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release. Pre-releases (versions with `-rc`) are never marked latest, so those links keep giving the last stable release.
 
+## Unreleased
+
+- **Guides 2 and 3:** the `claude ...` commands need Claude Code installed for the terminal, which the desktop app doesn't do. The guides now say so, explain how to open a terminal, and show the desktop app's own way to add plugins.
+- **Guide 0 and README:** the two `/plugin` lines are for the terminal version; desktop app users are sent to the ZIP upload.
+- **Guide 5:** a missing or clean settings file doesn't prove that nothing redirects your traffic. The guide now lists other places to look, with a check for the environment variable, what to do if it shows an unknown address, and steps for Windows.
+- **Guide 9:** how to start an incognito chat, that it is usually kept for 30 days, and who can see it on work accounts.
+- **Guide 11 and README:** no longer suggest that uploading a skill from a phone is known to work.
+- The Turkish README and guides 0, 2, 3, 5 and 9 have the same changes.
+
 ## 0.14.0-rc.2 (22 December 2026, pre-release)
 
 - **Second release candidate**, still for testing: the stable release and the README's ZIP links stay at v0.13.0. It fixes many of the problems AI role-play tests found; some stay open ([log](evals/runs/2026-12-22-role-tests-r14.md)). Those are AI agents playing users: still no real-user report and no lawyer review.

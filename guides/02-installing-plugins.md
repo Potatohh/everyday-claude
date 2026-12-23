@@ -13,7 +13,9 @@ Plugins are listed in catalogs called **marketplaces**:
 
 ### 1. Inside Claude Code (easiest)
 
-Type:
+**Using the Claude desktop app?** The `/plugin` menu below is for the terminal version. In the **Code** tab, click **+** next to the message box and choose **Add plugins**, or **Plugins → Browse plugins** (or **Manage plugins**, also to remove one). This shows plugins from marketplaces you already have. We haven't found an official way to add a new marketplace there, so for this project's skills upload the ZIP files instead ([guide 8](08-skills-in-the-claude-app.md)).
+
+**In the terminal version**, type:
 
 ```
 /plugin
@@ -32,7 +34,14 @@ The official marketplace is already added, so for its plugins you only need the 
 
 ### 2. From a terminal
 
-The same actions work with the `claude plugin` command:
+A **terminal** is a window where you type commands instead of clicking.
+
+1. **Open a terminal.** Windows: press `Win + X` and choose **Windows PowerShell** or **Terminal**. Mac: press `Cmd + Space`, type `Terminal` and press Enter. Linux: look for "Terminal" in your applications.
+2. **Install Claude Code for the terminal** if you haven't yet. It's a separate install: the desktop app doesn't add the `claude` command, and like the desktop version it isn't included in the free plan. Follow the official [terminal guide for beginners](https://code.claude.com/docs/en/terminal-guide). Then open a new terminal window. If you see "command not found" or "not recognized", the same guide has a troubleshooting part.
+
+Only paste commands from a source you trust. If you don't know what a command does, ask first.
+
+The same actions then work with the `claude plugin` command:
 
 ```
 claude plugin marketplace add Potatohh/everyday-claude
@@ -54,11 +63,11 @@ Before installing, ask yourself:
 
 ## Removing a plugin
 
+Use the `/plugin` menu inside Claude Code, or in a terminal:
+
 ```
 claude plugin uninstall PLUGIN_NAME
 ```
-
-or use the `/plugin` menu inside Claude Code.
 
 ---
 

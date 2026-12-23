@@ -50,14 +50,14 @@ Bunları mesaj kutusuna yaz ve Enter'a bas:
 
 ## 6. Bu projenin skill'lerini ekle
 
-Claude Code içinde şunu yaz:
+**Masaüstü uygulamasında** (yukarıdaki adımları izlediysen): istediğin skill'leri ZIP dosyası olarak yükle. Adım adım: [rehber 8](08-skill-uygulamada.md).
+
+**Claude Code'un terminal sürümünde** ise bütün skill'leri birden kurmak için şu iki satırı yaz:
 
 ```
 /plugin marketplace add Potatohh/everyday-claude
 /plugin install everyday-skills@everyday-skills
 ```
-
-Senin sürümünde çalışmazsa [8. rehberdeki](08-skill-uygulamada.md) ZIP yöntemini kullan.
 
 ## Sırada ne var?
 

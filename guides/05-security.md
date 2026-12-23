@@ -15,7 +15,11 @@ Your settings file is at:
 - Windows: `C:\Users\YOUR_NAME\.claude\settings.json`
 - macOS / Linux: `~/.claude/settings.json`
 
-Open it with a text editor and look at the `"env"` section. Be careful if you see:
+**On Windows:** open File Explorer, click the address bar, paste `%USERPROFILE%\.claude` and press Enter. Right-click `settings.json` (it may show as just `settings`), choose **Open with → Notepad**. If you only want to look, close it without saving.
+
+**On a Mac or Linux:** `.claude` is a hidden folder. Open the file with a plain text editor.
+
+Look at the `"env"` section. Be careful if you see:
 
 | Setting | What it means |
 | --- | --- |
@@ -24,6 +28,38 @@ Open it with a text editor and look at the `"env"` section. Be careful if you se
 | `ANTHROPIC_DEFAULT_..._MODEL` | Other models substituted for Claude's |
 
 Your employer may set these on purpose (for example, a company gateway). But if neither you nor your employer did, they shouldn't be there.
+
+### No file, or nothing in it?
+
+That's a good sign, but **it doesn't prove you're safe**. The same settings can also be in:
+
+- **A project folder:** look for `settings.json` and `settings.local.json` in the `.claude` folder inside the folder you open in Claude Code.
+- **Your computer's environment variables** (settings that programs read when they start). See the check below.
+- **The desktop app's own settings:** signed in with a Claude account, the Code tab uses Anthropic's address by itself. But the app can also be set up to use another provider ("third-party inference"). If you see that and didn't set it up, ask for help.
+- **Your employer's settings**, on a work computer.
+
+**Check the environment variable.** Open a terminal: on Windows press `Win + X` and choose **Windows PowerShell** or **Terminal**; on a Mac press `Cmd + Space`, type `Terminal` and press Enter. You don't need to install anything. Paste the line for your system and press Enter.
+
+Windows:
+
+```powershell
+$env:ANTHROPIC_BASE_URL
+```
+
+Mac or Linux:
+
+```bash
+echo $ANTHROPIC_BASE_URL
+```
+
+An empty answer means it isn't set there. `https://api.anthropic.com` is Anthropic's own address.
+
+**Any other address?** On a work computer, ask your IT department; it may be on purpose. Otherwise stop using Claude Code until it's removed:
+
+- **Windows:** search the Start menu for "environment variables", open **Edit environment variables for your account**, and delete `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` if they are there. Then restart the computer and check again.
+- **Mac or Linux:** it is usually a line in a hidden file such as `~/.zshrc` or `~/.bashrc`. If you're not sure how to edit it, ask someone you trust.
+
+Need help? Ask in [Discussions → Q&A](https://github.com/Potatohh/everyday-claude/discussions/categories/q-a). It's public, so **never post the file, an address or a key**, and don't give anyone remote access to your computer.
 
 ## Cleaning up
 

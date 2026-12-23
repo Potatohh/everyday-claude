@@ -51,14 +51,14 @@ Notice the pattern in task 3: **ask for a plan first, then approve.** That one h
 
 ## 6. Add this project's skills
 
-Inside Claude Code, type:
+**In the desktop app** (if you followed the steps above): upload the skills you want as ZIP files, step by step in [guide 8](08-skills-in-the-claude-app.md).
+
+**In the terminal version of Claude Code**, type these two lines instead to get all skills at once:
 
 ```
 /plugin marketplace add Potatohh/everyday-claude
 /plugin install everyday-skills@everyday-skills
 ```
-
-If that doesn't work in your version, use the ZIP method in [guide 8](08-skills-in-the-claude-app.md) instead.
 
 ## Where next?
 

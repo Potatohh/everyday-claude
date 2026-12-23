@@ -11,7 +11,7 @@ Biraz. Her MCP sunucusu, Claude'a "bende şu araçlar var" diye bir liste verir.
 
 ## Hangi MCP'lerin kurulu olduğunu gör
 
-Terminalde:
+Terminalde ([nasıl açılır, önce ne kurulur?](02-eklenti-kurma.md#2-terminalden)):
 
 ```
 claude mcp list
