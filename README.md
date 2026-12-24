@@ -292,6 +292,7 @@ Thank you to everyone who has improved this project:
 - [@panosandreou1](https://github.com/panosandreou1): Greek translation of the README
 - [@kr1shhna](https://github.com/kr1shhna): clearer "Issue" and "MCP" entries in the glossary
 - [@olaf6630](https://github.com/olaf6630): Polish translation of the README
+- [@mdabydeen](https://github.com/mdabydeen): stricter skill header check in `validate.py`, with tests
 
 *Your name goes here when your first pull request is merged.*
 

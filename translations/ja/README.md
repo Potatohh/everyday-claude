@@ -162,6 +162,7 @@
 - [@panosandreou1](https://github.com/panosandreou1): README のギリシャ語翻訳
 - [@kr1shhna](https://github.com/kr1shhna): 用語集の「Issue」と「MCP」項目の改善
 - [@olaf6630](https://github.com/olaf6630): README のポーランド語翻訳
+- [@mdabydeen](https://github.com/mdabydeen): `validate.py` のスキルヘッダー検証の強化とテスト
 
 *最初のプルリクエストがマージされると、ここにあなたの名前が載ります。*
 
