@@ -92,6 +92,16 @@ class ValidateTests(unittest.TestCase):
         self.copy.edit("skills/meeting-notes/SKILL.md", "name: meeting-notes", "name: meeting-note")
         self.assertFails("name 'meeting-note' must equal the folder name 'meeting-notes'")
 
+    def test_missing_space_after_colon_in_name_fails(self):
+        self.copy.edit("skills/meeting-notes/SKILL.md", "name: meeting-notes", "name:meeting-notes")
+        self.assertFails("name '' must equal the folder name 'meeting-notes'")
+
+    def test_missing_space_after_colon_in_description_fails(self):
+        text = self.copy.read("skills/meeting-notes/SKILL.md")
+        self.copy.write("skills/meeting-notes/SKILL.md",
+                        must_sub(r"^description: ", "description:", text, count=1, flags=re.M))
+        self.assertFails("description is missing")
+
     # --- 2. local Markdown link to a file that doesn't exist ---------------
     def test_broken_local_link(self):
         self.copy.edit("guides/00-start-here.md", "\n", "\nSee [the missing guide](99-missing.md).\n")
