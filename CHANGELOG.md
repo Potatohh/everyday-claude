@@ -3,7 +3,7 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release. Pre-releases (versions with `-rc`) are never marked latest, so those links keep giving the last stable release.
 
-## 0.14.0 (26 December 2026)
+## 0.14.0 (25 December 2026)
 
 The first stable release since v0.13.0. It includes everything from the two release candidates below. No real user has reported on it and no lawyer has reviewed it.
 
