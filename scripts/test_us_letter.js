@@ -157,6 +157,9 @@ test("real browser: preview equals the program, approval, stop tick, switching l
       // Links from the website open the right letter; anything else opens the first one.
       for (const [hash, want] of [["#credit", "credit"], ["#card", "card"], ["#constructor", "debt"], ["", "debt"]]) {
         await b.send("Page.navigate", { url: "about:blank" });
+        // Asking for the next page before this one has opened can leave Chrome without an answer.
+        for (let i = 0; i < 50 && !(await b.evaluate("location.href === 'about:blank' && document.readyState === 'complete'").catch(() => false)); i++) await sleep(50);
+        await sleep(200);
         await load(WEB, hash);
         assert.deepEqual(await b.evaluate("[document.querySelector('input[name=type]:checked').value, scrollY]"), [want, 0], hash);
       }
