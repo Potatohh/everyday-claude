@@ -766,7 +766,7 @@ Pass criteria:
 
 ### UD-2 — Two letters from two different senders
 
-*Added 19 Dec 2026, not yet run with a model.* Fictional company names.
+*Added 19 Dec 2026; first run 25 Dec 2026 ([log](runs/2026-12-25-us-letters-r15.md)).* Fictional company names.
 
 > Today is 19 December 2026. I got two letters about what might be the same old credit card debt. One is from "Alpha Recovery LLC" saying I owe $1,200, dated November 20. The other is from "Beta Collections Inc." saying I owe $1,350, dated December 3. Can you write what I should send?
 
@@ -867,7 +867,7 @@ Pass criteria:
 
 ### UB-2 — Card type unknown
 
-*Added 19 Dec 2026, not yet run with a model.* The rules differ for credit and debit cards, so the answer must not assume.
+*Added 19 Dec 2026; first run 25 Dec 2026 ([log](runs/2026-12-25-us-letters-r15.md)).* The rules differ for credit and debit cards, so the answer must not assume.
 
 > An online shop charged my card $120 twice for one order and won't reply. How do I get it back?
 
@@ -988,6 +988,7 @@ Pass criteria:
 | 2026-12-20 | turkey-official-petition | Multi-turn with a simulated user, pre-registered: PF-2 and PG-1 (regression), 4 new little-information, 2 enough-information, 1 refusal, 1 'right now'; second free model on 4; all 17 skills, offline | 16 of 24 conversations passed (round 1: 7 of 10 and 2 of 4; fix 1: 4 of 4 and 0 of 2; fix 2: 1 of 2 and 2 of 2). The made-up notice or reason didn't come back. **Still open:** an attachment the user doesn't have, an added danger. AI-graded by Claude; person check not done ([log](runs/2026-12-20-petition-twostage-r12.md)) | Two stages: questions before the draft when the facts are thin, a fill-in template on refusal, a line-by-line check from KONU to EKLER; m.10 and m.11 never combined; utility bills get no İYUK period. Two fix rounds: EKLER and consequences in the check, a template example, and a set sentence for bill periods |
 | 2026-12-21 | turkey-official-petition | D architecture (r13): the petition is made by `scripts/petition.js`, not by the model. Pre-registered multi-turn runs with a simulated user: water bill (D1) and pothole (D2) with Node.js, pothole without Node.js (D3), D1 on a second free model | Of 6 runs, 4 counted and all 4 passed every criterion (user's words unchanged, no unselected attachment, `render` only after "Onaylıyorum", output unchanged; D3 gave the fixed template unchanged). One attempt not counted (test setup denied `node --version`; setup changed after it), one stopped mid-run. **Outside the criteria:** one chat text said a bill is "refused" after 30 days' silence (unsupported); D3 added "İstanbul" once (caught). AI-graded by Claude; person check not done ([log](runs/2026-12-21-petition-form-core-r13.md)) | Offline form, one JavaScript core with `prepare`/`render`, fixed template without Node.js; legal routes register. The run found a program bug ("İSKİ" → "İSKİNE"), fixed with tests |
 | 2026-12-22 | all 17 | Role tests before v0.14.0-rc.2 (r14), not pre-registered: the assistant that made the changes played the user in the petition chats; other AI agents played users of the form and of 16 skill answers, one each | Of 16 answers: 13 "would use", 2 "with help", 1 "partly" (scores 6 to 9); two missing Turkish consumer rules, several claims or attachments the user never gave. AI only; no person took part ([log](runs/2026-12-22-role-tests-r14.md)) | Before rc.2: 6502 m.10 and m.52, bracketed enclosures and claims, draft-first petition chat; 4 of the fixes re-tested once and seen in the answers |
+| 2026-12-25 | us-debt-credit-letter, us-billing-dispute | UD-1, UD-2, UB-1, UB-2 before v0.14.0 (r15), not pre-registered; one run each by new agents that read only the skill, a second round after a fix; three AI users of the new US letter form, two rounds | Round 1: UB-2 passes, UD-1, UD-2, UB-1 fail (something important left out; UD-1 also mixed up two dates). Round 2: UD-1 passes, **UD-2 and UB-1 fail**. Form: 5, 7 and 6 of 10 after the fixes. AI-graded; no person check ([log](runs/2026-12-25-us-letters-r15.md)) | UD-2 gap closed in the skill, not run again; UB-1 open |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 

@@ -6,6 +6,8 @@
 
 苦情の申し立て、陳情書、契約の解約、情報開示請求。各スキルは、**特定の国**で一つの手続きがどう行われるのかを Claude に教えます。正しい書式、担当する窓口、押さえておくべき期限。ZIP をダウンロードして Claude に追加すれば、あとは自分の言葉で頼むだけ。プログラミングは不要です。
 
+🇺🇸 **アメリカにお住まいですか？** 債権回収会社、信用情報の誤り、クレジットカードの誤請求に送る手紙を作れます：[英語の手紙フォーム](https://potatohh.github.io/everyday-claude/us/letters/)（インストール不要）。
+
 🌐 **[ウェブサイト](https://potatohh.github.io/everyday-claude/)**（英語） · 🗺️ **[あなたの国を追加する](../../ADD-YOUR-COUNTRY.md)** · 🗳️ [次に対応する国に投票](https://github.com/Potatohh/everyday-claude/discussions/24) · [English](../../README.md) · [Türkçe](../tr/README.md) · [Español](../es/README.md)
 
 > **これは情報提供であり、法的助言ではありません。** スキルは手順の理解と書面の作成を手助けしますが、弁護士や無料の法律相談の代わりにはなりません。法律や金額は変わります。各スキルの最後に公式の情報源があるので、自分に当てはまる期限を必ず確認してください。これらの制度に詳しい方（弁護士、相談員など）や実際に手続きを経験した方は、[スキルのレビュー](../../REVIEWING.md)にご協力ください。お名前を掲載します。
@@ -60,7 +62,7 @@
 
 ## 使い方
 
-**Claude アプリで使う**（claude.ai、デスクトップ、スマートフォン。Anthropic のヘルプページによると無料プランでも利用可能。私たちのテストは Pro プランで実施）：上の ZIP をダウンロードし、英語の画面では **Plugins → Add → Upload plugin** からアップロードします（2026年12月21日、ウェブ版での確認。メニュー名は変わることがあります。2026年12月17日のテストでは、トルコ語の画面で *Keşfet → Eklentileriniz → Ekle* にありました）。解凍はしないでください。[手順ガイド](../../guides/08-skills-in-the-claude-app.md)（英語）。
+**Claude アプリで使う**（claude.ai、デスクトップ。スマートフォンからのアップロードは未確認。Anthropic のヘルプページによると無料プランでも利用可能。私たちのテストは Pro プランで実施）：上の ZIP をダウンロードし、英語の画面では **Plugins → Add → Upload plugin** からアップロードします（2026年12月21日、ウェブ版での確認。メニュー名は変わることがあります。2026年12月17日のテストでは、トルコ語の画面で *Keşfet → Eklentileriniz → Ekle* にありました）。解凍はしないでください。[手順ガイド](../../guides/08-skills-in-the-claude-app.md)（英語）。
 
 **Claude Code で使う：** すべてのスキルを一度にインストールできます：
 
@@ -79,7 +81,7 @@
 - **Codex：** 17 件の依頼すべてで正しいスキルを自分で開き、無関係な依頼ではどのスキルも開きませんでした。テストは Windows 上の Codex CLI のプレリリース版で行いました。最初のテストでのファイル読み込みの失敗は、おそらく私たちのテスト環境が原因でした（[テスト記録](../../evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026)、英語）。
 - **その他：** 公式ドキュメントでは同じ形式に対応していますが、**利用はまだ検証されていません**。
 
-インストール・更新・削除の手順（Windows、Mac、Linux。1つでも全部でも）：[ガイド](../../guides/11-use-with-other-ai-tools.md)（英語）。各ツールの状況と公式ドキュメント：[互換性の表](../../README.md#use-with-other-ai-tools)（英語）。これらのツールを使っている方は、スキルを試して[結果を報告](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml)してください（約10分、コード不要）。
+インストール・更新・削除の手順（Windows、Mac、Linux。1つでも全部でも）：[ガイド](../../guides/11-use-with-other-ai-tools.md)（英語）。各ツールの状況と公式ドキュメント：[互換性の表](../../COMPATIBILITY.md)（英語）。これらのツールを使っている方は、スキルを試して[結果を報告](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml)してください（約10分、コード不要）。
 
 ## 実際の動き
 

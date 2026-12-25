@@ -43,6 +43,32 @@ test("what the user typed appears word for word, and each letter asks for the ri
     "charged more than once", "§ 1666", "1026.13"]) assert.ok(card.includes(s), "card: " + s);
 });
 
+test("every choice puts its own fixed sentence in the letter, and each bureau has its own address", () => {
+  const debt = { unknown: "I dispute this debt. I do not recognize it.", notmine: "I dispute this debt. I do not owe it.", amount: "I dispute the amount of this debt." };
+  const card = { notme: "I did not make or authorize this charge.", twice: "I was charged more than once for the same purchase.", wrong: "The amount charged is wrong.",
+    cancelled: "I cancelled with this seller before this charge, and I did not authorize it.", missing: "The goods or services I paid for were not delivered.",
+    refund: "A refund or credit the seller issued is not on my statement.", other: core.PLACEHOLDERS.wrong };
+  const fix = { remove: "Please remove this item from my file.", correct: "Please correct this item.", notmine: "This account is not mine. Please remove it from my file." };
+  assert.deepEqual([core.REASONS.debt, core.REASONS.card, core.FIXES].map((x) => Object.keys(x).sort()), [debt, card, fix].map((x) => Object.keys(x).sort()));
+  for (const k in debt) assert.ok(out({ type: "debt", reason: k }).includes("\n" + debt[k] + "\n"), k);
+  for (const k in card) assert.ok(out({ type: "card", reason: k }).includes("\n" + card[k] + "\n"), k);
+  for (const k in fix) assert.ok(out({ type: "credit", items: [{ company: "x", fix: k }] }).includes("\n" + fix[k] + "\n"), k);
+  assert.match(out({ reason: "amount" }), /this debt, or at least the part I dispute, until you send me verification/);
+  assert.match(out({ reason: "unknown" }), /Please stop collecting this debt until you send me verification of it, as 15 U\.S\.C\. § 1692g\(b\) requires for a written dispute made within the validation period\./);
+  assert.deepEqual(core.BUREAUS, { Equifax: "Equifax Information Services LLC\nP.O. Box 740256\nAtlanta, GA 30374-0256", Experian: "Experian\nP.O. Box 4500\nAllen, TX 75013",
+    TransUnion: "TransUnion Consumer Solutions\nP.O. Box 2000\nChester, PA 19016-2000" });
+  assert.ok(out({ type: "credit", to: "Experian", toAddress: "P.O. Box 1\nAllen, TX" }).includes("\nExperian\nP.O. Box 1\n"), "a changed address keeps the bureau's name");
+  assert.ok(out({ type: "card", chargeDate: "May 2" }).includes("Date of the charge: May 2"));
+  assert.ok(!out({ type: "credit", items: [{ company: "x", fix: "notmine" }] }).includes(core.PLACEHOLDERS.wrong));
+});
+
+test("a letter without its main choice can't be approved", () => {
+  const missing = (x) => core.missing(core.normalize(x));
+  for (const x of [{ type: "debt" }, { type: "card" }, { type: "credit" }, { type: "card", reason: "other" }, { type: "credit", items: [{ company: "x", wrong: "y" }] },
+    { type: "credit", items: [{ wrong: "y", fix: "remove" }] }, { type: "credit", items: [{ company: "x", fix: "remove" }] }]) assert.notEqual(missing(x), "", JSON.stringify(x));
+  for (const x of [DEBT, CREDIT, CARD, { type: "card", reason: "other", details: ["y"] }, { type: "credit", items: [{ company: "x", fix: "notmine" }] }]) assert.equal(missing(x), "");
+});
+
 test("nothing is invented: an empty letter has blanks, and no digit except the law and list numbers", () => {
   for (const type of ["debt", "credit", "card"]) {
     const text = out({ type });
@@ -72,22 +98,36 @@ test("unknown fields and wrong types are refused", () => {
 
 test("stop notes: court papers, debit cards, identity theft; ordinary words don't trigger them", () => {
   const stop = (x) => core.stop(core.normalize(x));
-  for (const t of ["I got a summons", "They sued me", "court date is Friday", "they garnished my wages"]) assert.equal(stop({ type: "debt", details: [t] }), "court", t);
-  for (const t of ["my debit card", "sent by Zelle", "from my checking account"]) assert.equal(stop({ type: "card", details: [t] }), "debit", t);
+  const each = (type, want, list) => { for (const t of list) assert.equal(stop({ type, details: [t] }), want, t); };
+  each("debt", "court", ["I got a summons", "I got a subpoena", "There is a lawsuit", "They sued me", "court date is Friday", "they garnished my wages", "they might take me to court",
+    "I got papers from the court", "I got served papers", "I was served with papers", "They threatened to sue me", "They said legal action", "A judgment was entered against me",
+    "My bank account was levied", "Small claims notice"]);
+  each("card", "debit", ["my debit card", "sent by Zelle", "sent by Venmo", "from my checking account", "Money was taken from my account"]);
+  each("card", "", ["It was charged to my card, not debit", "I used my credit card, not a debit card", "I pay my card from my checking account"]);
+  each("debt", "theft", ["This is identity theft", "It is a stolen identity", "I am a victim of ID theft", "My identity was stolen", "Someone opened a loan in my name", "Somebody opened this account under my name", "Somebody used my name"]);
+  each("debt", "", ["This is not identity theft, just a mistake", "I owe nothing", "This is not my debt", "I never said I will pay", "I will send copies", "I paid this in full in May"]);
+  each("debt", "pay", ["I owe some of it", "I'll pay next month", "I’ll pay", "I can send $50 a month", "I will send a payment", "I want to settle", "I admit the debt", "I am willing to pay $50", "I could do $50 monthly", "I can maybe do $50 a month", "I am offering $50", "I would like to pay $50"]);
+  assert.equal(stop({ type: "debt", details: ["They mention legal action. I can pay $50 a month."] }), "court pay", "both notes show");
+  assert.equal(core.warnings(core.normalize({ type: "debt", details: ["They mention legal action. I can pay $50 a month."] })).length, 2);
+  each("card", "", ["The money was taken from my credit card"]);
   assert.equal(stop({ type: "credit", items: [{ wrong: "Someone opened it in my name" }] }), "theft");
-  assert.equal(stop({ type: "debt", details: ["This is identity theft"] }), "theft");
   for (const x of [DEBT, CREDIT, CARD, { type: "debt", details: ["I paid this in 2024 at the store on Court Street."] }]) assert.equal(stop(x), "");
 });
 
 test("warnings: private numbers, words that admit the debt, quality complaints", () => {
-  assert.match(warn({ details: ["My SSN is 123-45-6789"] }), /Social Security/);
+  for (const t of ["123-45-6789", "123 45 6789", "123.45.6789", "SSN 123456789"]) assert.match(warn({ details: [t] }), /Social Security/, t);
+  assert.equal(warn({ ref: "123456789" }), "", "a reference number isn't a Social Security number");
+  assert.equal(warn({ ref: "1234567890123" }), "", "a long reference number isn't a card number");
+  assert.match(warn({ details: ["My student loan"] }), /own rules/);
+  assert.match(warn({ type: "card", reason: "cancelled" }), /date you cancelled/);
   assert.match(warn({ type: "card", details: ["card 4111 1111 1111 1111"] }), /full card number/);
-  assert.match(warn({ type: "card", last4: "41111" }), /last 4 digits/);
-  assert.match(warn({ type: "credit", items: [{ company: "x", last4: "123456" }] }), /last 4 digits/);
-  for (const t of ["I owe some of it", "I'll pay next month", "I’ll pay"]) assert.match(warn({ details: [t] }), /agree that you owe/, t);
+  assert.match(out({ type: "card", last4: "4111 1111 1111 1234" }), /\(ends in 1234\)/);
+  assert.match(out({ type: "credit", items: [{ company: "x", last4: "99123456" }] }), /ending in 3456\n/);
+  assert.match(warn({ details: ["I owe some of it"] }), /agree that you owe/);
   assert.match(warn({ type: "card", details: ["The lamp arrived broken"] }), /not a billing error/);
   assert.match(warn({ type: "credit", items: [{ company: "x", fix: "correct" }] }), /corrected item should show/);
-  for (const x of [DEBT, CREDIT, CARD]) assert.equal(warn(x), "");
+  assert.match(warn(DEBT), /^You named a document but didn't tick/);
+  for (const x of [{ ...DEBT, enclosures: [] }, CREDIT, CARD]) assert.equal(warn(x), "");
 });
 
 test("odd text stays text: HTML, hidden direction marks, very long input", () => {
@@ -178,7 +218,28 @@ test("real browser: preview equals the program, approval, stop tick, switching l
           assert.deepEqual(await state(), [false, true, true], "a change cancels the approval");
         }
       }
+      // Without its main choice the letter can't be approved, and the user hears why.
+      await load(FORM);
+      await click("ok");
+      assert.deepEqual(await state(), [false, true, true]);
+      assert.match(await b.evaluate("document.getElementById('status').textContent"), /Choose what is wrong/);
+      // [Brackets] the user typed are printed; only the form's own blanks become empty lines.
+      await b.evaluate(fill + "(" + JSON.stringify({ ...DEBT, details: ["I paid [$500] in May"] }) + ")");
+      assert.deepEqual(await b.evaluate("Array.from(document.querySelectorAll('#preview .blank')).map((n) => n.textContent)"), [core.PLACEHOLDERS.signature]);
+      // Removing a row keeps the keyboard user in place.
+      await b.evaluate("document.querySelector('#details .row-head button').click()");
+      assert.equal(await b.evaluate("document.activeElement.id"), "detail-add");
+      // A letter that needs two pages never has a page with only the signature.
+      for (const n of [5, 6, 7, 8, 9]) {
+        await load(FORM);
+        await b.evaluate(fill + "(" + JSON.stringify({ ...CREDIT, items: Array(n).fill(CREDIT.items[1]) }) + ")");
+        await b.send("Emulation.setEmulatedMedia", { media: "print" });
+        assert.equal(await b.evaluate("Array.from(document.querySelectorAll('#preview .end')).every((x) => getComputedStyle(x).breakBefore === 'avoid')"), true);
+        await b.send("Emulation.setEmulatedMedia", { media: "" });
+      }
       // A stop note needs its own tick.
+      await load(FORM);
+      await b.evaluate(fill + "(" + JSON.stringify(CARD) + ")");
       await b.evaluate("(() => { const n = document.querySelector('#details textarea'); n.value = 'It was my debit card'; n.dispatchEvent(new Event('input', { bubbles: true })); })()");
       await click("ok");
       assert.deepEqual(await state(), [false, true, true]);

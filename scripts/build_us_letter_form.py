@@ -37,11 +37,11 @@ WEB_EDITS = [
      f'<meta property="og:url" content="{SITE}us/letters/">\n'),
     ("<header>\n  <h1>US dispute letter form</h1>",
      f'<header>\n  <p><a href="../../" {NEW_TAB}>Everyday Claude</a></p>\n  <h1>US dispute letter form <small>(new)</small></h1>'),
-    ("<p><strong>This page doesn't use the internet.</strong> What you type isn't sent or saved, and is gone when you close the page. Text you copy stays on your clipboard and a PDF you save stays on your device.</p>",
+    ("<p><strong>This page doesn't use the internet.</strong> What you type isn't sent or saved, and is gone when you close the page. Text you copy or save as a PDF stays on your device, unless your device syncs it.</p>",
      "<p><strong>What you type isn't sent or saved.</strong> It's gone when you close the page. This isn't a government site, and it doesn't mail the letter for you.</p>"),
-    ("<p>everyday-claude · MIT license. No lawyer has reviewed this form.</p>",
-     "<p>Everyday Claude is an independent community project, not affiliated with Anthropic or any government office. No AI runs while you fill in this form. "
-     "Text you copy stays on your clipboard, and a PDF you save stays on your device. GitHub hosts this page and logs visitors' IP addresses.</p>\n"
+    ("<p>everyday-claude · MIT license. An independent project, not affiliated with Anthropic or any government office. An AI assistant helped write this form; no lawyer has reviewed it. Official copy: potatohh.github.io/everyday-claude/us/letters</p>",
+     "<p>Everyday Claude is an independent community project, not affiliated with Anthropic or any government office. An AI assistant helped write this form; no AI runs while you fill it in, and no lawyer has reviewed it. "
+     "Text you copy or save as a PDF stays on your device, unless your device syncs it. GitHub hosts this page and logs visitors' IP addresses.</p>\n"
      f'  <p><a href="{REPO}/issues/new?template=fix-or-correction.yml" {NEW_TAB}>Report a mistake</a> (public, needs a free GitHub account; never post real details) · '
      f'<a href="{REPO}/tree/main/scripts/us_letter_form" {NEW_TAB}>Source code</a> · <a href="{REPO}/blob/main/LICENSE" {NEW_TAB}>MIT license</a></p>'),
 ]

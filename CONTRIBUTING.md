@@ -50,6 +50,10 @@ Translate the meaning, not word for word. Keep commands and file names unchanged
 
 **What we check before merging a translation:** a native speaker could have written it; links, warnings and the "not legal advice" note are kept; nothing is added or left out. We may ask a second speaker or back-translate a few paragraphs to check. Raw machine translation (pasted from a translation tool or AI without a native speaker's careful edit) is closed after one round of feedback, because people rely on these pages for real paperwork.
 
+## Changing a letter form
+
+The forms are built from source files, so edit only the source: `scripts/us_letter_form/` for the US form, `scripts/petition_form/` and `skills/turkey-official-petition/scripts/petition.js` for the Turkish one. If you work in the browser and can't run the build script, open the pull request anyway: the automatic check will say a copy is out of date, and a maintainer rebuilds it. The US form takes its style from the Turkish form, so a style change needs both build scripts. For a legal sentence, link the official source.
+
 ## Adding a skill
 
 **Country skill?** Follow [ADD-YOUR-COUNTRY.md](ADD-YOUR-COUNTRY.md) and start from the [country template](templates/country-skill/SKILL.md). You don't need to edit `plugin.json` or the README: we do that when we merge.

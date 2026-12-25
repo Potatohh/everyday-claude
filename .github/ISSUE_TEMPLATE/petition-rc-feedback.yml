@@ -1,6 +1,6 @@
 name: "Dilekçe formu ve skill'i: geri bildirim (petition feedback)"
 description: Dilekçe skill'ini, sitedeki formu ya da çevrimdışı formu uydurma bilgilerle denediniz. Ne olduğunu anlatın (yaklaşık 5 dakika).
-title: "Petition RC test: [sohbet/form], [sonuç]"
+title: "Petition test: [sohbet/form], [sonuç]"
 body:
   - type: markdown
     attributes:

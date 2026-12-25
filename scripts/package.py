@@ -23,6 +23,7 @@ compare: for each ZIP, checks the file list against the skill folder at
          <ref>, then each file twice: raw bytes (identical?) and text with
          line endings normalised (same words?). A ZIP that differs only in
          CRLF/LF is reported as "text equal, bytes differ", not as equal.
+         Files in STANDALONE must be there and byte-identical.
 verify:  checks every ZIP (and STANDALONE file) in a folder against the
          SHA256SUMS.txt in it
          (listed but missing, changed, not listed, or listed twice).
@@ -210,6 +211,13 @@ def compare(ref, zips_dir):
         print(f"{zpath.name}: {'; '.join(verdicts)}"
               + (f"; extra files {extra}" if extra else "")
               + (f"; missing files {missing}" if missing else ""))
+    for name, path in sorted(STANDALONE.items()):
+        if not git("ls-tree", "--name-only", ref, "--", path).strip():
+            continue
+        copy = Path(zips_dir) / name
+        same = copy.is_file() and copy.read_bytes() == git("show", f"{ref}:{path}", binary=True)
+        print(f"{name}: {'bytes identical' if same else 'MISSING OR DIFFERENT'}")
+        problems += not same
     print(f"\n{len(zips)} ZIPs compared with {ref}: "
           + ", ".join(f"{n} {k}" for k, n in counts.items())
           + f"; {problems} problem(s).")

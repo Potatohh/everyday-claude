@@ -28,6 +28,7 @@
       notme: ["I didn't make or allow this charge", "I did not make or authorize this charge."],
       twice: ["I was charged twice", "I was charged more than once for the same purchase."],
       wrong: ["The amount is wrong", "The amount charged is wrong."],
+      cancelled: ["I cancelled, but they kept charging me", "I cancelled with this seller before this charge, and I did not authorize it."],
       missing: ["I paid but never got it", "The goods or services I paid for were not delivered."],
       refund: ["The seller gave a refund, but it isn't on my statement", "A refund or credit the seller issued is not on my statement."],
       other: ["Something else (explain below)", ""]
@@ -35,6 +36,7 @@
   };
   var FIXES = {
     remove: ["Remove it", "Please remove this item from my file."],
+    notmine: ["Remove it: it isn't mine", "This account is not mine. Please remove it from my file."],
     correct: ["Correct it (say how)", "Please correct this item."]
   };
   var BUREAUS = {
@@ -47,7 +49,7 @@
     name: "[Your name]",
     address: "[Your mailing address]",
     date: "[Date]",
-    to: { debt: "[Collection agency name]", credit: "[Credit bureau]", card: "[Card issuer name]" },
+    to: { debt: "[Collection company name]", credit: "[Credit bureau]", card: "[Card company name]" },
     toAddress: { debt: "[Address on their letter]", credit: "[Bureau's dispute address]", card: "[Address for billing inquiries on your statement]" },
     ref: "[Reference number on their letter]",
     reason: "[Choose what is wrong]",
@@ -70,6 +72,11 @@
   var INVISIBLE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
   function clean(value) {
     return String(value).normalize("NFC").replace(/\r\n?/g, "\n").replace(INVISIBLE, "").replace(/[ \t]+$/gm, "").trim();
+  }
+  /* A full number typed by mistake is cut to its last four digits, so it can't be printed. */
+  function lastFour(value) {
+    var digits = value.replace(/\D/g, "");
+    return digits.length > 4 ? digits.slice(-4) : value;
   }
   function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
   function text(obj, key, where) {
@@ -111,6 +118,7 @@
       d[k] = text(input, k, "");
       if (i >= 5 && OWN[type].indexOf(k) === -1) d[k] = ""; // the first five are in every letter
     });
+    d.last4 = lastFour(d.last4);
     if (d.reason && !has(REASONS[type], d.reason)) throw new InputError("Unknown reason: " + d.reason);
     d.details = list(input, "details").map(function (x, i) {
       if (typeof x !== "string") throw new InputError("details[" + i + "] must be text");
@@ -120,7 +128,8 @@
     d.items = type !== "credit" ? [] : objects(input, "items", ["company", "last4", "wrong", "fix", "should"]).map(function (p) {
       var o = {};
       ["company", "last4", "wrong", "fix", "should"].forEach(function (k) { o[k] = text(p[0], k, p[1]); });
-      if (o.fix && !has(FIXES, o.fix)) throw new InputError(p[1] + "fix must be remove or correct");
+      if (o.fix && !has(FIXES, o.fix)) throw new InputError(p[1] + "fix must be one of: " + Object.keys(FIXES).join(", "));
+      o.last4 = lastFour(o.last4);
       if (o.fix !== "correct") o.should = "";
       return o;
     }).filter(function (o) { return o.company || o.last4 || o.wrong || o.fix; });
@@ -142,8 +151,8 @@
     add(d.name || P.name);
     para(d.address || P.address);
     para(d.date || P.date);
-    // A bureau's address already starts with its name.
-    if (d.type !== "credit" || !d.toAddress) add(d.to || P.to[d.type]);
+    // A bureau's address usually starts with its name already.
+    if (d.type !== "credit" || !d.toAddress || (d.to && d.toAddress.indexOf(d.to) !== 0)) add(d.to || P.to[d.type]);
     para(d.toAddress || P.toAddress[d.type]);
 
     if (d.type === "debt") {
@@ -155,7 +164,7 @@
       para(d.theirDate ? "I am writing about your letter dated " + d.theirDate + "." : "I am writing about the debt you contacted me about.");
       para(d.reason ? REASONS.debt[d.reason][1] : P.reason);
       d.details.forEach(para);
-      para("Please stop collecting this debt until you send me verification of it, as 15 U.S.C. § 1692g(b) requires for a written dispute made within the validation period.");
+      para("Please stop collecting this debt" + (d.reason === "amount" ? ", or at least the part I dispute," : "") + " until you send me verification of it, as 15 U.S.C. § 1692g(b) requires for a written dispute made within the validation period.");
       add("Please also send me:");
       add("1. The name and address of the original creditor, if different from the current creditor.");
       para("2. An itemization of the amount, including any interest, fees, payments and credits.");
@@ -173,10 +182,11 @@
       var items = d.items.length ? d.items : [{ company: "", last4: "", wrong: "", fix: "", should: "" }];
       items.forEach(function (o, i) {
         add((i + 1) + ". " + (o.company || P.company) + (o.last4 ? ", account ending in " + o.last4 : ""), "bold");
-        add("What is wrong: " + (o.wrong || P.wrong));
-        para(o.fix ? FIXES[o.fix][1] + (o.should ? " It should say: " + o.should : "") : P.fix);
+        if (o.wrong || o.fix !== "notmine") add("What is wrong: " + (o.wrong || P.wrong), "keep");
+        add(o.fix ? FIXES[o.fix][1] + (o.should ? " It should say: " + o.should : "") : P.fix, "keep");
+        gap();
       });
-      para("Please investigate, correct or delete what is inaccurate, incomplete or cannot be verified, and send me the results in writing, as 15 U.S.C. § 1681i requires.");
+      para("Please investigate these items. Correct or delete anything that is inaccurate, incomplete or cannot be verified, and send me the results in writing, as 15 U.S.C. § 1681i requires.");
     } else {
       add("Re: Billing error notice", "bold");
       add("Account number: " + P.account + (d.last4 ? " (ends in " + d.last4 + ")" : ""));
@@ -194,9 +204,9 @@
     }
 
     var enc = d.enclosures.filter(function (x) { return x.attach; });
-    para("Sincerely,");
-    para(P.signature);
-    add(d.name || P.name);
+    // "end" lines stay on the same printed page as the last paragraph: no page with only a signature.
+    out[out.length - 1].a = "end";
+    ["Sincerely,", "", P.signature, "", d.name || P.name].forEach(function (t) { add(t, "end"); });
     if (enc.length) {
       gap();
       add("Enclosures (copies):");
@@ -213,43 +223,69 @@
       d.items.map(function (o) { return [o.company, o.last4, o.wrong, o.should].join(" "); }), d.enclosures.map(function (o) { return o.name; })).join("\n");
   }
 
+  /* Choices the letter makes no sense without. On paper they would only be an empty line. */
+  function missing(d) {
+    if (d.type === "credit") {
+      if (!d.items.length) return "Describe at least one mistake first.";
+      return d.items.every(function (o) { return o.company && o.fix && (o.wrong || o.fix === "notmine"); }) ? "" :
+        "For every mistake, fill in the company, what is wrong and what the bureau should do.";
+    }
+    if (!d.reason) return "Choose what is wrong first.";
+    return d.reason === "other" && !d.details.length ? "Say what is wrong, in part 4." : "";
+  }
+
   /* Situations where this letter is the wrong first step. The form asks for an extra tick. */
   var STOPS = {
-    court: "Stop: did you get court papers? A letter to the collector does not answer a lawsuit. You must answer the court by the date on the papers, or you can lose automatically. Call the court clerk (find the number yourself, not on the letter) and legal aid today: lawhelp.org.",
+    court: "Stop: did you get court papers? A letter to the collector does not answer a lawsuit. You must answer the court by the date on the papers, or you can lose automatically. Call the court clerk (find the number yourself, not on the letter) and legal aid today: lawhelp.org. If it is only a threat and no papers came, you can go on.",
     debit: "Stop: is this a debit card or bank account? This letter is for credit cards. Call your bank now, at the number on your card: the longer you wait, the more you can lose. Then confirm it in writing.",
-    theft: "Stop: did someone use your identity? Start at IdentityTheft.gov, the federal site. It is free, and its report gives you stronger rights than this letter alone."
+    theft: "Stop: did someone use your identity? Start at IdentityTheft.gov, the federal site. It is free, and its report gives you stronger rights than this letter alone.",
+    pay: "Stop: your own words may read as if you agree that you owe the debt or promise to pay. In some states that can restart the time they have to sue you over an old debt. Take those words out unless you mean them."
   };
+  var COURT = new RegExp("\\b(summons|subpoena|lawsuit|sued|suing|sue (me|us)|file suit|filed (a )?suit|legal action|small claims|default judgment|judge?ment (was |is )?(against|entered)|" +
+    "garnish\\w*|levied|(got|was|were|been|being|am) served|served (me|with|papers)|to court|from (the |a )?court|court (papers|date|case|hearing|notice|order))\\b", "i");
+  var DEBIT = /\b(debit|checking account|bank account|zelle|venmo|cash ?app|wire transfer|money (was |is )?(taken|gone|stolen))\b/i;
+  var THEFT = new RegExp("\\b(id(entity)? (theft|thief|fraud)|stole my (identity|information)|stolen identity|identity (was |got )?stolen|(used?|using) my (name|identity|information|social|ssn)|" +
+    "opened (it |this |an |a )?((account|card|loan) )?(in|under|using|with) my name)\\b", "i");
+  var PAY = new RegExp("\\bI (do )?owe\\b(?! (them |you )?nothing)|\\bI([’']?ll| will| can| could| want to| promise to) (pay|settle|send ([^.\\n]{0,12} )?\\$|send [^.\\n]{0,12}(payment|money|something))|\\bI (promise|admit|paid part)\\b|\\bpayment plan\\b|" +
+    "\\b(willing|offer(ing)?|like|able|happy|ready) to (pay|settle)\\b|\\boffering \\$|\\$ ?[\\d,.]+ (((a|per|each|every) (week|month))|weekly|monthly)\\b", "i");
+  /* The names of all notes that apply, separated by a space, or "". */
   function stop(d) {
-    var t = typed(d);
-    if (d.type === "debt" && /\b(summons|lawsuit|sued|suing|court (papers|date|case|hearing)|garnish\w*|default judgment)\b/i.test(t)) return "court";
-    if (d.type === "card" && /\b(debit|checking account|bank account|zelle|venmo|cash ?app|wire transfer)\b/i.test(t)) return "debit";
-    if (/\b(identity (theft|thief)|stole my identity|stolen identity|opened (it |this |an account )?in my name)\b/i.test(t)) return "theft";
-    return "";
+    var t = typed(d), found = [];
+    if (d.type === "debt" && COURT.test(t)) found.push("court");
+    // "not a debit card" and "I pay this card from my bank account" are fine.
+    if (d.type === "card" && DEBIT.test(t.replace(/\b(not|isn[’']t) (a |my |from my )?(debit( card)?|(bank|checking) account)/gi, "")
+      .replace(/\bpa(y|id|ying) (my|the|this) ((credit )?card|bill|balance)[^.\n]*/gi, "").replace(/[^.\n]*\bcredit card\b[^.\n]*/gi, function (x) { return x.replace(/money (was |is )?(taken|gone|stolen)/gi, ""); }))) found.push("debit");
+    if (THEFT.test(t.replace(/\b(not|isn[’']t) (an? )?id(entity)? (theft|fraud)/gi, ""))) found.push("theft");
+    if (d.type === "debt" && PAY.test(d.details.join("\n").replace(/\b(never|didn[’']t|did not)\b[^.\n]*/gi, ""))) found.push("pay");
+    return found.join(" ");
+  }
+
+  /* Real card numbers pass this check digit; most reference and phone numbers don't. */
+  function cardNumber(s) {
+    var sum = 0;
+    s.replace(/\D/g, "").split("").reverse().forEach(function (c, i) { var n = +c * (i % 2 ? 2 : 1); sum += n > 9 ? n - 9 : n; });
+    return sum % 10 === 0;
   }
 
   function warnings(d) {
     var w = [], t = typed(d), s = stop(d);
-    if (s) w.push(STOPS[s]);
-    if (/\b\d{3}[- ]\d{2}[- ]\d{4}\b/.test(t)) w.push("That looks like a Social Security number. Delete it here. If the letter needs it, write it on the paper by hand.");
-    if (/\b\d(?:[ -]?\d){12,18}\b/.test(t)) w.push("That looks like a full card number. Delete it here and write it on the paper by hand.");
-    if ([d.last4].concat(d.items.map(function (o) { return o.last4; })).some(function (n) { return n.replace(/\D/g, "").length > 4; })) {
-      w.push("Type only the last 4 digits of the account number.");
-    }
+    if (s) s.split(" ").forEach(function (k) { w.push(STOPS[k]); });
+    if (/\b\d{3}[-. –]\d{2}[-. –]\d{4}\b/.test(t) || /\b(ssn|social( security)?)\b\D{0,20}\d{9}\b/i.test(t)) w.push("That looks like a Social Security number. Delete it here. If the letter needs it, write it on the paper by hand.");
+    if ((t.match(/\b\d(?:[ -]?\d){12,18}\b/g) || []).some(cardNumber)) w.push("That looks like a full card number. Delete it here and write it on the paper by hand.");
     if (d.type === "debt") {
-      if (/\b(I (do )?owe|I[’']?ll pay|I will pay|I can pay|I promise|payment plan|my debt)\b/i.test(d.details.join("\n"))) {
-        w.push("Your own words may read as if you agree that you owe the debt or promise to pay. In some states that can matter for an old debt. Take them out unless you mean it.");
-      }
       if (/\b(IRS|tax(es)? debt|back taxes|student loans?)\b/i.test(t)) w.push("Tax debts and federal student loans have their own rules. Check irs.gov or studentaid.gov before you send this letter.");
     }
+    if (d.type === "card" && d.reason === "cancelled" && !d.details.length) w.push("In part 4, add the date you cancelled and how. Enclose a copy of the proof if you have it.");
     if (d.type === "card" && /\b(broken|defective|(poor|bad) quality|damaged|not as described)\b/i.test(d.details.join("\n"))) {
       w.push("A complaint about the quality of something you accepted is usually not a billing error. Ask the seller for a refund in writing first; other rules may still let you hold the card company responsible.");
     }
+    if (d.enclosures.some(function (o) { return !o.attach; })) w.push("You named a document but didn't tick \"I will enclose a copy\", so the letter doesn't list it.");
     if (d.items.some(function (o) { return o.fix === "correct" && !o.should; })) w.push("Say what the corrected item should show.");
     return w;
   }
 
   var api = { TYPES: TYPES, REASONS: REASONS, FIXES: FIXES, BUREAUS: BUREAUS, PLACEHOLDERS: P, STOPS: STOPS, InputError: InputError,
-    normalize: normalize, lines: lines, render: render, warnings: warnings, stop: stop };
+    normalize: normalize, lines: lines, render: render, warnings: warnings, stop: stop, missing: missing };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.LetterCore = api;
 })(this);

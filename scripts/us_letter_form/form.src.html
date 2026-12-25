@@ -7,7 +7,29 @@
 <meta name="referrer" content="no-referrer">
 <title>US dispute letter form</title>
 <!-- everyday-claude · MIT.
-     Built by scripts/build_us_letter_form.py from scripts/us_letter_form/: edit those, not this file. -->
+     Built by scripts/build_us_letter_form.py from scripts/us_letter_form/: edit those, not this file.
+
+MIT License
+
+Copyright (c) 2026 everyday-claude contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
 <style>
 /*@@FORM_CSS@@*/
 #preview .bold { font-weight: 700; }
@@ -15,17 +37,18 @@ select { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); backgro
 select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 .next { margin-top: 1.25rem; }
 .next li { margin-bottom: .5rem; }
-@media print { @page { size: letter; margin: .75in 1in; } #preview { font-size: 11pt; line-height: 1.3; } #preview .l { min-height: 1.3em; } }
+@media print { @page { size: letter; margin: .75in 1in; } #preview { font-size: 11pt; line-height: 1.3; } #preview .l { min-height: 1.3em; break-inside: avoid; } #preview .keep, #preview .end { break-before: avoid; } }
 </style>
 </head>
 <body>
+<noscript><p class="note">This form needs JavaScript. Open it in a web browser such as Chrome, Safari, Firefox or Edge.</p></noscript>
 <a class="skip" href="#preview">Skip to the letter</a>
 <p id="print-note">This letter isn't approved yet. Read the preview, tick the box, then print.</p>
 <header>
   <h1>US dispute letter form</h1>
-  <p class="lead">Fill in the boxes and your letter appears as you type (on a phone, below the form). The letter contains only what you type or choose, plus standard sentences. Anything still missing shows as [a blank].</p>
+  <p class="lead">Fill in the boxes and your letter appears as you type (on a phone, below the form). The letter contains only what you type or choose, plus standard sentences. Write in English. Anything still missing shows as [a blank].</p>
   <div class="note">
-    <p><strong>This page doesn't use the internet.</strong> What you type isn't sent or saved, and is gone when you close the page. Text you copy stays on your clipboard and a PDF you save stays on your device.</p>
+    <p><strong>This page doesn't use the internet.</strong> What you type isn't sent or saved, and is gone when you close the page. Text you copy or save as a PDF stays on your device, unless your device syncs it.</p>
     <p><strong>Got court papers?</strong> Don't use this form for them. Answer the court by the date on the papers, or you can lose automatically. Free legal help: lawhelp.org.</p>
     <p>This is information, not legal advice. No lawyer has reviewed this form. It doesn't work out deadlines.</p>
   </div>
@@ -40,16 +63,19 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
     <label class="choice"><input type="radio" name="type" value="card"> <span>There is a wrong charge on my credit card</span></label>
     <div aria-live="polite">
       <div class="note" data-type="debt">
-        <p><strong>Look for the date on their notice.</strong> It says until when you can dispute. Mail your letter early enough to reach them by that date: they must then stop collecting until they send you verification (information that backs up the debt). After that date you can still send it, but they may not have to stop. This letter doesn't cancel the debt or stop a lawsuit.</p>
-        <p>This letter is for a <strong>collection company</strong>, not for the store, bank or hospital you first dealt with.</p>
+        <p><strong>Look for the date on their notice.</strong> It shows the last day you can dispute. Mail your letter early enough to reach them by that date: they must then stop collecting until they send you verification (information that backs up the debt). After that date you can still send it, but they may not have to stop. This letter doesn't cancel the debt or stop a lawsuit. If the notice has its own boxes to tick ("How do you want to respond?"), you can use those too.</p>
+        <p><strong>Only got a call, or not sure they're real?</strong> Don't pay, and don't give bank, card or Social Security numbers. Ask for the written notice first.</p>
+        <p><strong>Old debt?</strong> Don't pay or promise anything before you get advice: in some states that restarts the time they have to sue you.</p>
+        <p>This letter is for a <strong>collection company</strong>, not for the store, bank or hospital you first dealt with. A company that bought your debt may not have to stop, but you can still send it.</p>
       </div>
       <div class="note" data-type="credit" hidden>
         <p><strong>Send one letter to each bureau</strong> whose report has the mistake. Free reports: annualcreditreport.com. Only dispute things that are really wrong; correct information can stay.</p>
-        <p><strong>Accounts you never opened?</strong> Start at IdentityTheft.gov instead. It's free and gives you stronger rights.</p>
+        <p><strong>An account that isn't yours?</strong> If someone used your information, start at IdentityTheft.gov: it's free and gives you stronger rights. If another person's account was mixed into your report, use this letter. Not sure? Do both.</p>
+        <p><strong>A medical bill you already paid?</strong> The three bureaus have said they take these off reports, so ask them to remove it.</p>
       </div>
       <div class="note" data-type="card" hidden>
-        <p><strong>Your letter must reach the card company within 60 days</strong> after it sent the first statement with the wrong charge. Send it to the address for <strong>billing inquiries</strong>, not the one for payments.</p>
-        <p><strong>Debit card, or a card that was stolen?</strong> Call the bank now, at the number on your card. Debit cards have other, shorter time limits.</p>
+        <p><strong>Your letter must reach the card company within 60 days</strong> after it sent the first statement with the wrong charge. Send it to the address for <strong>billing inquiries</strong>, not the one for payments. More than one wrong charge? Write one letter for each: the 60 days count separately. Too late? You can still ask, but this law may not make them fix it.</p>
+        <p><strong>Does the card say "debit", or was a card lost or stolen?</strong> Call the bank now, at the number on your card. Debit cards have different rules: for a lost or stolen one, call within two business days.</p>
       </div>
     </div>
   </fieldset>
@@ -104,14 +130,15 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
     <label for="chargeDate">Date of the charge (optional)</label>
     <input type="text" id="chargeDate">
     <label for="amount-card">Amount you dispute</label>
-    <input type="text" id="amount-card">
+    <span class="hint" id="amount-card-h">One charge only. Make a second letter for the next one.</span>
+    <input type="text" id="amount-card" aria-describedby="amount-card-h">
     <label for="reason-card">What is wrong?</label>
     <select id="reason-card"><option value="">Choose one</option></select>
   </fieldset>
 
   <fieldset data-type="debt card">
     <legend>4. Anything to add? (optional)</legend>
-    <span class="hint" id="details-h">Short facts in your own words. Leave out anything you aren't sure about.</span>
+    <span class="hint" id="details-h">They will read this, so write only facts you are sure about: no worries, questions or offers to pay.</span>
     <div id="details"></div>
     <button type="button" class="add" id="detail-add">+ Add another fact</button>
     <div data-type="debt">
@@ -149,7 +176,7 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
   </div></div>
   <div id="preview" translate="no" tabindex="0" role="document" aria-label="Your letter"></div>
   <div class="confirm">
-    <label class="choice" id="stop-wrap" hidden><input type="checkbox" id="stop-ok"> <span>I read the "Stop" note above, and this letter is still the one I need.</span></label>
+    <label class="choice" id="stop-wrap" hidden><input type="checkbox" id="stop-ok"> <span>I read every "Stop" note above, and this letter is still the one I need.</span></label>
     <label class="choice"><input type="checkbox" id="ok"> <span>I read the whole letter. Everything in it is true.</span></label>
   </div>
   <p class="status" id="status" role="status" aria-live="polite">Read the letter and tick the box to copy or print it.</p>
@@ -158,28 +185,29 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
     <button type="button" class="primary" id="copy" disabled>Copy the text</button>
     <button type="button" class="danger" id="clear">Clear the form</button>
   </div>
+  <p class="hint">Print does nothing? Open this page in Chrome or Safari instead of inside another app.</p>
   <div class="next">
     <h2>After you print it</h2>
     <ol>
-      <li>Fill in the blanks by hand and sign it. Make a copy or take a photo of every page.</li>
-      <li>Mail it at a post office by <strong>certified mail with a return receipt</strong>. That proves when they got it.</li>
-      <li data-type="debt">Keep every letter they send. If court papers ever arrive, answer the court by the date on them.</li>
+      <li>Fill in the blanks by hand and sign it. Make a copy or take a photo of every page. No printer? Copy the text and print it at a library or copy shop, or write it out by hand.</li>
+      <li>Mail it at a post office by <strong>certified mail with a return receipt</strong>. That proves when they got it. An email may not protect your rights, unless the company says it accepts disputes that way.</li>
+      <li data-type="debt">Keep every letter they send. If court papers ever arrive, answer the court by the date on them. For a medical bill, also ask the hospital for its financial assistance application.</li>
       <li data-type="credit" hidden>The bureau usually has 30 days from the day it gets your letter, sometimes 45, and must send you the result. You can send the company that reported the mistake a letter too.</li>
-      <li data-type="card" hidden>Keep paying the rest of your bill. You can hold back the amount you dispute while they investigate. They must answer within 30 days and finish within two billing cycles (90 days at most).</li>
-      <li>Not solved? You can complain to the Consumer Financial Protection Bureau: consumerfinance.gov/complaint.<span data-type="credit" hidden> For credit reports it first wants you to dispute with the bureau and wait for the answer, or 45 days.</span></li>
+      <li data-type="card" hidden>Keep paying the rest of your bill. If they got your letter within the 60 days, you can hold back the amount you dispute while they investigate. They must write within 30 days to say they got your letter, unless they have already fixed it, and finish within two billing cycles (90 days at most).</li>
+      <li>Not solved? You can complain to the Consumer Financial Protection Bureau: consumerfinance.gov/complaint.<span data-type="credit" hidden> For a credit report mistake, dispute it with the bureau first. Then wait for the answer, or 45 days, before you complain.</span></li>
     </ol>
     <details><summary>Where these rules come from</summary>
       <p data-type="debt">Fair Debt Collection Practices Act, 15 U.S.C. §§ 1692c, 1692e(8) and 1692g; Regulation F, 12 CFR §§ 1006.6, 1006.14(h), 1006.34 and 1006.38. They cover personal, family and household debts.</p>
       <p data-type="credit" hidden>Fair Credit Reporting Act, 15 U.S.C. §§ 1681c-2, 1681i and 1681j.</p>
       <p data-type="card" hidden>Fair Credit Billing Act, 15 U.S.C. §§ 1666 and 1666a; Regulation Z, 12 CFR § 1026.13.</p>
-      <p>These are federal rules, the same in every state. Your state may give you more rights. An AI assistant checked them against the official texts on @@CHECKED@@; no lawyer has.</p>
+      <p>These are federal rules, the same in every state. Your state may give you more rights. An AI assistant checked them against the official texts on @@CHECKED@@; no lawyer has. You can also use the official sample letters: search for "sample letters" at consumerfinance.gov.</p>
     </details>
   </div>
 </section>
 </main>
 
 <footer>
-  <p>everyday-claude · MIT license. No lawyer has reviewed this form.</p>
+  <p>everyday-claude · MIT license. An independent project, not affiliated with Anthropic or any government office. An AI assistant helped write this form; no lawyer has reviewed it. Official copy: potatohh.github.io/everyday-claude/us/letters</p>
 </footer>
 
 <script>
@@ -210,6 +238,7 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
   options($("bureau"), C.BUREAUS);
 
   var NAMES = { details: "Fact", items: "Mistake", enclosures: "Document" };
+  var ADD = { details: "detail-add", items: "item-add", enclosures: "enclosure-add" };
   function renumber(list) {
     each(list.children, function (r, i) {
       var name = NAMES[list.id] + " " + (i + 1);
@@ -219,11 +248,11 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
   }
   function row(listId) {
     var list = $(listId), id = listId + "-" + (++counter);
-    var r = el("div", { "class": "row" }), head = el("div", { "class": "row-head" });
+    var r = el("div", { "class": "row", role: "group", "aria-labelledby": id + "-title" }), head = el("div", { "class": "row-head" });
     var remove = el("button", { type: "button", "class": "small" }, "Remove");
-    remove.addEventListener("click", function () { r.remove(); renumber(list); changed(); });
+    remove.addEventListener("click", function () { r.remove(); renumber(list); changed(); $(ADD[listId]).focus(); });
     var single = listId !== "items";
-    head.appendChild(el(single ? "label" : "strong", single ? { "for": id, "class": "row-title" } : { "class": "row-title" }));
+    head.appendChild(el(single ? "label" : "strong", single ? { "for": id, id: id + "-title", "class": "row-title" } : { id: id + "-title", "class": "row-title" }));
     head.appendChild(remove);
     r.appendChild(head);
     var field = function (key, label, node) {
@@ -249,7 +278,7 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
       var fix = el("select", {});
       fix.appendChild(el("option", { value: "" }, "Choose one"));
       options(fix, C.FIXES);
-      field("fix", "What should they do?", fix);
+      field("fix", "What should the bureau do?", fix);
       field("should", "What should it say?", el("input", { type: "text" }));
     }
     list.appendChild(r);
@@ -292,10 +321,17 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
       card: "On your statement, look for \"billing inquiries\" or \"billing errors\". Not the payment address." }[type];
   }
 
+  // Only the form's own blanks count: [brackets] the user typed stay ordinary text and are printed.
+  var BLANKS = {};
+  Object.keys(C.PLACEHOLDERS).forEach(function (k) {
+    var p = C.PLACEHOLDERS[k];
+    (typeof p === "string" ? [p] : map(Object.keys(p), function (t) { return p[t]; })).forEach(function (x) { BLANKS[x] = true; });
+  });
   // Placeholders are highlighted; every piece is set with textContent, never as HTML.
   function fillLine(div, text) {
     var re = /\[[^\]\n]*\]/g, last = 0, m;
     while ((m = re.exec(text))) {
+      if (BLANKS[m[0]] !== true) continue;
       if (m.index > last) div.appendChild(document.createTextNode(text.slice(last, m.index)));
       div.appendChild(el("span", { "class": "ph blank" }, m[0]));
       last = m.index + m[0].length;
@@ -308,7 +344,7 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
     var e = EMPTY[d.type] || (EMPTY[d.type] = C.render(C.normalize({ type: d.type })));
     return C.render(d) === e && !d.enclosures.length;
   }
-  var shown = "";
+  var shown = "", lastStop = "";
   function refresh() {
     var raw = collect();
     applyType(raw.type);
@@ -331,7 +367,8 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
     $("warnings").hidden = !w.length;
     var stop = C.stop(current);
     $("stop-wrap").hidden = !stop;
-    if (!stop) $("stop-ok").checked = false;
+    if (stop !== lastStop) $("stop-ok").checked = false;
+    lastStop = stop;
   }
 
   function status(kind, text) { $("status").className = "status" + (kind ? " " + kind : ""); $("status").textContent = text; }
@@ -357,12 +394,15 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
 
   $("ok").addEventListener("change", function () {
     approved = false;
-    if (this.checked && C.stop(current) && !$("stop-ok").checked) {
+    if (this.checked && C.missing(current)) {
+      this.checked = false;
+      status("changed", C.missing(current));
+    } else if (this.checked && C.stop(current) && !$("stop-ok").checked) {
       this.checked = false;
       status("changed", "First read the \"Stop\" note above the letter. If this is still the right letter, tick the box under it.");
     } else if (this.checked) {
       approved = true;
-      status("ok", "You can print or copy it now." + (/\[[^\]\n]+\]/.test(C.render(current)) ? " Some blanks are still open: they print as empty lines to fill in by hand." : ""));
+      status("ok", "You can print or copy it now." + ($("preview").querySelector(".blank") ? " The [blanks] print as empty lines, so note what goes where. In copied text, replace them yourself." : ""));
     } else status("", "Read the letter and tick the box to copy or print it.");
     buttons();
   });
@@ -382,7 +422,7 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
   $("copy").addEventListener("click", function () {
     if (!approved) return;
     var text = C.render(current);
-    var done = function () { status("ok", "Copied. You can paste it into an email or a document."); };
+    var done = function () { status("ok", "Copied. Paste it into a document to print, then sign and mail it."); };
     var fail = function () {
       if (fallbackCopy(text)) done();
       else status("changed", "Copying didn't work. Select the text of the letter and copy it yourself.");

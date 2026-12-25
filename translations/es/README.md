@@ -4,6 +4,8 @@
 
 **Skills de Claude probadas para el papeleo de la vida real, país por país, y guías sencillas para quienes no programan.**
 
+🇺🇸 **¿Vives en Estados Unidos?** [Formulario de carta en inglés](https://potatohh.github.io/everyday-claude/us/letters/) para una deuda en cobranza, un error en tu informe de crédito o un cargo incorrecto en tu tarjeta de crédito. No hay que instalar nada.
+
 🌐 [Sitio web (en inglés)](https://potatohh.github.io/everyday-claude/) · 🗺️ [Tabla de países](../../README.md#countries) · ➕ [Añade tu país](../../ADD-YOUR-COUNTRY.md) · 🗳️ [Vota: ¿qué país sigue?](https://github.com/Potatohh/everyday-claude/discussions/24)
 
 > **Información, no asesoría legal.** Las skills te ayudan a entender los pasos y a escribir la carta; no sustituyen a un abogado ni a un servicio de asesoría gratuito. Las leyes y las cantidades cambian: cada skill enlaza sus fuentes oficiales, así que comprueba el plazo que se aplica a tu caso. ¿Trabajas con estas normas o has pasado por el trámite? [Revisa una skill](../../REVIEWING.md) y te damos el crédito con tu nombre.
@@ -96,7 +98,7 @@ Las skills son archivos de texto en el formato abierto [Agent Skills](https://ag
 - **Codex:** abrió sola la skill correcta en 17 de 17 peticiones y ninguna en la petición sin relación. La prueba se hizo con una versión preliminar del CLI de Codex en Windows. El fallo de lectura de la primera prueba venía muy probablemente de nuestra configuración de prueba ([registro](../../evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026), en inglés).
 - **Las demás:** según su documentación oficial leen el mismo formato, pero **su uso aún no está verificado**.
 
-Instalar, actualizar y quitar paso a paso (Windows, Mac, Linux; una skill o todas): [guía](../../guides/11-use-with-other-ai-tools.md) (en inglés). Estado de cada herramienta y enlaces a su documentación: [tabla de compatibilidad](../../README.md#use-with-other-ai-tools) (en inglés). ¿Usas alguna? Prueba una skill y [cuéntanos el resultado](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): unos 10 minutos, sin programar.
+Instalar, actualizar y quitar paso a paso (Windows, Mac, Linux; una skill o todas): [guía](../../guides/11-use-with-other-ai-tools.md) (en inglés). Estado de cada herramienta y enlaces a su documentación: [tabla de compatibilidad](../../COMPATIBILITY.md) (en inglés). ¿Usas alguna? Prueba una skill y [cuéntanos el resultado](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): unos 10 minutos, sin programar.
 
 ## Cómo contribuir
 

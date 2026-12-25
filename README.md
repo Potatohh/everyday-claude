@@ -4,7 +4,7 @@
 
 [![Validate](https://github.com/Potatohh/everyday-claude/actions/workflows/validate.yml/badge.svg)](https://github.com/Potatohh/everyday-claude/actions/workflows/validate.yml) [![Latest release](https://img.shields.io/github/v/release/Potatohh/everyday-claude)](https://github.com/Potatohh/everyday-claude/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Letters to a debt collector, a landlord, a public office or an insurer: the right format, the right address and the deadline that matters, **for the country you live in**. No coding.
+Letters to a debt collector, a landlord, a public office or an insurer, written the way it is done **in the country you live in**. No coding.
 
 ### Try it now: nothing to install
 
@@ -13,7 +13,7 @@ Letters to a debt collector, a landlord, a public office or an insurer: the righ
 
 <p align="center"><a href="https://potatohh.github.io/everyday-claude/us/letters/"><img src="docs/img/us-letter-form.png" width="760" alt="The US dispute letter form with a made-up example: boxes about a debt collector on the left, the finished letter on the right."></a></p>
 
-No account, no AI, and nothing you type is sent or saved. For everything else, add a skill to Claude and ask in your own words: [17 free skills](#countries).
+No account, no AI while you type, and nothing you type is sent or saved. For everything else, add a skill to Claude and ask in your own words: [17 free skills](#countries).
 
 > **Information, not legal advice.** Laws change, so check the deadline on your own papers. Each country skill lists its official sources; no local expert has reviewed them yet: [can you?](REVIEWING.md)
 
@@ -53,7 +53,7 @@ No account, no AI, and nothing you type is sent or saved. For everything else, a
 
 ## Countries
 
-A general answer often gets the office or the deadline wrong. Each country skill is drafted from official sources and tested before release. None has been reviewed by a local expert yet. **Do you work with these rules? [Review a skill](REVIEWING.md)** in about 30 minutes and get credited by name.
+A general answer can get the office or the deadline wrong. Each country skill is drafted from official sources and tested before release. None has been reviewed by a local expert yet. **Do you work with these rules? [Review a skill](REVIEWING.md)** in about 30 minutes and get credited by name.
 
 | Country | Skill | What it does |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ Two forms that write the letter while you fill in boxes. The letter contains wha
 | 🇺🇸 **US dispute letter** | A debt collector, a credit report mistake, or a wrong credit card charge. Federal rules, the same in every state | **[Open the form](https://potatohh.github.io/everyday-claude/us/letters/)** | [us-letter-form.html](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-letter-form.html) |
 | 🇹🇷 **Dilekçe** (Turkish petition) | A request, an objection or an information request to a public office in Türkiye | **[Formu aç](https://potatohh.github.io/everyday-claude/tr/dilekce/)** (in Turkish) | [dilekce-formu.html](https://github.com/Potatohh/everyday-claude/releases/latest/download/dilekce-formu.html) |
 
-An AI assistant checked the rules behind both against official texts. No lawyer has reviewed them, and neither works out your deadline: use the date on your papers. [Known limits](TESTING.md#known-limits-of-the-turkish-petition-skill-and-form) · [Try the Turkish form and tell us](evals/field-test-petition.md)
+An AI assistant wrote the fixed sentences and checked the rules against official texts. No lawyer has reviewed them, and neither works out your deadline: use the date on your papers. [Known limits](TESTING.md#known-limits-of-the-turkish-petition-skill-and-form) · [Try the Turkish form and tell us](evals/field-test-petition.md)
 
 ## Skills that work in every country
 
@@ -113,7 +113,7 @@ These handle everyday writing anywhere, and reply in whatever language you write
 
 Then just ask normally: *"My landlord won't return my deposit, help me write to him."* Claude notices the skill fits and follows it.
 
-**With one command** (needs Node.js; lists the skills and asks which to install, using the open-source [skills](https://github.com/vercel-labs/skills) tool, which isn't ours):
+**With one command** (needs Node.js; lists the skills and asks which to install, using the open-source [skills](https://github.com/vercel-labs/skills) tool, which isn't ours, installs the newest version from this page and [sends anonymous usage statistics](https://github.com/vercel-labs/skills) unless you set `DISABLE_TELEMETRY=1`):
 
 ```
 npx skills add Potatohh/everyday-claude
@@ -155,12 +155,12 @@ I spend my whole day talking to AI; even when I'm out doing errands, I'm asking 
 
 I built this for people who don't live with AI the way I do: people with a career and some years behind them, who ask Claude for help but have that nagging doubt, *"is this actually right?"* I want them to work without that doubt, and to know where to check what Claude tells them.
 
-I'm not a programmer; I run this project together with Claude Code. I don't trust anything that hasn't been tested, so every skill is tested before it's released.
+I'm not a programmer; I run this project together with Claude Code. I don't trust anything that hasn't been tested, so every skill gets at least one test before it's released, and the failures stay public.
 
 ## How we test the skills
 
 1. **Automatic checks** on every change: files, links, counts and both letter forms, opened in a real browser. They don't judge the answers.
-2. **Test requests graded by AI:** **75 written test cases covering all 17 skills** (26 of them have not been run with a model yet). Some runs fail, and the failures stay in the log. In one small test, "make my CV impressive" got 24 invented items in 3 answers without a skill and none in 3 with the fixed one. One model and one request: a direction, not a success rate.
+2. **Test requests graded by AI:** **75 written test cases covering all 17 skills** (24 of them have not been run with a model yet). Some runs fail, and the failures stay in the log. In one small test, "make my CV impressive" got 24 invented items in 3 answers without a skill and none in 3 with the fixed one (one of two re-check graders disputed one of those 3). One model and one request: a direction, not a success rate.
 3. **AI role-play:** an AI agent plays the person who needs the letter and says whether they would send it.
 4. **People:** no confirmed user report and no lawyer's review yet. [You can change that](REVIEWING.md).
 

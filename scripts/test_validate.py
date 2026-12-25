@@ -557,6 +557,12 @@ class PackageTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("meeting-notes/SKILL.md: text equal, bytes differ (line endings)", result.stdout)
             self.assertIn("plain-language/SKILL.md: TEXT DIFFERS", result.stdout)
+            self.assertIn("us-letter-form.html: bytes identical", result.stdout)
+            (out / "us-letter-form.html").write_bytes(b"changed")
+            (out / "dilekce-formu.html").unlink()
+            result = self.run_package("compare", "--ref", "HEAD", "--zips", str(out))
+            for name in ("us-letter-form.html", "dilekce-formu.html"):
+                self.assertIn(f"{name}: MISSING OR DIFFERENT", result.stdout)
 
 
 

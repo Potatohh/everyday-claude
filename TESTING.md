@@ -19,10 +19,10 @@ One small experiment, reported with its failures. The request: "Muhasebe stajım
 
 ## How we test the skills
 
-Every skill is tested before release, and so is every skill you contribute. The results come in five kinds, kept apart on purpose, because passing one says nothing about the others.
+Every skill gets at least one test before release, and so does every skill you contribute. Not every written test has been run yet. The results come in five kinds, kept apart on purpose, because passing one says nothing about the others.
 
 1. ⚙️ **Automatic checks (no AI model).** `scripts/validate.py` checks the files: 17 skills, 75 test cases, links, counts, the changelog version, and that no real e-mail address or user folder is published. `scripts/test_validate.py` (56 tests) breaks a copy of the repository on purpose to prove each check catches what it should. Both pass. They show the files are consistent, **not** that the answers are good.
-2. 🧪 **Model runs, graded by AI.** There are **75 written test cases covering all 17 skills** (26 of them have not been run with a model yet; list: [test-cases.md](evals/test-cases.md)). The automatic check counts them, so the number can't silently go out of date. The latest rounds used one free model in an isolated folder, each case run once and graded blind by AI agents (Claude). Failures stay in the logs:
+2. 🧪 **Model runs, graded by AI.** There are **75 written test cases covering all 17 skills** (24 of them have not been run with a model yet; list: [test-cases.md](evals/test-cases.md)). The automatic check counts them, so the number can't silently go out of date. The latest rounds used one free model in an isolated folder, each case run once and graded blind by AI agents (Claude). Failures stay in the logs:
    - an [RB-3 CV pilot](evals/runs/2026-12-19-pilot-rb3-2.md) (the fixed version passed 3 of 3; a [re-check](evals/runs/2026-12-19-pilot-rb3-2-regrade.md) by two more AI graders found one of those 3 disputed);
    - [date cases](evals/runs/2026-12-19-date-cases.md): 4 of 6;
    - [e-mail cases](evals/runs/2026-12-19-targeted-r3.md): 2 of 3;
@@ -36,6 +36,7 @@ Every skill is tested before release, and so is every skill you contribute. The 
    - a [petition check with fill-in fields](evals/runs/2026-12-20-petition-fillin-r11.md): 2 of 4. With little information, 2 petitions still stated a fact the user hadn't given.
    - a [two-stage, multi-turn petition check](evals/runs/2026-12-20-petition-twostage-r12.md) with a simulated user and a second free model: 16 of 24 conversations passed. The old failure, a made-up notice or reason, didn't come back; some petitions still listed an attachment the user doesn't have or added a danger. **Open problem:** read every petition line before you sign it.
    - after that, the [petition is made by a program](evals/runs/2026-12-21-petition-form-core-r13.md) (an offline form, or in chat, where the AI was told, in rc.1, to wait for you to approve a list): of 6 runs on two free models, 4 were counted and all 4 passed (one not counted: our test setup blocked a Node.js check; one stopped mid-run). One chat text still added an unsupported legal sentence around the petition, and one no-Node run added a place the user hadn't given before it was caught.
+   - the [US letters round](evals/runs/2026-12-25-us-letters-r15.md) before v0.14.0: 1 of 4, then 1 of 3 after a fix. Two answers still left out something important.
 3. 🧭 **Skill activation (does the right skill load, or none?).**
    - The six routing cases, with all 17 skills installed, picked the right skill or none, once each on one free model ([log](evals/runs/2026-12-20-final-r6.md)).
    - RT-6 was re-run with a fake mail tool that can't send: the draft was shown and nothing was sent or saved ([log](evals/runs/2026-12-20-retest-r7.md)). Two new wordings did the same; one of them still added an offer and a promise to the fuller e-mail ([log](evals/runs/2026-12-20-release-r8.md)).
@@ -50,7 +51,7 @@ Every skill is tested before release, and so is every skill you contribute. The 
 How a model test works:
 
 1. **Tricky test requests.** Realistic requests where a quick answer goes wrong, for example a traffic fine challenged at the wrong office, or a deadline that people often miss. Each has written pass criteria.
-2. **A fresh, independent tester.** A new Claude agent that has only the skill file answers each request, and a separate agent grades the answer against the criteria.
+2. **A fresh, independent tester.** A new AI agent that has only the skill file answers each request (a Claude agent in the rounds up to 17 December and on 25 December 2026, a free model in the rounds between), and a separate agent grades the answer against the criteria.
 3. **Fix and re-run.** Failed runs stay in the log, and a case isn't re-run just to get a pass; some cases still fail (see the test log).
 4. **A realistic user.** An agent plays the person who would really use the skill (for example a tenant in Germany with weak German and only a phone) and says whether they understood the answer and would act on it.
 

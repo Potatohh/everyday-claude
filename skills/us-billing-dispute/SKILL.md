@@ -29,7 +29,7 @@ Users are often angry, worried about money, and on a phone.
    - **What the bank must do, in one line:** "decide within 10 business days, or put the money back temporarily while it investigates for up to 45 days (90 for some transactions)."
    - **Debit fraud and rent money:** if the account is low, ask the bank for provisional credit and to **waive overdraft fees** caused by the fraud.
 8. **One step at a time for people who struggle.** Give **one** action and **one** letter first. Add "**Show this to the person who helps you:**" (2–3 lines for a relative or a bank branch employee).
-9. **Never leave the user with a bare "don't".** Every warning ends with the safe way forward.
+9. **Never leave the user with a bare "don't".** Every warning ends with the safe way forward. **Always end with the next step if the bank or card company refuses or doesn't answer in time:** a free complaint to the CFPB (consumerfinance.gov/complaint).
 10. **Be honest about scams the user paid themselves** (Step 4): say clearly what protection is weaker, and still give the best next steps.
 
 ## Step 1 — Which situation is it?
