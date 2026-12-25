@@ -160,6 +160,22 @@ test("both built copies are safe: no storage, no network, no user text as HTML, 
   assert.ok(!web.includes("doesn't use the internet"));
 });
 
+test("the help pages show the letter the form writes, open the right form and are in the sitemap", () => {
+  const { PAGES, build } = require("./build_us_pages.js");
+  const sitemap = fs.readFileSync(path.join(ROOT, "docs", "sitemap.xml"), "utf8"), home = fs.readFileSync(path.join(ROOT, "docs", "index.html"), "utf8");
+  const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  build().forEach(([file, html], i) => {
+    const p = PAGES[i], d = core.normalize(p.letter);
+    assert.equal(fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n"), html, p.dir + " is out of date");
+    assert.equal(core.missing(d) + core.stop(d) + core.warnings(d).join(""), "", p.dir + ": the sample letter is complete");
+    assert.equal(plain(html.match(/<pre class="letter">([\s\S]*?)<\/pre>/)[1]), core.render(d).trimEnd());
+    assert.ok(html.includes(`href="../letters/#${p.hash}"`) && d.type === p.hash);
+    assert.ok(sitemap.includes(`/us/${p.dir}/</loc>`) && home.includes(`href="us/${p.dir}/"`), p.dir);
+    assert.ok(p.title.length <= 60 && p.description.length <= 160, p.dir + ": " + p.title.length + "/" + p.description.length);
+    assert.match(html, /No lawyer has reviewed it/);
+  });
+});
+
 const exe = findBrowser();
 test("real browser: preview equals the program, approval, stop tick, switching letters, printing, no requests",
   { skip: exe || process.env.CI ? false : "no Chrome or Edge found", timeout: 60000 }, async () => {

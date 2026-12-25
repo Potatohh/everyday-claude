@@ -34,5 +34,7 @@ jobs:
         run: node --test scripts/test_petition.js
       - name: Check the US letter form was rebuilt from its source
         run: python scripts/build_us_letter_form.py --check
+      - name: Check the US help pages were rebuilt
+        run: node scripts/build_us_pages.js --check
       - name: Test the US letter program and form (no model; opens the form in headless Chrome)
         run: node --test scripts/test_us_letter.js
