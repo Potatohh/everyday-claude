@@ -6,7 +6,7 @@
 
 苦情の申し立て、陳情書、契約の解約、情報開示請求。各スキルは、**特定の国**で一つの手続きがどう行われるのかを Claude に教えます。正しい書式、担当する窓口、押さえておくべき期限。ZIP をダウンロードして Claude に追加すれば、あとは自分の言葉で頼むだけ。プログラミングは不要です。
 
-🇺🇸 **アメリカにお住まいですか？** 債権回収会社、信用情報の誤り、クレジットカードの誤請求に送る手紙を作れます：[英語の手紙フォーム](https://potatohh.github.io/everyday-claude/us/letters/)（インストール不要）。
+🇺🇸 **アメリカにお住まいですか？** 債権回収会社への異議申し立てや、信用情報の誤り・クレジットカードの誤請求の訂正を求める手紙を作れます：[英語の手紙フォーム](https://potatohh.github.io/everyday-claude/us/letters/)（インストール不要）。
 
 🌐 **[ウェブサイト](https://potatohh.github.io/everyday-claude/)**（英語） · 🗺️ **[あなたの国を追加する](../../ADD-YOUR-COUNTRY.md)** · 🗳️ [次に対応する国に投票](https://github.com/Potatohh/everyday-claude/discussions/24) · [English](../../README.md) · [Türkçe](../tr/README.md) · [Español](../es/README.md)
 

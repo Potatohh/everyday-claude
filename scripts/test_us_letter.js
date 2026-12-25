@@ -46,7 +46,7 @@ test("what the user typed appears word for word, and each letter asks for the ri
 test("every choice puts its own fixed sentence in the letter, and each bureau has its own address", () => {
   const debt = { unknown: "I dispute this debt. I do not recognize it.", notmine: "I dispute this debt. I do not owe it.", amount: "I dispute the amount of this debt." };
   const card = { notme: "I did not make or authorize this charge.", twice: "I was charged more than once for the same purchase.", wrong: "The amount charged is wrong.",
-    cancelled: "I cancelled with this seller before this charge, and I did not authorize it.", missing: "The goods or services I paid for were not delivered.",
+    cancelled: "I cancelled with this seller before this charge was made. I did not authorize the charge.", missing: "The goods or services I paid for were not delivered.",
     refund: "A refund or credit the seller issued is not on my statement.", other: core.PLACEHOLDERS.wrong };
   const fix = { remove: "Please remove this item from my file.", correct: "Please correct this item.", notmine: "This account is not mine. Please remove it from my file." };
   assert.deepEqual([core.REASONS.debt, core.REASONS.card, core.FIXES].map((x) => Object.keys(x).sort()), [debt, card, fix].map((x) => Object.keys(x).sort()));
@@ -101,12 +101,22 @@ test("stop notes: court papers, debit cards, identity theft; ordinary words don'
   const each = (type, want, list) => { for (const t of list) assert.equal(stop({ type, details: [t] }), want, t); };
   each("debt", "court", ["I got a summons", "I got a subpoena", "There is a lawsuit", "They sued me", "court date is Friday", "they garnished my wages", "they might take me to court",
     "I got papers from the court", "I got served papers", "I was served with papers", "They threatened to sue me", "They said legal action", "A judgment was entered against me",
-    "My bank account was levied", "Small claims notice"]);
-  each("card", "debit", ["my debit card", "sent by Zelle", "sent by Venmo", "from my checking account", "Money was taken from my account"]);
-  each("card", "", ["It was charged to my card, not debit", "I used my credit card, not a debit card", "I pay my card from my checking account"]);
-  each("debt", "theft", ["This is identity theft", "It is a stolen identity", "I am a victim of ID theft", "My identity was stolen", "Someone opened a loan in my name", "Somebody opened this account under my name", "Somebody used my name"]);
-  each("debt", "", ["This is not identity theft, just a mistake", "I owe nothing", "This is not my debt", "I never said I will pay", "I will send copies", "I paid this in full in May"]);
-  each("debt", "pay", ["I owe some of it", "I'll pay next month", "I’ll pay", "I can send $50 a month", "I will send a payment", "I want to settle", "I admit the debt", "I am willing to pay $50", "I could do $50 monthly", "I can maybe do $50 a month", "I am offering $50", "I would like to pay $50"]);
+    "My bank account was levied", "Small claims notice", "A process server came to my door", "I have been summoned", "They filed a case against me",
+    "I received a complaint filed against me", "I have a hearing on Monday", "I got a notice to appear", "They got a judgment", "They're going to sue",
+    "They froze my bank account", "I need to file an answer by Friday"]);
+  each("debt", "", ["I have never been sued", "No lawsuit has been filed", "I filed a complaint with the CFPB"]);
+  each("card", "debit", ["my debit card", "sent by Zelle", "sent by Venmo", "from my checking account", "Money was taken from my account", "The charge came out of my checking",
+    "They took the money from my savings account", "I used my bank card", "It was my ATM card", "It was taken from my bank", "This was on my check card"]);
+  each("card", "", ["It was charged to my card, not debit", "I used my credit card, not a debit card", "I pay my card from my checking account", "I don't have a debit card", "Autopay is from my checking account"]);
+  each("debt", "theft", ["This is identity theft", "It is a stolen identity", "I am a victim of ID theft", "My identity was stolen", "Someone opened a loan in my name", "Somebody opened this account under my name", "Somebody used my name", "Someone opened a credit card in my name",
+    "Someone took out a loan in my name", "They took this loan with my name", "My identity has been stolen", "My SSN was stolen"]);
+  each("debt", "", ["This is not identity theft, just a mistake", "I owe nothing", "This is not my debt", "I never said I will pay", "I will send copies", "I paid this in full in May",
+    "I never had identity theft", "Please stop using my name in your calls", "I opened this account in my name years ago",
+    "They say I owe $500", "I don't think I owe this", "I will pay nothing", "I refuse to agree to a payment plan"]);
+  each("debt", "pay", ["I owe some of it", "I'll pay next month", "I’ll pay", "I can send $50 a month", "I will send a payment", "I want to settle", "I admit the debt", "I am willing to pay $50", "I could do $50 monthly", "I can maybe do $50 a month", "I am offering $50", "I would like to pay $50",
+    "I can do 50 a month", "Can I pay 50 a month?", "I'm going to pay it", "I want to set up payments of 50 dollars", "50 dollars a month is possible", "I can only pay $20",
+    "I will make payments", "I agree to pay", "I plan to pay", "I made a payment in March", "I paid some of it last month", "I never got the letter but I can pay $50"]);
+  for (const t of ["I got a summons", "I can pay $50 a month"]) assert.equal(stop({ type: "card", details: [t] }), "", "a note about a debt stays with the debt letter");
   assert.equal(stop({ type: "debt", details: ["They mention legal action. I can pay $50 a month."] }), "court pay", "both notes show");
   assert.equal(core.warnings(core.normalize({ type: "debt", details: ["They mention legal action. I can pay $50 a month."] })).length, 2);
   each("card", "", ["The money was taken from my credit card"]);
@@ -123,6 +133,14 @@ test("warnings: private numbers, words that admit the debt, quality complaints",
   assert.match(warn({ type: "card", details: ["card 4111 1111 1111 1111"] }), /full card number/);
   assert.match(out({ type: "card", last4: "4111 1111 1111 1234" }), /\(ends in 1234\)/);
   assert.match(out({ type: "credit", items: [{ company: "x", last4: "99123456" }] }), /ending in 3456\n/);
+  for (const [typed, want] of [["1234 (exp 05/27)", "1234"], ["4111 1111 1111 1111 exp 12/28", "1111"], ["54321", "4321"]]) assert.match(out({ type: "card", last4: typed }), new RegExp("\\(ends in " + want + "\\)"));
+  for (const t of ["4111 1111 1111 1111 12/28", "4111-1111-1111-1111 123", "4111.1111.1111.1111", "4111  1111  1111  1111", "4111–1111–1111–1111", "3782 822463 10005"]) assert.match(warn({ type: "card", details: [t] }), /full card number/, t);
+  assert.match(warn({ details: ["The IRS says so"] }), /own rules/);
+  assert.match(warn({ type: "card", chargeDate: "October 1 and November 1" }), /more than one charge/);
+  assert.equal(warn({ type: "card", reason: "twice", chargeDate: "October 1 and October 2" }), "");
+  assert.match(warn({ type: "credit", items: [{ company: "City Hospital", wrong: "I paid it", fix: "correct", should: "Paid" }] }), /paid medical|medical bill/i);
+  assert.ok(out({ amount: "$75" }).includes("\nAmount you say I owe: $75\n"), "the amount is printed without a creditor too");
+  for (const type of ["debt", "credit", "card"]) assert.equal(core.lines(core.normalize({ type })).filter((l) => l.a === "end").length, 6, "the last paragraph stays with the signature");
   assert.match(warn({ details: ["I owe some of it"] }), /agree that you owe/);
   assert.match(warn({ type: "card", details: ["The lamp arrived broken"] }), /not a billing error/);
   assert.match(warn({ type: "credit", items: [{ company: "x", fix: "correct" }] }), /corrected item should show/);
@@ -136,6 +154,9 @@ test("odd text stays text: HTML, hidden direction marks, very long input", () =>
   assert.ok(out({ details: ["ab\u202Ecd"] }).includes("abcd"));
   const long = "word ".repeat(20000).trim();
   assert.ok(out({ details: [long] }).includes(long));
+  const start = Date.now();
+  for (const t of ["a ".repeat(50000), "a" + " ".repeat(100000) + "a"]) for (const type of ["debt", "card"]) warn({ type, details: [t] });
+  assert.ok(Date.now() - start < 5000, "very long text doesn't freeze the page: " + (Date.now() - start) + " ms");
 });
 
 test("both built copies are safe: no storage, no network, no user text as HTML, links only in the web copy", () => {
@@ -226,6 +247,9 @@ test("real browser: preview equals the program, approval, stop tick, switching l
           const shown = await b.evaluate("Array.from(document.querySelectorAll('#preview .l')).map((n) => ({ t: n.textContent, a: n.className.slice(2) }))");
           assert.deepEqual(shown, core.lines(core.normalize(d)), d.type);
           assert.equal(await b.evaluate("document.documentElement.scrollWidth <= 360"), true, d.type + ": the page is wider than a phone");
+          await b.send("Emulation.setDeviceMetricsOverride", { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
+          assert.equal(await b.evaluate("document.documentElement.scrollWidth <= 320"), true, d.type + ": the page is wider than a small phone");
+          await b.send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 1, mobile: true });
           assert.deepEqual(await state(), [false, true, true]);
           await click("ok");
           assert.deepEqual(await state(), [true, false, false]);

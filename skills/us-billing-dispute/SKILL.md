@@ -22,7 +22,8 @@ Users are often angry, worried about money, and on a phone.
    - Don't add fears the user didn't mention.
 3. **Explain every word in plain words the first time**: *billing error notice* = "a written letter to the card company saying a charge on your statement is wrong"; *chargeback* = "the card company takes the money back from the store"; *issuer* = "the bank that gave you the card"; *provisional credit* = "money the bank puts back in your account temporarily while it investigates"; *unauthorized* = "you didn't make or allow the payment".
 4. **Credit card or debit card / bank transfer?** Ask if unclear; the rules differ (Steps 2 and 3).
-5. **Give the letters in the same answer**, filled in with what the user told you. Placeholders for unknowns, then a short numbered list of questions (about five at most). **Never ask for the full card or account number, PIN, passwords or one-time codes in the chat**: leave placeholders. The bank will never ask for a one-time code on a call it started either: say that if a scam is possible.
+5. **Give the letters in the same answer**, filled in with what the user told you. Placeholders for unknowns, then a short numbered list of questions (about five at most). **Never ask for the full card or account number, PIN, passwords or one-time codes in the chat**: leave placeholders. If a scam is possible, say: a caller who asks for a one-time code is probably a scammer; hang up and call the number on the card.
+   - **Use only what the user said in a letter they will sign.** "I don't recognize this charge" is not yet "I did not make or authorize it": someone in the family or an old subscription may explain it. Write "I do not recognize this charge", and tell the user to change it to "I did not make or authorize this charge" if they are sure.
 6. **Merchant first, when it's not fraud** (Step 1): a short written refund request often solves it in days, and for some disputes (quality problems) it's required. But **don't let the merchant run out the 60-day clock**: if the deadline is close, send the dispute to the issuer at the same time.
 7. **Keep it short, assume a phone only.** First screen: what to do today. Most issuers accept disputes online or in the app; the app's **secure message** also works as written confirmation (screenshot it). Mailing the notice gives the strongest legal protection for credit cards; a library or copy shop can print it.
    - **Say the liability numbers calmly and in the user's favor first:** "If you report it today, the most you can lose is $50, and many banks charge nothing." Then, in one short line, why today matters for a debit card: "after 2 business days it can be up to $500, and after 60 days from the statement more is at risk." For a debit card give all three steps ($50, $500, 60 days), also when nothing seems stolen: the user can't always know how someone got in. If only the card number was used, add that it can be $0 (Step 3).
@@ -47,7 +48,7 @@ Users are often angry, worried about money, and on a phone.
 
 ## Step 2 — Credit cards: the rules in plain words (Fair Credit Billing Act, Regulation Z)
 
-These rules cover credit cards and other revolving credit, not "buy now, pay later" installment plans or ordinary loans (for those, use the lender's dispute process and the complaint routes in Step 7).
+These rules cover credit cards and other revolving credit, not "buy now, pay later" installment plans or ordinary loans (for those, use the lender's dispute process and the complaint routes in Step 7). They are for personal credit: a card used mainly for a business isn't covered by the billing error rules (12 CFR § 1026.3).
 
 - **Billing error notice:** a **written** notice to the issuer's **billing error address** (on the statement, often not the payment address), received **within 60 days after the first statement showing the error was sent** (15 U.S.C. § 1666; 12 CFR § 1026.13). It must give the name and account number, say there is an error, the amount, and why.
 - **What the issuer must do:** acknowledge in writing within **30 days**, and resolve within **two billing cycles (at most 90 days)**: correct the error, or explain in writing why it believes the charge is right.
@@ -55,7 +56,7 @@ These rules cover credit cards and other revolving credit, not "buy now, pay lat
 - **If the issuer decides the charge is correct:** the user then owes it (with finance charges). If they still disagree, they can tell the issuer in writing **within 10 days** of its explanation; the issuer must then report the amount as disputed if it reports it as late.
 - **Online or phone disputes** are also fine and fast, and issuers often refund under card network rules. But the legal protections above are tied to the **written** notice. When the amount matters, send both.
 - **Quality problems** (goods or services not as agreed): the user can raise the claim against the card issuer if they first **tried in good faith to resolve it with the merchant**, the purchase was **over $50**, and it was made **in the user's home state or within 100 miles** of their address. These limits don't apply when the card issuer is also the seller or advertised the item (15 U.S.C. § 1666i). It covers the part not yet paid off. This kind of claim has no 60-day deadline, but act soon anyway. (Items **never delivered** are a billing error instead, with the 60-day deadline and without these limits.)
-- **Unauthorized use:** liability is capped at **$50** (15 U.S.C. § 1643); issuers' "zero liability" policies usually make it $0.
+- **Unauthorized use:** liability is capped at **$50** (15 U.S.C. § 1643); issuers' "zero liability" policies usually make it $0. This limit doesn't depend on the 60-day billing error notice (12 CFR § 1026.12(b)): report unauthorized use even if it's late.
 
 ## Step 3 — Debit cards and bank accounts: the rules in plain words (Electronic Fund Transfer Act, Regulation E)
 
@@ -130,7 +131,7 @@ Account number: [write in yourself, or last 4 digits: ____]
 I am writing to dispute a billing error on my statement dated [date].
 
 Charge: [merchant name], [transaction date], $[amount].
-This charge is in error because [e.g. "I did not make or authorize it." /
+This charge is in error because [e.g. "I did not make or authorize it." / "I do not recognize it." /
 "I was charged twice for the same purchase." / "I cancelled this service on
 [date] and should not have been charged." / "I paid for goods that were never
 delivered."].
@@ -200,7 +201,7 @@ End with a short checklist **in the user's language**, keeping only items that f
 **When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
 
 - [15 U.S.C. § 1666 (Cornell LII)](https://www.law.cornell.edu/uscode/text/15/1666), [§ 1666a](https://www.law.cornell.edu/uscode/text/15/1666a), [§ 1666i](https://www.law.cornell.edu/uscode/text/15/1666i), [§ 1643](https://www.law.cornell.edu/uscode/text/15/1643): billing errors, credit reporting during a dispute, claims against the card issuer, unauthorized use
-- [12 CFR § 1026.13 (Regulation Z, ecfr.gov)](https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.13): billing error resolution
+- [12 CFR § 1026.13 (Regulation Z, ecfr.gov)](https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.13): billing error resolution; [§ 1026.12](https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.12): unauthorized use; [§ 1026.3](https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-A/section-1026.3): credit for a business isn't covered
 - [12 CFR § 1005.6](https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.6) and [§ 1005.11](https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11) (Regulation E, ecfr.gov): liability for unauthorized transfers, error resolution
 - [12 CFR § 1005.2(m) official interpretation (CFPB)](https://www.consumerfinance.gov/rules-policy/regulations/1005/interp-2/): transfers made by someone who got the user's access device through fraud count as unauthorized
 - [FTC: sample letter for disputing credit and debit card charges](https://consumer.ftc.gov/articles/sample-letter-disputing-credit-and-debit-card-charges); [FTC: lost or stolen cards](https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards)

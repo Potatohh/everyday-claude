@@ -4,7 +4,7 @@
 
 **Skills de Claude probadas para el papeleo de la vida real, país por país, y guías sencillas para quienes no programan.**
 
-🇺🇸 **¿Vives en Estados Unidos?** [Formulario de carta en inglés](https://potatohh.github.io/everyday-claude/us/letters/) para una deuda en cobranza, un error en tu informe de crédito o un cargo incorrecto en tu tarjeta de crédito. No hay que instalar nada.
+🇺🇸 **¿Vives en Estados Unidos?** [Formulario de carta en inglés](https://potatohh.github.io/everyday-claude/us/letters/) para una deuda en cobranza, un error en tu informe de crédito o un cargo incorrecto en tu tarjeta de crédito (escribe en inglés). No hay que instalar nada.
 
 🌐 [Sitio web (en inglés)](https://potatohh.github.io/everyday-claude/) · 🗺️ [Tabla de países](../../README.md#countries) · ➕ [Añade tu país](../../ADD-YOUR-COUNTRY.md) · 🗳️ [Vota: ¿qué país sigue?](https://github.com/Potatohh/everyday-claude/discussions/24)
 

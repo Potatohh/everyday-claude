@@ -9,8 +9,8 @@ body:
   - type: input
     id: file
     attributes:
-      label: Which file?
-      placeholder: "e.g. guides/03-what-is-mcp.md"
+      label: Which file or web page?
+      placeholder: "e.g. guides/03-what-is-mcp.md, or the page's address"
     validations:
       required: true
   - type: textarea

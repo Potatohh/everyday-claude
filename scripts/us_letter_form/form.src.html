@@ -35,7 +35,7 @@ SOFTWARE. -->
 #preview .bold { font-weight: 700; }
 select { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid #8a94a1; border-radius: 6px; padding: .55rem .65rem; min-height: 2.75rem; }
 select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
-.next { margin-top: 1.25rem; }
+.next { margin-top: 1.25rem; overflow-wrap: anywhere; }
 .next li { margin-bottom: .5rem; }
 @media print { @page { size: letter; margin: .75in 1in; } #preview { font-size: 11pt; line-height: 1.3; } #preview .l { min-height: 1.3em; break-inside: avoid; } #preview .keep, #preview .end { break-before: avoid; } }
 </style>
@@ -49,7 +49,7 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
   <p class="lead">Fill in the boxes and your letter appears as you type (on a phone, below the form). The letter contains only what you type or choose, plus standard sentences. Write in English. Anything still missing shows as [a blank].</p>
   <div class="note">
     <p><strong>This page doesn't use the internet.</strong> What you type isn't sent or saved, and is gone when you close the page. Text you copy or save as a PDF stays on your device, unless your device syncs it.</p>
-    <p><strong>Got court papers?</strong> Don't use this form for them. Answer the court by the date on the papers, or you can lose automatically. Free legal help: lawhelp.org.</p>
+    <p><strong>Got court papers?</strong> Don't use this form for them. Answer the court, or appear, by the date on the papers, or you can lose automatically. Free legal help: lawhelp.org.</p>
     <p>This is information, not legal advice. No lawyer has reviewed this form. It doesn't work out deadlines.</p>
   </div>
 </header>
@@ -64,18 +64,18 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
     <div aria-live="polite">
       <div class="note" data-type="debt">
         <p><strong>Look for the date on their notice.</strong> It shows the last day you can dispute. Mail your letter early enough to reach them by that date: they must then stop collecting until they send you verification (information that backs up the debt). After that date you can still send it, but they may not have to stop. This letter doesn't cancel the debt or stop a lawsuit. If the notice has its own boxes to tick ("How do you want to respond?"), you can use those too.</p>
-        <p><strong>Only got a call, or not sure they're real?</strong> Don't pay, and don't give bank, card or Social Security numbers. Ask for the written notice first.</p>
+        <p><strong>Only got a call, or not sure they're real?</strong> Don't pay, and don't give bank, card or Social Security numbers. Ask for the written notice first. A letter alone doesn't prove they're real: ask the original creditor, at a number you find yourself, who has the debt.</p>
         <p><strong>Old debt?</strong> Don't pay or promise anything before you get advice: in some states that restarts the time they have to sue you.</p>
-        <p>This letter is for a <strong>collection company</strong>, not for the store, bank or hospital you first dealt with. A company that bought your debt may not have to stop, but you can still send it.</p>
+        <p>This letter is for a <strong>collection company</strong>, not for the store, bank or hospital you first dealt with. A company that bought your debt may not have to stop, but you can still send it. Business debts aren't covered.</p>
       </div>
       <div class="note" data-type="credit" hidden>
-        <p><strong>Send one letter to each bureau</strong> whose report has the mistake. Free reports: annualcreditreport.com. Only dispute things that are really wrong; correct information can stay.</p>
+        <p><strong>Send one letter to each bureau</strong> whose report has the mistake. Free reports: annualcreditreport.com. Only dispute things that are wrong or too old: most negative items must come off after about seven years, a bankruptcy after ten.</p>
         <p><strong>An account that isn't yours?</strong> If someone used your information, start at IdentityTheft.gov: it's free and gives you stronger rights. If another person's account was mixed into your report, use this letter. Not sure? Do both.</p>
         <p><strong>A medical bill you already paid?</strong> The three bureaus have said they take these off reports, so ask them to remove it.</p>
       </div>
       <div class="note" data-type="card" hidden>
-        <p><strong>Your letter must reach the card company within 60 days</strong> after it sent the first statement with the wrong charge. Send it to the address for <strong>billing inquiries</strong>, not the one for payments. More than one wrong charge? Write one letter for each: the 60 days count separately. Too late? You can still ask, but this law may not make them fix it.</p>
-        <p><strong>Does the card say "debit", or was a card lost or stolen?</strong> Call the bank now, at the number on your card. Debit cards have different rules: for a lost or stolen one, call within two business days.</p>
+        <p><strong>Your letter must reach the card company within 60 days</strong> after it sent the first statement with the wrong charge. Send it to the address for <strong>billing inquiries</strong>, not the one for payments. More than one wrong charge? Write one letter for each: the 60 days count separately. Too late? You can still ask, but this law may not make them fix it. <strong>If nobody you allowed made the charge, report it anyway:</strong> federal law limits what you owe for it to $50, even after 60 days. Cards used mainly for a business have other rules.</p>
+        <p><strong>Does the card say "debit", or was a card lost or stolen?</strong> Call the bank now, at the number on your card. Debit cards have different rules. Lost or stolen: call within two business days after you find out. Still have the card, but see charges you didn't make? Tell the bank at once, and within 60 days after it sent the statement, or you can lose money taken later. Already late? Still call now.</p>
       </div>
     </div>
   </fieldset>
@@ -191,15 +191,15 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
     <ol>
       <li>Fill in the blanks by hand and sign it. Make a copy or take a photo of every page. No printer? Copy the text and print it at a library or copy shop, or write it out by hand.</li>
       <li>Mail it at a post office by <strong>certified mail with a return receipt</strong>. That proves when they got it. An email may not protect your rights, unless the company says it accepts disputes that way.</li>
-      <li data-type="debt">Keep every letter they send. If court papers ever arrive, answer the court by the date on them. For a medical bill, also ask the hospital for its financial assistance application.</li>
-      <li data-type="credit" hidden>The bureau usually has 30 days from the day it gets your letter, sometimes 45, and must send you the result. You can send the company that reported the mistake a letter too.</li>
-      <li data-type="card" hidden>Keep paying the rest of your bill. If they got your letter within the 60 days, you can hold back the amount you dispute while they investigate. They must write within 30 days to say they got your letter, unless they have already fixed it, and finish within two billing cycles (90 days at most).</li>
+      <li data-type="debt">Keep every letter they send. If court papers ever arrive, answer the court, or appear, by the date on them. For a medical bill, also ask the hospital for its financial assistance application.</li>
+      <li data-type="credit" hidden>The bureau usually has 30 days from the day it gets your letter, or 45 if you dispute after getting your free annual report or send more information. It must send you the result. Experian and TransUnion also ask for their own dispute form with the letter: find it on their websites. You can send the company that reported the mistake a letter too.</li>
+      <li data-type="card" hidden>Keep paying the rest of your bill. If they got your letter within the 60 days, you can hold back the amount you dispute while they investigate. They must write within 30 days to say they got your letter, unless they have already settled it, and finish within two billing cycles (90 days at most).</li>
       <li>Not solved? You can complain to the Consumer Financial Protection Bureau: consumerfinance.gov/complaint.<span data-type="credit" hidden> For a credit report mistake, dispute it with the bureau first. Then wait for the answer, or 45 days, before you complain.</span></li>
     </ol>
     <details><summary>Where these rules come from</summary>
       <p data-type="debt">Fair Debt Collection Practices Act, 15 U.S.C. §§ 1692c, 1692e(8) and 1692g; Regulation F, 12 CFR §§ 1006.6, 1006.14(h), 1006.34 and 1006.38. They cover personal, family and household debts.</p>
-      <p data-type="credit" hidden>Fair Credit Reporting Act, 15 U.S.C. §§ 1681c-2, 1681i and 1681j.</p>
-      <p data-type="card" hidden>Fair Credit Billing Act, 15 U.S.C. §§ 1666 and 1666a; Regulation Z, 12 CFR § 1026.13.</p>
+      <p data-type="credit" hidden>Fair Credit Reporting Act, 15 U.S.C. §§ 1681c, 1681c-2, 1681i and 1681j.</p>
+      <p data-type="card" hidden>Fair Credit Billing Act, 15 U.S.C. §§ 1643, 1666 and 1666a; Regulation Z, 12 CFR §§ 1026.12 and 1026.13. Debit cards: Regulation E, 12 CFR § 1005.6.</p>
       <p>These are federal rules, the same in every state. Your state may give you more rights. An AI assistant checked them against the official texts on @@CHECKED@@; no lawyer has. You can also use the official sample letters: search for "sample letters" at consumerfinance.gov.</p>
     </details>
   </div>
@@ -219,11 +219,14 @@ select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
   var C = window.LetterCore;
   var $ = function (id) { return document.getElementById(id); };
   var form = $("f"), type = "", current = null, approved = false, counter = 0;
+  var LONGEST = 4000; // a whole document pasted by mistake would make the page slow
+  Array.prototype.forEach.call(document.querySelectorAll("input[type=text], textarea"), function (n) { n.maxLength = LONGEST; });
 
   function el(tag, attrs, text) {
     var n = document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
     if (text !== undefined) n.textContent = text;
+    if (tag === "input" || tag === "textarea") n.maxLength = LONGEST;
     return n;
   }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }

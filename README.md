@@ -8,7 +8,7 @@ Letters to a debt collector, a landlord, a public office or an insurer, written 
 
 ### Try it now: nothing to install
 
-**[Write a US dispute letter](https://potatohh.github.io/everyday-claude/us/letters/)** (debt collector · credit report mistake · wrong credit card charge)<br>
+**[Write a US dispute letter](https://potatohh.github.io/everyday-claude/us/letters/)** ([debt collector](https://potatohh.github.io/everyday-claude/us/debt-collector-dispute-letter/) · [credit report mistake](https://potatohh.github.io/everyday-claude/us/credit-report-dispute-letter/) · [wrong credit card charge](https://potatohh.github.io/everyday-claude/us/credit-card-dispute-letter/))<br>
 **[Türkiye için dilekçe yaz](https://potatohh.github.io/everyday-claude/tr/dilekce/)** (Turkish petition form)
 
 <p align="center"><a href="https://potatohh.github.io/everyday-claude/us/letters/"><img src="docs/img/us-letter-form.png" width="760" alt="The US dispute letter form with a made-up example: boxes about a debt collector on the left, the finished letter on the right."></a></p>

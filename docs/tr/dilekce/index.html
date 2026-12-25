@@ -34,7 +34,7 @@ p { margin: 0 0 .75rem; }
 .note[hidden] { display: none; }
 summary { cursor: pointer; margin: 0 0 .75rem; }
 details p, .note details p:last-child { margin: 0 0 .75rem; }
-.layout { display: grid; gap: 1.25rem; padding-top: 1rem; padding-bottom: 2rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1rem; padding-bottom: 2rem; }
 @media (min-width: 60rem) {
   .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .preview-pane { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }

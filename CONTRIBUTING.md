@@ -52,7 +52,7 @@ Translate the meaning, not word for word. Keep commands and file names unchanged
 
 ## Changing a letter form
 
-The forms are built from source files, so edit only the source: `scripts/us_letter_form/` for the US form, `scripts/petition_form/` and `skills/turkey-official-petition/scripts/petition.js` for the Turkish one. If you work in the browser and can't run the build script, open the pull request anyway: the automatic check will say a copy is out of date, and a maintainer rebuilds it. The US form takes its style from the Turkish form, so a style change needs both build scripts. For a legal sentence, link the official source.
+The forms are built from source files, so edit only the source: `scripts/us_letter_form/` for the US form, `scripts/petition_form/` and `skills/turkey-official-petition/scripts/petition.js` for the Turkish one. If you work in the browser and can't run the build script, open the pull request anyway: the automatic check will say a copy is out of date, and a maintainer rebuilds it. The US form's program also writes the sample letters on three website pages (`docs/us/`), so after changing it run `node scripts/build_us_pages.js` too; the text of those pages is in that script. The US form takes its style from the Turkish form, so a style change needs both build scripts. For a legal sentence, link the official source.
 
 ## Adding a skill
 

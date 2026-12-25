@@ -26,9 +26,9 @@
     },
     card: {
       notme: ["I didn't make or allow this charge", "I did not make or authorize this charge."],
-      twice: ["I was charged twice", "I was charged more than once for the same purchase."],
+      twice: ["I was charged twice for one purchase", "I was charged more than once for the same purchase."],
       wrong: ["The amount is wrong", "The amount charged is wrong."],
-      cancelled: ["I cancelled, but they kept charging me", "I cancelled with this seller before this charge, and I did not authorize it."],
+      cancelled: ["I cancelled, but they kept charging me", "I cancelled with this seller before this charge was made. I did not authorize the charge."],
       missing: ["I paid but never got it", "The goods or services I paid for were not delivered."],
       refund: ["The seller gave a refund, but it isn't on my statement", "A refund or credit the seller issued is not on my statement."],
       other: ["Something else (explain below)", ""]
@@ -71,12 +71,12 @@
    * can't differ from the letter. Line breaks, tabs and the emoji joiner stay. */
   var INVISIBLE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
   function clean(value) {
-    return String(value).normalize("NFC").replace(/\r\n?/g, "\n").replace(INVISIBLE, "").replace(/[ \t]+$/gm, "").trim();
+    return String(value).normalize("NFC").replace(/\r\n?/g, "\n").replace(INVISIBLE, "").split("\n").map(function (x) { return x.trimEnd(); }).join("\n").trim();
   }
-  /* A full number typed by mistake is cut to its last four digits, so it can't be printed. */
+  /* A full number typed by mistake is cut to its last four digits, so it can't be printed. An expiry date is dropped. */
   function lastFour(value) {
-    var digits = value.replace(/\D/g, "");
-    return digits.length > 4 ? digits.slice(-4) : value;
+    var digits = value.replace(/\b\d\d? ?\/ ?\d\d(\d\d)?\b/g, "").replace(/\D/g, "");
+    return digits.length >= 4 ? digits.slice(-4) : value;
   }
   function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
   function text(obj, key, where) {
@@ -236,27 +236,37 @@
 
   /* Situations where this letter is the wrong first step. The form asks for an extra tick. */
   var STOPS = {
-    court: "Stop: did you get court papers? A letter to the collector does not answer a lawsuit. You must answer the court by the date on the papers, or you can lose automatically. Call the court clerk (find the number yourself, not on the letter) and legal aid today: lawhelp.org. If it is only a threat and no papers came, you can go on.",
+    court: "Stop: did you get court papers? A letter to the collector does not answer a lawsuit. You must answer the court, or appear, by the date on the papers, or you can lose automatically. Call the court clerk (find the number yourself, not on the letter) and legal aid today: lawhelp.org. If it is only a threat and no papers came, you can go on.",
     debit: "Stop: is this a debit card or bank account? This letter is for credit cards. Call your bank now, at the number on your card: the longer you wait, the more you can lose. Then confirm it in writing.",
     theft: "Stop: did someone use your identity? Start at IdentityTheft.gov, the federal site. It is free, and its report gives you stronger rights than this letter alone.",
     pay: "Stop: your own words may read as if you agree that you owe the debt or promise to pay. In some states that can restart the time they have to sue you over an old debt. Take those words out unless you mean them."
   };
-  var COURT = new RegExp("\\b(summons|subpoena|lawsuit|sued|suing|sue (me|us)|file suit|filed (a )?suit|legal action|small claims|default judgment|judge?ment (was |is )?(against|entered)|" +
-    "garnish\\w*|levied|(got|was|were|been|being|am) served|served (me|with|papers)|to court|from (the |a )?court|court (papers|date|case|hearing|notice|order))\\b", "i");
-  var DEBIT = /\b(debit|checking account|bank account|zelle|venmo|cash ?app|wire transfer|money (was |is )?(taken|gone|stolen))\b/i;
-  var THEFT = new RegExp("\\b(id(entity)? (theft|thief|fraud)|stole my (identity|information)|stolen identity|identity (was |got )?stolen|(used?|using) my (name|identity|information|social|ssn)|" +
-    "opened (it |this |an |a )?((account|card|loan) )?(in|under|using|with) my name)\\b", "i");
-  var PAY = new RegExp("\\bI (do )?owe\\b(?! (them |you )?nothing)|\\bI([’']?ll| will| can| could| want to| promise to) (pay|settle|send ([^.\\n]{0,12} )?\\$|send [^.\\n]{0,12}(payment|money|something))|\\bI (promise|admit|paid part)\\b|\\bpayment plan\\b|" +
-    "\\b(willing|offer(ing)?|like|able|happy|ready) to (pay|settle)\\b|\\boffering \\$|\\$ ?[\\d,.]+ (((a|per|each|every) (week|month))|weekly|monthly)\\b", "i");
+  var COURT = new RegExp("\\b(summons|summoned|subpoena|lawsuit|sued|suing|sue (me|us)|going to sue|file suit|filed (a )?suit|legal action|small claims|process server|" +
+    "default judgment|judge?ment (was |is )?(against|entered)|got a judge?ment|garnish\\w*|levied|froze(n)? my|(got|was|were|been|being|am) served|served (me|with|papers)|" +
+    "(they|company|collector|bank) filed a (case|complaint)|(case|complaint) (was )?(filed )?against (me|us)|notice to appear|hearing (on|date|notice)|file an answer|" +
+    "to court|from (the |a )?court|court (papers|date|case|hearing|notice|order))\\b", "i");
+  var NO_COURT = /\b(never|not) been (sued|served)\b|\bno (lawsuit|summons|court (papers|date|case))\b/gi;
+  var DEBIT = new RegExp("\\b(debit|(checking|savings|bank) account|(bank|atm|check) card|(out of|from) my (checking|savings|bank)|zelle|venmo|cash ?app|wire transfer|" +
+    "money (was |is )?(taken|gone|stolen))\\b", "i");
+  var THEFT = new RegExp("\\b(id(entity)? (theft|thief|fraud)|stole my (identity|information|ssn|social)|stolen identity|my (identity|information|ssn|social( security number)?) (was |got |has been |is )?stolen|" +
+    "(used?|using) my (name|identity|information|social|ssn)|(opened|took( out)?|got) (\\w+ ){0,4}(in|under|using|with) my name)\\b", "i");
+  var NO_THEFT = /\b(not|isn[’']t|never had) (an? )?id(entity)? (theft|fraud)|\bstop using my name\b|\bI (opened|took out) (\w+ ){0,4}(in|under|with) my name\b/gi;
+  var PAY = new RegExp("\\bI (do )?owe\\b(?! (them |you )?nothing)|\\bI([’']?ll| will| can| could| want to| promise to)( only| maybe)? (pay(?! nothing)|settle|make (a )?payments?|send ([^.\\n]{0,12} )?\\$|" +
+    "send [^.\\n]{0,12}(payment|money|something))|\\bcan I pay\\b|\\bI (promise|admit|paid (part|some))\\b|\\bmade a (partial )?payment\\b|\\bset up (a )?payments?\\b|\\bpayment plan\\b|" +
+    "\\b(willing|offer(ing)?|like|able|happy|ready|going|agreed?|plan(ning)?) to (pay|settle)\\b|\\boffering \\$|" +
+    "\\$ ?[\\d,.]+ (weekly|monthly)\\b|\\b\\d[\\d,.]*( dollars| bucks)? (a|per|each|every) (week|month)\\b", "i");
+  // "I never said I will pay" admits nothing, but "I never got a letter, but I can pay" does.
+  var NO_PAY = /\b(never|didn[’']t|did not|don[’']t think|refuse to)\b((?!\bbut\b)[^.,\n])*|\b(say|says|said|claims?|think) (that )?I owe\b/gi;
   /* The names of all notes that apply, separated by a space, or "". */
   function stop(d) {
     var t = typed(d), found = [];
-    if (d.type === "debt" && COURT.test(t)) found.push("court");
+    if (d.type === "debt" && COURT.test(t.replace(NO_COURT, ""))) found.push("court");
     // "not a debit card" and "I pay this card from my bank account" are fine.
-    if (d.type === "card" && DEBIT.test(t.replace(/\b(not|isn[’']t) (a |my |from my )?(debit( card)?|(bank|checking) account)/gi, "")
-      .replace(/\bpa(y|id|ying) (my|the|this) ((credit )?card|bill|balance)[^.\n]*/gi, "").replace(/[^.\n]*\bcredit card\b[^.\n]*/gi, function (x) { return x.replace(/money (was |is )?(taken|gone|stolen)/gi, ""); }))) found.push("debit");
-    if (THEFT.test(t.replace(/\b(not|isn[’']t) (an? )?id(entity)? (theft|fraud)/gi, ""))) found.push("theft");
-    if (d.type === "debt" && PAY.test(d.details.join("\n").replace(/\b(never|didn[’']t|did not)\b[^.\n]*/gi, ""))) found.push("pay");
+    if (d.type === "card" && DEBIT.test(t.replace(/\b(not|isn[’']t|don[’']t have) (a |my |from my )?(debit( card)?|(bank|checking) account)/gi, "")
+      .replace(/\b(pa(y|id|ying) (my|the|this) ((credit )?card|bill|balance)|autopay)[^.\n]*/gi, "").split(/[.\n]/)
+      .map(function (x) { return /\bcredit card\b/i.test(x) ? x.replace(/money (was |is )?(taken|gone|stolen)/gi, "") : x; }).join("\n"))) found.push("debit");
+    if (THEFT.test(t.replace(NO_THEFT, ""))) found.push("theft");
+    if (d.type === "debt" && PAY.test(d.details.join("\n").replace(NO_PAY, ""))) found.push("pay");
     return found.join(" ");
   }
 
@@ -266,12 +276,17 @@
     s.replace(/\D/g, "").split("").reverse().forEach(function (c, i) { var n = +c * (i % 2 ? 2 : 1); sum += n > 9 ? n - 9 : n; });
     return sum % 10 === 0;
   }
+  /* The whole number, or a card number with an expiry date or security code typed after it. */
+  function hasCard(run) {
+    var n = run.replace(/\D/g, ""), card = n.match(/^(3[47]\d{13}|(4|5[1-5]|2[2-7]|6)\d{14,15})/);
+    return (n.length <= 19 && cardNumber(n)) || (!!card && cardNumber(card[0].slice(0, n[0] === "3" ? 15 : 16)));
+  }
 
   function warnings(d) {
     var w = [], t = typed(d), s = stop(d);
     if (s) s.split(" ").forEach(function (k) { w.push(STOPS[k]); });
     if (/\b\d{3}[-. –]\d{2}[-. –]\d{4}\b/.test(t) || /\b(ssn|social( security)?)\b\D{0,20}\d{9}\b/i.test(t)) w.push("That looks like a Social Security number. Delete it here. If the letter needs it, write it on the paper by hand.");
-    if ((t.match(/\b\d(?:[ -]?\d){12,18}\b/g) || []).some(cardNumber)) w.push("That looks like a full card number. Delete it here and write it on the paper by hand.");
+    if ((t.match(/\b\d(?:[ .–-]{0,2}\d){12,}/g) || []).some(hasCard)) w.push("That looks like a full card number. Delete it here and write it on the paper by hand.");
     if (d.type === "debt") {
       if (/\b(IRS|tax(es)? debt|back taxes|student loans?)\b/i.test(t)) w.push("Tax debts and federal student loans have their own rules. Check irs.gov or studentaid.gov before you send this letter.");
     }
@@ -280,6 +295,10 @@
       w.push("A complaint about the quality of something you accepted is usually not a billing error. Ask the seller for a refund in writing first; other rules may still let you hold the card company responsible.");
     }
     if (d.enclosures.some(function (o) { return !o.attach; })) w.push("You named a document but didn't tick \"I will enclose a copy\", so the letter doesn't list it.");
+    if (d.type === "card" && d.reason !== "twice" && /\d\D*( and |&)/i.test(d.chargeDate)) w.push("That looks like more than one charge. Write one letter for each: the 60 days count separately.");
+    if (d.items.some(function (o) { var x = o.company + " " + o.wrong; return o.fix === "correct" && /\b(medical|hospital|clinic|doctor)\b/i.test(x) && /\bpaid\b/i.test(x); })) {
+      w.push("A medical bill in collections that you already paid? The three bureaus have said they take these off reports. Choose \"Remove it\".");
+    }
     if (d.items.some(function (o) { return o.fix === "correct" && !o.should; })) w.push("Say what the corrected item should show.");
     return w;
   }
