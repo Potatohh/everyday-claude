@@ -81,6 +81,8 @@ These rules cover credit cards and other revolving credit, not "buy now, pay lat
 
 ## Step 5 — Write the letters
 
+**If the user would rather fill in boxes than chat:** a free form writes the letter to a credit card issuer (not for debit cards) and sends nothing: https://potatohh.github.io/everyday-claude/us/letters/ . Mention it once, after your own draft, never instead of it.
+
 **Rules a professional follows:** short, factual, polite; dates, amounts, reference numbers; ask for exactly what you want; list enclosures; keep copies.
 
 ### A. To the merchant (refund request)

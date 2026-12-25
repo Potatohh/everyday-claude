@@ -1,5 +1,5 @@
-name: "Dilekçe deneme sürümü: geri bildirim (petition pre-release feedback)"
-description: v0.14.0-rc.2 dilekçe skill'ini, sitedeki formu ya da çevrimdışı formu uydurma bilgilerle denediniz. Ne olduğunu anlatın (yaklaşık 5 dakika).
+name: "Dilekçe formu ve skill'i: geri bildirim (petition feedback)"
+description: Dilekçe skill'ini, sitedeki formu ya da çevrimdışı formu uydurma bilgilerle denediniz. Ne olduğunu anlatın (yaklaşık 5 dakika).
 title: "Petition RC test: [sohbet/form], [sonuç]"
 body:
   - type: markdown

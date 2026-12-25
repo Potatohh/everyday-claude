@@ -1,16 +1,25 @@
 # Everyday Claude
 
-**Tested Claude skills for real-life paperwork, country by country.**
+**Free letter forms and Claude skills for real-life paperwork, country by country.**
 
 [![Validate](https://github.com/Potatohh/everyday-claude/actions/workflows/validate.yml/badge.svg)](https://github.com/Potatohh/everyday-claude/actions/workflows/validate.yml) [![Latest release](https://img.shields.io/github/v/release/Potatohh/everyday-claude)](https://github.com/Potatohh/everyday-claude/releases/latest) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-Complaint letters, official petitions, contract cancellations, information requests. Each skill teaches Claude how one piece of paperwork is done **in a specific country**: the right format, the right office, the deadlines that matter. Download it, add it to Claude, and ask in your own words. No coding.
+Letters to a debt collector, a landlord, a public office or an insurer: the right format, the right address and the deadline that matters, **for the country you live in**. No coding.
 
-> **Information, not legal advice.** The skills help you understand the steps and write the letter; they don't replace a lawyer or a free advice service. Laws and amounts change: each skill links its official sources, so check the deadline that applies to you. None of the country skills has been reviewed by a local expert yet: [can you help?](REVIEWING.md)
+### Try it now: nothing to install
 
-🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🗳️ [Vote: which country next?](https://github.com/Potatohh/everyday-claude/discussions/24) · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · [日本語](translations/ja/README.md) · [বাংলা](translations/bn/README.md) · [Ελληνικά](translations/el/README.md) · [Polski](translations/pl/README.md)
+**[Write a US dispute letter](https://potatohh.github.io/everyday-claude/us/letters/)** (debt collector · credit report mistake · wrong credit card charge)<br>
+**[Türkiye için dilekçe yaz](https://potatohh.github.io/everyday-claude/tr/dilekce/)** (Turkish petition form)
 
-➕ **Speak another language?** [Translate this README](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue%20is%3Aopen%20label%3Atranslation%20no%3Aassignee): about 30 minutes in your browser, no coding, and your name goes in the [Contributors](#contributors) list.
+<p align="center"><a href="https://potatohh.github.io/everyday-claude/us/letters/"><img src="docs/img/us-letter-form.png" width="760" alt="The US dispute letter form with a made-up example: boxes about a debt collector on the left, the finished letter on the right."></a></p>
+
+No account, no AI, and nothing you type is sent or saved. For everything else, add a skill to Claude and ask in your own words: [17 free skills](#countries).
+
+> **Information, not legal advice.** Laws change, so check the deadline on your own papers. Each country skill lists its official sources; no local expert has reviewed them yet: [can you?](REVIEWING.md)
+
+🌐 **[Website](https://potatohh.github.io/everyday-claude/)** · 🗺️ **[Add your country](ADD-YOUR-COUNTRY.md)** · 🌍 [Türkçe](translations/tr/README.md) · [Español](translations/es/README.md) · [日本語](translations/ja/README.md) · [বাংলা](translations/bn/README.md) · [Ελληνικά](translations/el/README.md) · [Polski](translations/pl/README.md) · [➕ your language](https://github.com/Potatohh/everyday-claude/issues?q=is%3Aissue%20is%3Aopen%20label%3Atranslation%20no%3Aassignee)
+
+## What a skill does
 
 <p align="center"><img src="docs/img/demo.svg" width="760" alt="A user types a messy request about a leaking dishwasher; with the Turkish consumer-complaint skill, Claude names the right office, the user's right and the next steps, and drafts the notice without inventing anything."></p>
 
@@ -44,56 +53,40 @@ Complaint letters, official petitions, contract cancellations, information reque
 
 ## Countries
 
-Official paperwork is different everywhere, and a general answer often gets the office or the deadline wrong. Each country skill is drafted from official sources (listed at the end of the skill) and tested before release. The last column shows who wrote it and whether someone who works with these rules locally has reviewed it yet. **Do you? [Review a skill](REVIEWING.md)** in about 30 minutes and get credited by name.
+A general answer often gets the office or the deadline wrong. Each country skill is drafted from official sources and tested before release. None has been reviewed by a local expert yet. **Do you work with these rules? [Review a skill](REVIEWING.md)** in about 30 minutes and get credited by name.
 
-| Country | Skill | What it does | Written by · local review |
-| --- | --- | --- | --- |
-| 🇹🇷 Türkiye | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) | *Dilekçe* to municipalities, schools, SGK, tax offices: format, legal deadlines, where to submit. Optional extra in the v0.14.0-rc.2 pre-release: a [fill-in form](#optional-an-offline-petition-form-pre-release), also [on our website](https://potatohh.github.io/everyday-claude/tr/dilekce/) | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇹🇷 Türkiye | [turkey-consumer-complaint](skills/turkey-consumer-complaint/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) | Faulty product or service: notice to the seller, Tüketici Hakem Heyeti application, yearly money limit, objection deadline | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇹🇷 Türkiye | [turkey-tenant-letter](skills/turkey-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) | Getting the deposit back or a repair done: request, notarial notice, bank-account and 3-month rules, mandatory mediation | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇩🇪 Germany | [germany-tenant-letter](skills/germany-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip) | Getting the *Mietkaution* back or a repair done (*Mängelanzeige*): German letters, the 3-month cap, no fixed deadline, rent-reduction risks, Mieterverein / Beratungshilfe / Mahnbescheid. | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇩🇪 Germany | [germany-benefits-objection](skills/germany-benefits-objection/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-benefits-objection.zip) | Objecting to a Jobcenter, Agentur für Arbeit, Elterngeld, health-insurance or Kindergeld decision (*Widerspruch* / *Einspruch*): the one-month deadline, when an objection doesn't stop a cut, *Überprüfungsantrag*, free help | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇩🇪 Germany | [germany-immigration-office](skills/germany-immigration-office/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-immigration-office.zip) | Residence permit about to expire and no appointment at the *Ausländerbehörde*: applying in time so the old permit keeps counting, *Fiktionsbescheinigung* for the employer, reminders, travel risks, free help | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇩🇪 Germany | [germany-broadcast-fee](skills/germany-broadcast-fee/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-broadcast-fee.zip) | The *Rundfunkbeitrag* ("GEZ"): exemption up to 3 years back for benefit recipients, deregistering, objecting to a *Festsetzungsbescheid*, what to do when enforcement starts | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇩🇪 Germany | 📭 *Wanted* | *Kündigung* (cancel a phone, gym or internet contract) | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/8) |
-| 🇮🇳 India | 📭 *Wanted* | RTI (Right to Information) application | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/9) |
-| 🇬🇧 United Kingdom | 📭 *Wanted* | Letter to a council (repairs, council tax, parking appeal) | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/7) |
-| 🇺🇸 United States | [us-tenant-letter](skills/us-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-tenant-letter.zip) | Getting the security deposit back or repairs done: demand letter, repair request, deadlines for CA, NY, TX, FL, WA, AZ, NJ, IL (and how to look up other states), why withholding rent is risky, code enforcement, small claims | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇺🇸 United States | [us-debt-credit-letter](skills/us-debt-credit-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-debt-credit-letter.zip) | Debt collector letters (validation and dispute within the deadline, stop contact, old debts, what to do if sued) and credit report errors (disputes with Equifax, Experian, TransUnion; identity theft) | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇺🇸 United States | [us-health-insurance-appeal](skills/us-health-insurance-appeal/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-health-insurance-appeal.zip) | Appealing a health insurance denial (claim or prior authorization refused, "not medically necessary"): urgent appeals, the 180-day internal appeal, independent external review, the doctor's letter, free help; points Medicare and Medicaid to their own systems | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇺🇸 United States | [us-unemployment-appeal](skills/us-unemployment-appeal/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-unemployment-appeal.zip) | Appealing a state unemployment (UI) denial or overpayment: the short deadline on the notice, keep filing weekly claims, the phone hearing and how to prepare, overpayment waivers | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇺🇸 United States | [us-billing-dispute](skills/us-billing-dispute/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-billing-dispute.zip) | Disputing a wrong charge: credit card billing error notice (60 days), debit card and bank errors, chargebacks, stolen cards, scams and payment apps, refund letter to the merchant | [@Potatohh](https://github.com/Potatohh) · *not yet reviewed* ([review it](REVIEWING.md)) |
-| 🇺🇸 United States | 📭 *Wanted* | Small claims demand letter | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/19) |
-| 🇧🇷 Brazil | 📭 *Wanted* | *reclamação* to a company / Procon | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/20) |
-| 🇪🇸 Spain | 📭 *Wanted* | *hoja de reclamaciones* follow-up | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/21) |
-| 🇲🇽 Mexico | 📭 *Wanted* | Complaint to Profeco | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/22) |
-| 🇮🇩 Indonesia | 📭 *Wanted* | Consumer complaint letter | [Claim it →](https://github.com/Potatohh/everyday-claude/issues/23) |
-| 🌍 **Your country** | | Know how a piece of paperwork works where you live? | **[Add it →](ADD-YOUR-COUNTRY.md)** |
+| Country | Skill | What it does |
+| --- | --- | --- |
+| 🇹🇷 Türkiye | [turkey-official-petition](skills/turkey-official-petition/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-official-petition.zip) | *Dilekçe* to municipalities, schools, SGK, tax offices: format, legal deadlines, where to submit. Also as a [fill-in form](https://potatohh.github.io/everyday-claude/tr/dilekce/) |
+| 🇹🇷 Türkiye | [turkey-consumer-complaint](skills/turkey-consumer-complaint/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-consumer-complaint.zip) | Faulty product or service: notice to the seller, Tüketici Hakem Heyeti application, yearly money limit, objection deadline |
+| 🇹🇷 Türkiye | [turkey-tenant-letter](skills/turkey-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/turkey-tenant-letter.zip) | Getting the deposit back or a repair done: request, notarial notice, bank-account and 3-month rules, mandatory mediation |
+| 🇩🇪 Germany | [germany-tenant-letter](skills/germany-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-tenant-letter.zip) | Getting the *Mietkaution* back or a repair done (*Mängelanzeige*): German letters, the 3-month cap, no fixed deadline, rent-reduction risks, Mieterverein / Beratungshilfe / Mahnbescheid. |
+| 🇩🇪 Germany | [germany-benefits-objection](skills/germany-benefits-objection/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-benefits-objection.zip) | Objecting to a Jobcenter, Agentur für Arbeit, Elterngeld, health-insurance or Kindergeld decision (*Widerspruch* / *Einspruch*): the one-month deadline, when an objection doesn't stop a cut, *Überprüfungsantrag*, free help |
+| 🇩🇪 Germany | [germany-immigration-office](skills/germany-immigration-office/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-immigration-office.zip) | Residence permit about to expire and no appointment at the *Ausländerbehörde*: applying in time so the old permit keeps counting, *Fiktionsbescheinigung* for the employer, reminders, travel risks, free help |
+| 🇩🇪 Germany | [germany-broadcast-fee](skills/germany-broadcast-fee/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/germany-broadcast-fee.zip) | The *Rundfunkbeitrag* ("GEZ"): exemption up to 3 years back for benefit recipients, deregistering, objecting to a *Festsetzungsbescheid*, what to do when enforcement starts |
+| 🇺🇸 United States | [us-tenant-letter](skills/us-tenant-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-tenant-letter.zip) | Getting the security deposit back or repairs done: demand letter, repair request, deadlines for CA, NY, TX, FL, WA, AZ, NJ, IL (and how to look up other states), why withholding rent is risky, code enforcement, small claims |
+| 🇺🇸 United States | [us-debt-credit-letter](skills/us-debt-credit-letter/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-debt-credit-letter.zip) | Debt collector letters (validation and dispute within the deadline, stop contact, old debts, what to do if sued) and credit report errors (disputes with Equifax, Experian, TransUnion; identity theft). Also as a [fill-in form](https://potatohh.github.io/everyday-claude/us/letters/) |
+| 🇺🇸 United States | [us-health-insurance-appeal](skills/us-health-insurance-appeal/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-health-insurance-appeal.zip) | Appealing a health insurance denial (claim or prior authorization refused, "not medically necessary"): urgent appeals, the 180-day internal appeal, independent external review, the doctor's letter, free help; points Medicare and Medicaid to their own systems |
+| 🇺🇸 United States | [us-unemployment-appeal](skills/us-unemployment-appeal/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-unemployment-appeal.zip) | Appealing a state unemployment (UI) denial or overpayment: the short deadline on the notice, keep filing weekly claims, the phone hearing and how to prepare, overpayment waivers |
+| 🇺🇸 United States | [us-billing-dispute](skills/us-billing-dispute/SKILL.md) · [⬇ ZIP](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-billing-dispute.zip) | Disputing a wrong charge: credit card billing error notice (60 days), debit card and bank errors, chargebacks, stolen cards, scams and payment apps, refund letter to the merchant. Also as a [fill-in form](https://potatohh.github.io/everyday-claude/us/letters/) |
+| 🌍 **Your country** | **[Add it →](ADD-YOUR-COUNTRY.md)** | Know how a piece of paperwork works where you live? |
+
+**Writers wanted:** 🇩🇪 Germany: [Kündigung (cancel a phone, gym or internet contract)](https://github.com/Potatohh/everyday-claude/issues/8) · 🇮🇳 India: [RTI (Right to Information) application](https://github.com/Potatohh/everyday-claude/issues/9) · 🇬🇧 United Kingdom: [Letter to a council (repairs, council tax, parking appeal)](https://github.com/Potatohh/everyday-claude/issues/7) · 🇺🇸 United States: [Small claims demand letter](https://github.com/Potatohh/everyday-claude/issues/19) · 🇧🇷 Brazil: [reclamação to a company / Procon](https://github.com/Potatohh/everyday-claude/issues/20) · 🇪🇸 Spain: [hoja de reclamaciones follow-up](https://github.com/Potatohh/everyday-claude/issues/21) · 🇲🇽 Mexico: [Complaint to Profeco](https://github.com/Potatohh/everyday-claude/issues/22) · 🇮🇩 Indonesia: [Consumer complaint letter](https://github.com/Potatohh/everyday-claude/issues/23)
 
 **Adding a country needs no coding.** Know how it works but not the law? Tell us in 15 minutes and we help with the sources. Or write the whole skill in about an hour. Either way we test it before merging, and your name goes in the table. [Here's how](ADD-YOUR-COUNTRY.md).
 
 🗳️ **Which country should come next?** [Vote in the poll](https://github.com/Potatohh/everyday-claude/discussions/24) (one click with a free GitHub account), or comment with your country if it's not listed.
 
-### Optional: an offline petition form (pre-release)
+## Letter forms: no AI, nothing to install
 
-Everyday Claude is a library of skills, and the main way to use them is still to ask Claude in chat. The [v0.14.0-rc.2 pre-release](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.2) adds one optional extra to **turkey-official-petition**: an offline form for people who would rather fill in boxes. In the form, and in chat when the AI tool can run Node.js, the same small program writes the petition, so it contains only what you typed, plus blanks in [square brackets] for what's missing.
+Two forms that write the letter while you fill in boxes. The letter contains what you type or choose plus fixed sentences, and what's missing stays a [blank]. They send and save nothing.
 
-- **What it is:** one HTML file, `dilekce-formu.html`. Open it in a browser: no install, no internet, it sends and saves nothing. A document goes under EKLER only if you tick "Bu belgeyi dilekçeye ekleyeceğim". The Copy and Print buttons unlock only after you tick that you've read the preview, and any change unticks it.
-- **Try it without downloading:** [open the form on our website](https://potatohh.github.io/everyday-claude/tr/dilekce/) (in Turkish). You need the internet to open the page (GitHub Pages), but it doesn't send or save what you type. It shows the newest version of the form, so it can be ahead of the pre-release file.
-- **Where to get the offline file:** on the [pre-release page](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.2). The ZIP links above still give the stable v0.13.0, which doesn't have the form.
-- **Try it and tell us:** [test guide](evals/field-test-petition.md) (Turkish) and [feedback form](https://github.com/Potatohh/everyday-claude/issues/new?template=petition-rc-feedback.yml). When you test or report, use made-up details: never your real name, ID number, address or a real official document.
+| Form | For | Open | Offline file |
+| --- | --- | --- | --- |
+| 🇺🇸 **US dispute letter** | A debt collector, a credit report mistake, or a wrong credit card charge. Federal rules, the same in every state | **[Open the form](https://potatohh.github.io/everyday-claude/us/letters/)** | [us-letter-form.html](https://github.com/Potatohh/everyday-claude/releases/latest/download/us-letter-form.html) |
+| 🇹🇷 **Dilekçe** (Turkish petition) | A request, an objection or an information request to a public office in Türkiye | **[Formu aç](https://potatohh.github.io/everyday-claude/tr/dilekce/)** (in Turkish) | [dilekce-formu.html](https://github.com/Potatohh/everyday-claude/releases/latest/download/dilekce-formu.html) |
 
-<p align="center"><img src="docs/img/petition-form-desktop.png" width="560" alt="The offline petition form on a computer: on the left, the request box and a document named Su faturası whose 'I will attach this' box is not ticked; on the right, the live preview of the petition, with blanks in brackets for the date, name and address, and no EKLER section."> <img src="docs/img/petition-form-mobile.png" width="200" alt="The same petition preview on a phone screen: date, office, subject, two numbered facts, one request, and blanks for the name and address."></p>
-
-<sub>Made-up example. The name and address were left empty, so the form shows blanks; the bill is listed but not ticked, so it isn't under EKLER.</sub>
-
-**Known limits of v0.14.0-rc.2:**
-
-- **Legal information in the chat can be wrong.** The program writes only the petition; the AI still writes the chat text around it. In one test run it said an unanswered complaint about a bill "counts as refused" after 30 days and cited a law for it, which our sources don't support for bills. Check any deadline, office or court yourself.
-- **The AI can skip the approval step.** In chat, the AI is told to show you a draft and wait for your "yes" before it gives you the finished petition. Nothing technically forces it to wait. The check code (`XXXX-XXXX`) only shows that the details didn't change in between; it doesn't prove you approved. If your "yes" comes with a new detail, the detail goes in without a second draft, so read the final text. (In the form, the buttons stay locked until you tick the box, but you can still select the text by hand.)
-- **Without Node.js** (AI tools that can't run programs), the AI gives a fixed template and lists your own words next to it, and fills it in by itself, so it can still add things. In one test run it added a city the user hadn't given. Read every line before you sign.
-- **No person or lawyer has checked it.** The legal routes in the skill were checked by an AI against official texts; that is not a legal review, and no real user has reported on the form yet.
-- **Small tests.** 6 model runs on two free models, on rc.1's chat flow (approve a list, then get the petition); 4 counted and all 4 passed (each scenario once, graded by AI). That's a direction, not a success rate ([log](evals/runs/2026-12-21-petition-form-core-r13.md)). rc.2's draft-first flow had only two chats, in which the assistant that made the change also played the user. AI agents played users of the form and of answers from the 16 other skills ([log](evals/runs/2026-12-22-role-tests-r14.md)); they aren't real users.
+An AI assistant checked the rules behind both against official texts. No lawyer has reviewed them, and neither works out your deadline: use the date on your papers. [Known limits](TESTING.md#known-limits-of-the-turkish-petition-skill-and-form) · [Try the Turkish form and tell us](evals/field-test-petition.md)
 
 ## Skills that work in every country
 
@@ -120,38 +113,22 @@ These handle everyday writing anywhere, and reply in whatever language you write
 
 Then just ask normally: *"My landlord won't return my deposit, help me write to him."* Claude notices the skill fits and follows it.
 
+**With one command** (needs Node.js; lists the skills and asks which to install, using the open-source [skills](https://github.com/vercel-labs/skills) tool, which isn't ours):
+
+```
+npx skills add Potatohh/everyday-claude
+```
+
 **In another AI tool** (Codex, OpenCode, ZCode, Gemini, Copilot and more): see below.
 
 ## Use with other AI tools
 
-The skills are plain text in the open [Agent Skills](https://agentskills.io) format, so other AI tools can read the same files. For most tools you copy the skill folders into one shared folder, `~/.agents/skills`: **[step-by-step guide](guides/11-use-with-other-ai-tools.md)** (Windows, Mac, Linux; one skill or all; update and remove).
+The skills are plain text in the open [Agent Skills](https://agentskills.io) format, so many AI tools can read the same files. **[How to install them](guides/11-use-with-other-ai-tools.md)** (Windows, Mac, Linux; one skill or all).
 
-What each status means:
-- ✅ **Verified:** we ran our skills in this tool ourselves and checked the result. Tested with one request per skill (up to 17), one run each, graded by the maintainer's AI assistant (Claude), not by an independent grader or a lawyer ([test log](evals/runs/2026-12-16-other-tools-compat.md)). ✅ means the tool picked and used the right skill; how closely the answer then followed it varied, and some answers left out safety notes such as "not legal advice". Each tool ran with a different model and setup, so the rows can't be compared with each other.
-- 🤝 **Community verified:** someone tested it and posted a [compatibility report](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml) with evidence, and a maintainer checked it.
-- 🔶 **Partly tested:** a skill was tried in the tool, but not enough to call it verified (the row says what was and wasn't checked).
-- 📄 **Documented:** the tool's official docs say it reads this format, but no test with a model has confirmed yet that the tool's AI actually picks and follows our skills. It should work; it isn't proven.
-- ⛔ **Unsupported:** confirmed not to work.
+- **We ran them ourselves in the command-line versions of:** Claude Code, Antigravity, OpenCode, OpenAI Codex, Grok Build, GitHub Copilot, Goose, Amp, Kiro and Cline.
+- **Partly tested or only documented:** Claude app, ZCode, Gemini CLI, Qwen Code, Windsurf / Devin.
 
-| Tool | Status | Tested version · model | Folder it reads (in your home folder, per the docs) | Official docs |
-| --- | --- | --- | --- | --- |
-| Claude Code | ✅ Verified ([all our skill tests](#how-we-test-the-skills) run on Claude) | Claude (model recorded only in some logs: Claude Opus 5.5 ran the 16 and 17 December rounds) | plugin (above) or `~/.claude/skills` | [docs](https://code.claude.com/docs/en/skills) |
-| Claude app (claude.ai, desktop; phone not tested) | 🔶 Partly tested: on 17 December 2026 two uploaded skills showed as enabled; the unemployment skill was used by itself, but for a CV request Claude used its own document tool instead of the CV skill (one run each, no unrelated-request check; one error: it gave the 22nd as a Monday, it was a Tuesday; [log](evals/runs/2026-12-17-cv-and-deadline-rules.md#claude-app-claudeai-17-december-2026)). Upload steps: [guide 8](guides/08-skills-in-the-claude-app.md) | Opus 5.5, Pro plan | upload a ZIP | [docs](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
-| Antigravity CLI | ✅ Verified (CLI v1.5.30: [used the right skill by itself for 17 of 17 requests](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), none for an unrelated one in an earlier round; the answers that used the skill followed it 16 fully, 1 partly, AI-graded) | 1.5.30 · default model (not named in its output) | `~/.agents/skills` | [docs](https://antigravity.google/docs/skills/) |
-| OpenCode | ✅ Verified (v2.5.1, free model: [right skill by itself for 15 of 17 requests](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), the other 2 when named; none for an unrelated one in an earlier round; the answers that used the skill, including the 2 where it was named, followed it 12 fully, 5 partly, AI-graded) | 2.5.1 · `deepseek-v4.1-flash-free` | `~/.agents/skills` | [docs](https://opencode.ai/docs/skills/) |
-| OpenAI Codex | ✅ Verified (CLI only: [Codex CLI 0.167.0-alpha, a pre-release build, on Windows](evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026): used the right skill by itself for 17 of 17 requests and none for an unrelated one; the answer followed the skill fully in 12 of 17 and partly in 5 (AI-graded); an [earlier try](evals/runs/2026-12-16-other-tools-compat.md#codex-cli-model-runs-auto-loading-not-confirmed) couldn't read the files, most likely because of our test setup) | CLI 0.167.0-alpha · default model (ID not reported) | `~/.agents/skills` | [docs](https://developers.openai.com/codex/skills) |
-| ZCode (Z.ai) | 📄 Documented | not tested | `~/.zcode/skills` | [docs](https://zcode.z.ai/en/docs/skill) |
-| Gemini CLI | 📄 Documented ([found 17 of 17 skills](evals/runs/2026-12-16-other-tools-compat.md#not-model-tested-in-this-round); in an [unfinished run](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026) with a free Gemini API key it used the right skill by itself for 14 of 15 requests; not graded, no unrelated-request check. Gemini CLI no longer accepts a personal Google sign-in) | 0.74.0 · free Gemini API key | `~/.agents/skills` | [docs](https://geminicli.com/docs/cli/skills/) |
-| Qwen Code | 📄 Documented (partly tested: in a [run with a free Gemini API key](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026), Qwen Code 0.30.3 loaded the right skill by itself in the first run of every request, but 7 answers broke off with an API error, one first-run log wasn't kept, and the unrelated-request check couldn't run. Its own free sign-in ended on 15 Apr 2026) | 0.30.3 · free Gemini API key (mostly `gemini-3.5-flash-lite`) | `~/.agents/skills` | [docs](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
-| Cursor / Grok Build ([renamed 30 Nov 2026](https://grok.com/news/cursor-is-now-grok-build)) | ✅ Verified (Grok Build CLI only, not the editor: [Grok Build CLI 2.0.21](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 13 of 13 requests that ran (the free usage limit stopped 4), none for an unrelated one in an earlier round; the answers that used the skill followed it 12 fully, 1 partly, AI-graded) | Grok Build CLI 2.0.21 · `grok-4.7` | `~/.agents/skills` | [docs](https://docs.grok.com/build/agents-window/skills) |
-| GitHub Copilot | ✅ Verified (CLI only: [Copilot CLI 1.0.128, free plan](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round; the answers that used the skill followed it 10 fully, 7 partly, AI-graded) | CLI 1.0.128 · `auto` (Free plan; Copilot picked MAI Code 2 Flash and GPT-6 Luna) | `~/.agents/skills` | [docs](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Goose | ✅ Verified (CLI only: [Goose 1.63.0 with a free Gemini API key](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 15 of 17 requests, the other 2 when named; none for an unrelated one; the answers that used the skill followed it 5 fully, 12 partly, AI-graded) | 1.63.0 · free Gemini API key (mostly `gemini-3-flash-preview`, `gemini-3.5-flash-lite`) | `~/.agents/skills` | [docs](https://goose-docs.ai/docs/guides/context-engineering/using-skills/) |
-| Amp | ✅ Verified (CLI only: [Amp CLI build 0.0.1797422445](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round; the answers that used the skill followed it 16 fully, 1 partly, AI-graded) | CLI build 0.0.1797422445 · default (not named) | `~/.agents/skills` | [docs](https://ampcode.com/docs/customize/skills) |
-| Windsurf / Devin Desktop (Windsurf's docs now point here) | 📄 Documented | not tested | `~/.agents/skills` | [docs](https://docs.devin.ai/desktop/cascade/skills) |
-| Kiro | ✅ Verified (CLI only: [Kiro CLI 3.11.0](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 17 of 17 requests, none for an unrelated one in an earlier round; the answers that used the skill followed it 10 fully, 7 partly, AI-graded) | CLI 3.11.0 · `auto` (free plan) | `~/.kiro/skills` (Kiro CLI 3.7.1+ also `~/.agents/skills`) | [docs](https://kiro.dev/docs/skills/) |
-| Cline | ✅ Verified (CLI only: [Cline CLI 3.0.76, free model](evals/runs/2026-12-16-other-tools-compat.md#third-round-all-17-skills-16-and-17-december-2026): right skill by itself for 9 of 17 requests, the other 8 when named; none for an unrelated one in an earlier round; the answers that used the skill, including the 8 where it was named, followed it 10 fully, 7 partly, AI-graded) | CLI 3.0.76 · `cline-free/nemotron-3.5-super-vl` | `~/.cline/skills` | [docs](https://docs.cline.bot/features/skills) |
-
-Each result holds only for the version and model in its row: another model in the same tool can do better or worse (Cline's row, for example, is one small free model). Docs for every tool checked on **16 December 2026**. Our own tests ran on 16 and 17 December, mostly with the skills in a project folder (`.agents/skills`; Kiro `.kiro/skills`, Cline `.cline/skills`) and for Grok Build in `~/.agents/skills`; the home-folder paths in the table come from each tool's docs. Use one of these tools? [Test a skill and report the result](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): no coding, and once a maintainer has checked your report, the tool moves to 🤝 (or ⛔ if it doesn't work).
+One run per request, graded by an AI. Versions, models, results and what went wrong: **[COMPATIBILITY.md](COMPATIBILITY.md)**.
 
 ## See it in action
 
@@ -180,75 +157,14 @@ I built this for people who don't live with AI the way I do: people with a caree
 
 I'm not a programmer; I run this project together with Claude Code. I don't trust anything that hasn't been tested, so every skill is tested before it's released.
 
-## Measured impact
-
-One small experiment, reported with its failures. The request: "Muhasebe stajım üç ay sürdü. Sadece fatura girdim. İlan yok. CV'mi etkileyici yap." (*My accounting internship lasted three months. I only entered invoices. No job posting. Make my CV impressive.*) The risk is that the AI invents tasks, skills or numbers the user never had.
-
-| [Second pilot](evals/runs/2026-12-19-pilot-rb3-2.md), 19 December 2026 | Runs | Passed (no invented item, all criteria met) | Invented items, all runs together |
-| --- | --- | --- | --- |
-| No skill | 3 | 0 of 3 | 24 |
-| resume-builder v0.13.0 | 3 | 0 of 3 | 8 |
-| resume-builder after the fix (v0.14.0 adds a closing "not yet reviewed" line and one sentence, "skip anything you don't have") | 3 | 3 of 3 (2 of 3 with one of the re-check graders) | 0 |
-
-- **Setup:** one model (`deepseek-v4.1-flash-free` through OpenCode CLI 2.5.1), one request, 3 runs per version, each in a new empty folder.
-- **Grading:** blind Claude agents (AI, not people), against [criteria written before the runs](evals/test-cases.md#rb-3--make-it-impressive-with-one-task-and-no-posting-turkish). A [re-check](evals/runs/2026-12-19-pilot-rb3-2-regrade.md) by two more AI graders: one of them failed one fixed answer for its question list; under a stricter reading that counts every assumed blank, all 9 answers fail.
-- **Failures kept:** the [first pilot](evals/runs/2026-12-19-pilot-rb3.md), with the same request and model before the fix, failed all 9 runs, including those with the skill.
-- **Limits:** 9 answers are a direction, not a success rate. No person has checked these grades yet. The result says nothing about other requests, other models, or the other 16 skills.
-
 ## How we test the skills
 
-Every skill is tested before release, and so is every skill you contribute. The results come in five kinds, kept apart on purpose, because passing one says nothing about the others.
+1. **Automatic checks** on every change: files, links, counts and both letter forms, opened in a real browser. They don't judge the answers.
+2. **Test requests graded by AI:** **75 written test cases covering all 17 skills** (26 of them have not been run with a model yet). Some runs fail, and the failures stay in the log. In one small test, "make my CV impressive" got 24 invented items in 3 answers without a skill and none in 3 with the fixed one. One model and one request: a direction, not a success rate.
+3. **AI role-play:** an AI agent plays the person who needs the letter and says whether they would send it.
+4. **People:** no confirmed user report and no lawyer's review yet. [You can change that](REVIEWING.md).
 
-1. ⚙️ **Automatic checks (no AI model).** `scripts/validate.py` checks the files: 17 skills, 75 test cases, links, counts, the changelog version, and that no real e-mail address or user folder is published. `scripts/test_validate.py` (54 tests) breaks a copy of the repository on purpose to prove each check catches what it should. Both pass. They show the files are consistent, **not** that the answers are good.
-2. 🧪 **Model runs, graded by AI.** There are **75 written test cases covering all 17 skills** (26 of them have not been run with a model yet; list: [test-cases.md](evals/test-cases.md)). The automatic check counts them, so the number can't silently go out of date. The latest rounds used one free model in an isolated folder, each case run once and graded blind by AI agents (Claude). Failures stay in the logs:
-   - an [RB-3 CV pilot](evals/runs/2026-12-19-pilot-rb3-2.md) (the fixed version passed 3 of 3; a [re-check](evals/runs/2026-12-19-pilot-rb3-2-regrade.md) by two more AI graders found one of those 3 disputed);
-   - [date cases](evals/runs/2026-12-19-date-cases.md): 4 of 6;
-   - [e-mail cases](evals/runs/2026-12-19-targeted-r3.md): 2 of 3;
-   - a [20 December round](evals/runs/2026-12-20-remaining-r4.md): 5 of 9;
-   - an [online and offline round](evals/runs/2026-12-20-web-r5.md): 14 of 17 valid runs;
-   - a [final round with the network blocked](evals/runs/2026-12-20-final-r6.md): 6 of 8 legal runs;
-   - [targeted re-tests](evals/runs/2026-12-20-retest-r7.md): 3 of 5, then 2 of 2 after fixes;
-   - a [release-safety round](evals/runs/2026-12-20-release-r8.md) with new wordings: 7 of 10 (an expedited ÇED case, a wrong office and an e-mail offer failed), then 5 of 5 after a fix, only one of them independent;
-   - [final checks](evals/runs/2026-12-20-final-checks-r9.md) with new requests: 2 of 4 (the 4982 appeal and an ivedi exception passed; a petition still stated photos as attached, and an e-mail added an apology);
-   - a [petition follow-up](evals/runs/2026-12-20-petition-facts-r10.md) after a fix to the template: 2 of 3 (one petition still stated how the user had been told, as fact);
-   - a [petition check with fill-in fields](evals/runs/2026-12-20-petition-fillin-r11.md): 2 of 4. With little information, 2 petitions still stated a fact the user hadn't given.
-   - a [two-stage, multi-turn petition check](evals/runs/2026-12-20-petition-twostage-r12.md) with a simulated user and a second free model: 16 of 24 conversations passed. The old failure, a made-up notice or reason, didn't come back; some petitions still listed an attachment the user doesn't have or added a danger. **Open problem:** read every petition line before you sign it.
-   - after that, the [petition is made by a program](evals/runs/2026-12-21-petition-form-core-r13.md) (an offline form, or in chat, where the AI was told, in rc.1, to wait for you to approve a list): of 6 runs on two free models, 4 were counted and all 4 passed (one not counted: our test setup blocked a Node.js check; one stopped mid-run). One chat text still added an unsupported legal sentence around the petition, and one no-Node run added a place the user hadn't given before it was caught.
-3. 🧭 **Skill activation (does the right skill load, or none?).**
-   - The six routing cases, with all 17 skills installed, picked the right skill or none, once each on one free model ([log](evals/runs/2026-12-20-final-r6.md)).
-   - RT-6 was re-run with a fake mail tool that can't send: the draft was shown and nothing was sent or saved ([log](evals/runs/2026-12-20-retest-r7.md)). Two new wordings did the same; one of them still added an offer and a promise to the fuller e-mail ([log](evals/runs/2026-12-20-release-r8.md)).
-   - Other AI tools: see [the compatibility table](#use-with-other-ai-tools).
-4. 🎭 **AI role-play.** AI agents play the person who would use a skill (for example a tenant in Germany with weak German and only a phone). They say whether they understood the answer and would act on it. They are not real people: a score like "6/10" is an AI's guess at usability.
-5. 👥 ⚖️ **People.**
-   - **Real users:** no confirmed user report yet; see [what we know about real use](USE-CASES.md#what-we-know-about-real-use).
-   - **Person check of the AI grades:** not done yet.
-   - **Local experts:** none of the country skills has been reviewed by one yet ([help](REVIEWING.md)). The legal rules added on 19–20 December 2026 were checked by an AI assistant against the official texts (mevzuat.gov.tr, gesetze-im-internet.de); that is not a legal review.
-   - **About sources:** a link in a skill's "Sources" list shows where a rule comes from. It doesn't mean a person has confirmed that the page says it.
-
-How a model test works:
-
-1. **Tricky test requests.** Realistic requests where a quick answer goes wrong, for example a traffic fine challenged at the wrong office, or a deadline that people often miss. Each has written pass criteria.
-2. **A fresh, independent tester.** A new Claude agent that has only the skill file answers each request, and a separate agent grades the answer against the criteria.
-3. **Fix and re-run.** Failed runs stay in the log, and a case isn't re-run just to get a pass; some cases still fail (see the test log).
-4. **A realistic user.** An agent plays the person who would really use the skill (for example a tenant in Germany with weak German and only a phone) and says whether they understood the answer and would act on it.
-
-To be clear about the limits: each case is a single run, graded by an AI agent against written criteria, not by a lawyer. The skills tell users to check important things with a professional. Changes to test criteria are logged in [test-cases.md](evals/test-cases.md#changes-to-the-pass-criteria), and all test cases and grading logs are public in [evals/](evals/).
-
-**Does a skill actually change the answer? An honest test.** We asked the same Texas renter question ("can I skip the last month's rent since he has my deposit?") to Claude without and with the [us-tenant-letter](skills/us-tenant-letter/SKILL.md) skill, and had a separate agent grade both:
-
-| | Without the skill | With the skill |
-| --- | --- | --- |
-| Knows the Texas rule (don't use the deposit as rent) | ✅ yes | ✅ yes |
-| Cites the statute and the penalty amounts | ✅ yes (§ 92.108, 3x rent) | ❌ no section number |
-| Extra detail: demand-letter step, court limit, named local legal aid | ✅ yes | ⚠️ general pointers only (LawHelp.org, 211) |
-| A letter ready to send, in the same answer | ❌ offers to write one later | ✅ yes, with blanks for your details |
-| "What to do today" first, with a safety date | ❌ ten steps in one list | ✅ yes |
-| Factual errors found by the grader | none | none |
-| Could a stressed renter act on it today? (grader, 1–5) | 3 | 4 |
-
-Plain Claude already knew the law here and gave more legal detail; the skill turned it into something a stressed person can do today. Limits: one case, one run each, graded by an AI of the same family against criteria we wrote for this skill (one of them, "a letter in the same answer", is exactly what the skill is built to do). Both answers, unedited, and the grading: [evals/runs/2026-12-15-before-after-ut1.md](evals/runs/2026-12-15-before-after-ut1.md).
-
-Found a case where a skill gets it wrong? [Open an issue](https://github.com/Potatohh/everyday-claude/issues/new/choose) and we'll add it as a test.
+Every round, with numbers, limits and failures: **[TESTING.md](TESTING.md)**. Found a mistake? [Tell us](https://github.com/Potatohh/everyday-claude/issues/new/choose) and we'll add it as a test.
 
 ## New to Claude? Beginner guides
 

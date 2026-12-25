@@ -507,13 +507,13 @@ class PackageTests(unittest.TestCase):
             raw = (out / "SHA256SUMS.txt").read_bytes()
             self.assertNotIn(b"\r", raw, "SHA256SUMS.txt must use LF on every computer")
             lines = raw.decode("utf-8").splitlines()
-            self.assertEqual(len(lines), len(skill_names()) + 1)  # 17 ZIPs and the offline form
+            self.assertEqual(len(lines), len(skill_names()) + 2)  # 17 ZIPs and the two offline forms
             for line in lines:  # the format sha256sum -c expects
                 digest, name = line.split("  ")
                 self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest)
-            form = subprocess.run(["git", "show", "HEAD:skills/turkey-official-petition/assets/dilekce-formu.html"],
-                                  cwd=ROOT, capture_output=True, check=True).stdout
-            self.assertEqual((out / "dilekce-formu.html").read_bytes(), form, "the released form must be the committed file")
+            for name, skill in (("dilekce-formu.html", "turkey-official-petition"), ("us-letter-form.html", "us-debt-credit-letter")):
+                form = subprocess.run(["git", "show", f"HEAD:skills/{skill}/assets/{name}"], cwd=ROOT, capture_output=True, check=True).stdout
+                self.assertEqual((out / name).read_bytes(), form, "the released form must be the committed file")
             ok = self.run_package("verify", "--zips", str(out))
             self.assertEqual(ok.returncode, 0, ok.stdout)
             # Upper-case hex is valid (sha256sum accepts it); a second line for one ZIP is not.

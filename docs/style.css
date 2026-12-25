@@ -149,3 +149,5 @@ footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; text-alig
 .tile .flag.code { display: inline-block; font-size: 1rem; font-weight: 800; letter-spacing: .08em; background: var(--accent-soft); color: var(--accent-dark); border-radius: 8px; padding: 6px 10px; }
 .tile.ready .flag.code { background: var(--accent); color: #fff; }
 .skill .copy { font-size: 0.9rem; margin-left: 10px; white-space: nowrap; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.group { margin: 32px 0 12px; }

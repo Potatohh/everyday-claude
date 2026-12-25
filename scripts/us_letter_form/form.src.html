@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>US dispute letter form</title>
+<!-- everyday-claude · MIT.
+     Built by scripts/build_us_letter_form.py from scripts/us_letter_form/: edit those, not this file. -->
+<style>
+/*@@FORM_CSS@@*/
+#preview .bold { font-weight: 700; }
+select { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid #8a94a1; border-radius: 6px; padding: .55rem .65rem; min-height: 2.75rem; }
+select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.next { margin-top: 1.25rem; }
+.next li { margin-bottom: .5rem; }
+@media print { @page { size: letter; margin: .75in 1in; } #preview { font-size: 11pt; line-height: 1.3; } #preview .l { min-height: 1.3em; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#preview">Skip to the letter</a>
+<p id="print-note">This letter isn't approved yet. Read the preview, tick the box, then print.</p>
+<header>
+  <h1>US dispute letter form</h1>
+  <p class="lead">Fill in the boxes and your letter appears as you type (on a phone, below the form). The letter contains only what you type or choose, plus standard sentences. Anything still missing shows as [a blank].</p>
+  <div class="note">
+    <p><strong>This page doesn't use the internet.</strong> What you type isn't sent or saved, and is gone when you close the page. Text you copy stays on your clipboard and a PDF you save stays on your device.</p>
+    <p><strong>Got court papers?</strong> Don't use this form for them. Answer the court by the date on the papers, or you can lose automatically. Free legal help: lawhelp.org.</p>
+    <p>This is information, not legal advice. No lawyer has reviewed this form. It doesn't work out deadlines.</p>
+  </div>
+</header>
+
+<main class="layout">
+<form id="f" autocomplete="off" spellcheck="false" novalidate>
+  <fieldset>
+    <legend>1. What is the problem?</legend>
+    <label class="choice"><input type="radio" name="type" value="debt" checked> <span>A debt collector says I owe money</span></label>
+    <label class="choice"><input type="radio" name="type" value="credit"> <span>My credit report has a mistake</span></label>
+    <label class="choice"><input type="radio" name="type" value="card"> <span>There is a wrong charge on my credit card</span></label>
+    <div aria-live="polite">
+      <div class="note" data-type="debt">
+        <p><strong>Look for the date on their notice.</strong> It says until when you can dispute. Mail your letter early enough to reach them by that date: they must then stop collecting until they send you verification (information that backs up the debt). After that date you can still send it, but they may not have to stop. This letter doesn't cancel the debt or stop a lawsuit.</p>
+        <p>This letter is for a <strong>collection company</strong>, not for the store, bank or hospital you first dealt with.</p>
+      </div>
+      <div class="note" data-type="credit" hidden>
+        <p><strong>Send one letter to each bureau</strong> whose report has the mistake. Free reports: annualcreditreport.com. Only dispute things that are really wrong; correct information can stay.</p>
+        <p><strong>Accounts you never opened?</strong> Start at IdentityTheft.gov instead. It's free and gives you stronger rights.</p>
+      </div>
+      <div class="note" data-type="card" hidden>
+        <p><strong>Your letter must reach the card company within 60 days</strong> after it sent the first statement with the wrong charge. Send it to the address for <strong>billing inquiries</strong>, not the one for payments.</p>
+        <p><strong>Debit card, or a card that was stolen?</strong> Call the bank now, at the number on your card. Debit cards have other, shorter time limits.</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Who gets the letter?</legend>
+    <div data-type="credit" hidden>
+      <label for="bureau">Credit bureau</label>
+      <select id="bureau"><option value="">Choose one</option></select>
+      <span class="hint">This fills in the mailing address. Check it against the address on your report.</span>
+    </div>
+    <div data-type="debt card">
+      <label for="to" id="to-label">Name of the collection company</label>
+      <input type="text" id="to">
+    </div>
+    <label for="toAddress">Their address</label>
+    <span class="hint" id="toAddress-h">The address on their letter.</span>
+    <textarea id="toAddress" rows="3" aria-describedby="toAddress-h"></textarea>
+  </fieldset>
+
+  <fieldset data-type="debt">
+    <legend>3. About the debt</legend>
+    <label for="ref-debt">Reference number on their letter</label>
+    <input type="text" id="ref-debt">
+    <label for="theirDate">Date on their letter (if you got one)</label>
+    <input type="text" id="theirDate">
+    <label for="creditor">Who they say you owe (optional)</label>
+    <input type="text" id="creditor">
+    <label for="amount-debt">Amount they say you owe (optional)</label>
+    <input type="text" id="amount-debt">
+    <label for="reason-debt">What is wrong?</label>
+    <select id="reason-debt"><option value="">Choose one</option></select>
+  </fieldset>
+
+  <fieldset data-type="credit" hidden>
+    <legend>3. What is wrong on the report?</legend>
+    <label for="ref-credit">Report or file number (if there is one)</label>
+    <input type="text" id="ref-credit">
+    <div id="items"></div>
+    <button type="button" class="add" id="item-add">+ Add another mistake</button>
+  </fieldset>
+
+  <fieldset data-type="card" hidden>
+    <legend>3. About the charge</legend>
+    <label for="last4">Last 4 digits of your card</label>
+    <span class="hint" id="last4-h">Only these four. You write the full number on the printed letter by hand.</span>
+    <input type="text" id="last4" inputmode="numeric" aria-describedby="last4-h">
+    <label for="statementDate">Date of the first statement that shows it</label>
+    <input type="text" id="statementDate">
+    <label for="merchant">Name of the charge, as the statement shows it</label>
+    <input type="text" id="merchant">
+    <label for="chargeDate">Date of the charge (optional)</label>
+    <input type="text" id="chargeDate">
+    <label for="amount-card">Amount you dispute</label>
+    <input type="text" id="amount-card">
+    <label for="reason-card">What is wrong?</label>
+    <select id="reason-card"><option value="">Choose one</option></select>
+  </fieldset>
+
+  <fieldset data-type="debt card">
+    <legend>4. Anything to add? (optional)</legend>
+    <span class="hint" id="details-h">Short facts in your own words. Leave out anything you aren't sure about.</span>
+    <div id="details"></div>
+    <button type="button" class="add" id="detail-add">+ Add another fact</button>
+    <div data-type="debt">
+      <label class="choice"><input type="checkbox" id="noWork"> <span>Ask them not to call me at work</span></label>
+      <label class="choice"><input type="checkbox" id="mailOnly"> <span>Ask them to contact me only by mail</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>5. Copies you will enclose</legend>
+    <span class="hint">Send copies and keep the originals. Only documents with the box ticked are listed in the letter.</span>
+    <span class="hint" data-type="credit" hidden>Bureaus usually ask for a copy of your ID and something that shows your address, such as a bill, plus proof of the mistake.</span>
+    <div id="enclosures"></div>
+    <button type="button" class="add" id="enclosure-add">+ Add a document</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>6. You</legend>
+    <span class="hint">You can leave these blank and write them on the paper by hand. Never type your Social Security number here.</span>
+    <label for="name">Your name</label>
+    <input type="text" id="name">
+    <label for="address">Your mailing address</label>
+    <textarea id="address" rows="2"></textarea>
+    <label for="date">Date of the letter</label>
+    <input type="text" id="date">
+    <button type="button" class="add" id="today">Use today's date</button>
+  </fieldset>
+</form>
+
+<section class="preview-pane card" aria-labelledby="preview-title">
+  <h2 id="preview-title">Your letter</h2>
+  <div aria-live="polite"><div class="warnings" id="warnings" hidden>
+    <strong>Please check:</strong>
+    <ul id="warning-list"></ul>
+  </div></div>
+  <div id="preview" translate="no" tabindex="0" role="document" aria-label="Your letter"></div>
+  <div class="confirm">
+    <label class="choice" id="stop-wrap" hidden><input type="checkbox" id="stop-ok"> <span>I read the "Stop" note above, and this letter is still the one I need.</span></label>
+    <label class="choice"><input type="checkbox" id="ok"> <span>I read the whole letter. Everything in it is true.</span></label>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">Read the letter and tick the box to copy or print it.</p>
+  <div class="actions">
+    <button type="button" class="primary" id="print" disabled>Print / save as PDF</button>
+    <button type="button" class="primary" id="copy" disabled>Copy the text</button>
+    <button type="button" class="danger" id="clear">Clear the form</button>
+  </div>
+  <div class="next">
+    <h2>After you print it</h2>
+    <ol>
+      <li>Fill in the blanks by hand and sign it. Make a copy or take a photo of every page.</li>
+      <li>Mail it at a post office by <strong>certified mail with a return receipt</strong>. That proves when they got it.</li>
+      <li data-type="debt">Keep every letter they send. If court papers ever arrive, answer the court by the date on them.</li>
+      <li data-type="credit" hidden>The bureau usually has 30 days from the day it gets your letter, sometimes 45, and must send you the result. You can send the company that reported the mistake a letter too.</li>
+      <li data-type="card" hidden>Keep paying the rest of your bill. You can hold back the amount you dispute while they investigate. They must answer within 30 days and finish within two billing cycles (90 days at most).</li>
+      <li>Not solved? You can complain to the Consumer Financial Protection Bureau: consumerfinance.gov/complaint.<span data-type="credit" hidden> For credit reports it first wants you to dispute with the bureau and wait for the answer, or 45 days.</span></li>
+    </ol>
+    <details><summary>Where these rules come from</summary>
+      <p data-type="debt">Fair Debt Collection Practices Act, 15 U.S.C. §§ 1692c, 1692e(8) and 1692g; Regulation F, 12 CFR §§ 1006.6, 1006.14(h), 1006.34 and 1006.38. They cover personal, family and household debts.</p>
+      <p data-type="credit" hidden>Fair Credit Reporting Act, 15 U.S.C. §§ 1681c-2, 1681i and 1681j.</p>
+      <p data-type="card" hidden>Fair Credit Billing Act, 15 U.S.C. §§ 1666 and 1666a; Regulation Z, 12 CFR § 1026.13.</p>
+      <p>These are federal rules, the same in every state. Your state may give you more rights. An AI assistant checked them against the official texts on @@CHECKED@@; no lawyer has.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>everyday-claude · MIT license. No lawyer has reviewed this form.</p>
+</footer>
+
+<script>
+/*@@LETTER_CORE@@*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = window.LetterCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("f"), type = "", current = null, approved = false, counter = 0;
+
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function map(list, fn) { return Array.prototype.map.call(list, fn); }
+  function options(select, choices) {
+    Object.keys(choices).forEach(function (k) { select.appendChild(el("option", { value: k }, Array.isArray(choices[k]) ? choices[k][0] : k)); });
+  }
+
+  options($("reason-debt"), C.REASONS.debt);
+  options($("reason-card"), C.REASONS.card);
+  options($("bureau"), C.BUREAUS);
+
+  var NAMES = { details: "Fact", items: "Mistake", enclosures: "Document" };
+  function renumber(list) {
+    each(list.children, function (r, i) {
+      var name = NAMES[list.id] + " " + (i + 1);
+      r.querySelector(".row-title").textContent = name;
+      r.querySelector(".row-head button").setAttribute("aria-label", "Remove " + name.toLowerCase());
+    });
+  }
+  function row(listId) {
+    var list = $(listId), id = listId + "-" + (++counter);
+    var r = el("div", { "class": "row" }), head = el("div", { "class": "row-head" });
+    var remove = el("button", { type: "button", "class": "small" }, "Remove");
+    remove.addEventListener("click", function () { r.remove(); renumber(list); changed(); });
+    var single = listId !== "items";
+    head.appendChild(el(single ? "label" : "strong", single ? { "for": id, "class": "row-title" } : { "class": "row-title" }));
+    head.appendChild(remove);
+    r.appendChild(head);
+    var field = function (key, label, node) {
+      node.id = id + "-" + key;
+      node.setAttribute("data-key", key);
+      var box = el("div", { "data-field": key });
+      box.appendChild(el("label", { "for": node.id }, label));
+      box.appendChild(node);
+      r.appendChild(box);
+    };
+    if (listId === "details") r.appendChild(el("textarea", { id: id, rows: "2", "aria-describedby": "details-h" }));
+    if (listId === "enclosures") {
+      r.appendChild(el("input", { type: "text", id: id, "class": "doc" }));
+      var choice = el("label", { "class": "choice" });
+      choice.appendChild(el("input", { type: "checkbox", "class": "attach" }));
+      choice.appendChild(el("span", {}, "I will enclose a copy"));
+      r.appendChild(choice);
+    }
+    if (listId === "items") {
+      field("company", "Company name, as the report shows it", el("input", { type: "text" }));
+      field("last4", "Last 4 digits of the account (if shown)", el("input", { type: "text", inputmode: "numeric" }));
+      field("wrong", "What is wrong?", el("textarea", { rows: "2" }));
+      var fix = el("select", {});
+      fix.appendChild(el("option", { value: "" }, "Choose one"));
+      options(fix, C.FIXES);
+      field("fix", "What should they do?", fix);
+      field("should", "What should it say?", el("input", { type: "text" }));
+    }
+    list.appendChild(r);
+    renumber(list);
+    return r;
+  }
+
+  function value(id) { return $(id).value; }
+  function collect() {
+    var t = form.querySelector("input[name=type]:checked").value;
+    return {
+      type: t, name: value("name"), address: value("address"), date: value("date"),
+      to: t === "credit" ? value("bureau") : value("to"), toAddress: value("toAddress"),
+      ref: t === "credit" ? value("ref-credit") : value("ref-debt"), theirDate: value("theirDate"), creditor: value("creditor"),
+      amount: t === "card" ? value("amount-card") : value("amount-debt"), last4: value("last4"), statementDate: value("statementDate"),
+      merchant: value("merchant"), chargeDate: value("chargeDate"),
+      reason: t === "credit" ? "" : value("reason-" + t),
+      details: map($("details").querySelectorAll("textarea"), function (x) { return x.value; }),
+      items: map($("items").children, function (r) {
+        var o = {};
+        each(r.querySelectorAll("[data-key]"), function (x) { o[x.getAttribute("data-key")] = x.value; });
+        return o;
+      }),
+      enclosures: map($("enclosures").children, function (r) { return { name: r.querySelector(".doc").value, attach: r.querySelector(".attach").checked }; }),
+      noWork: $("noWork").checked, mailOnly: $("mailOnly").checked
+    };
+  }
+
+  function applyType(next) {
+    each($("items").children, function (r) {
+      r.querySelector("[data-field=should]").hidden = r.querySelector("[data-key=fix]").value !== "correct";
+    });
+    if (next === type) return;
+    // The address belongs to one recipient: it must not follow the user to another letter.
+    if (type) { $("to").value = ""; $("toAddress").value = ""; $("bureau").value = ""; }
+    type = next;
+    each(document.querySelectorAll("[data-type]"), function (n) { n.hidden = n.getAttribute("data-type").split(" ").indexOf(type) === -1; });
+    $("to-label").textContent = type === "card" ? "Name of the card company or bank" : "Name of the collection company";
+    $("toAddress-h").textContent = { debt: "The address on their letter.", credit: "Filled in when you choose a bureau.",
+      card: "On your statement, look for \"billing inquiries\" or \"billing errors\". Not the payment address." }[type];
+  }
+
+  // Placeholders are highlighted; every piece is set with textContent, never as HTML.
+  function fillLine(div, text) {
+    var re = /\[[^\]\n]*\]/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) div.appendChild(document.createTextNode(text.slice(last, m.index)));
+      div.appendChild(el("span", { "class": "ph blank" }, m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) div.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  var EMPTY = {};
+  function untouched(d) {
+    var e = EMPTY[d.type] || (EMPTY[d.type] = C.render(C.normalize({ type: d.type })));
+    return C.render(d) === e && !d.enclosures.length;
+  }
+  var shown = "";
+  function refresh() {
+    var raw = collect();
+    applyType(raw.type);
+    raw = collect();
+    current = C.normalize(raw);
+    var box = $("preview");
+    clear(box);
+    C.lines(current).forEach(function (line) {
+      var div = el("div", { "class": "l " + line.a });
+      fillLine(div, line.t);
+      box.appendChild(div);
+    });
+    var w = C.warnings(current);
+    // Rebuilt only when it changes, so a screen reader doesn't repeat it on every key press.
+    if (w.join("\n") !== shown) {
+      shown = w.join("\n");
+      clear($("warning-list"));
+      w.forEach(function (x) { $("warning-list").appendChild(el("li", {}, x)); });
+    }
+    $("warnings").hidden = !w.length;
+    var stop = C.stop(current);
+    $("stop-wrap").hidden = !stop;
+    if (!stop) $("stop-ok").checked = false;
+  }
+
+  function status(kind, text) { $("status").className = "status" + (kind ? " " + kind : ""); $("status").textContent = text; }
+  function buttons() {
+    $("copy").disabled = $("print").disabled = !approved;
+    document.body.classList.toggle("approved", approved);
+  }
+  // Any change after approval cancels it.
+  function changed() {
+    refresh();
+    if (approved || $("ok").checked) {
+      approved = false;
+      $("ok").checked = false;
+      status("changed", "Something changed. Read the letter again and tick the box.");
+    }
+    buttons();
+  }
+  form.addEventListener("input", changed);
+  form.addEventListener("change", changed);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  $("stop-ok").addEventListener("change", changed);
+  $("bureau").addEventListener("change", function () { $("toAddress").value = C.BUREAUS[this.value] || ""; });
+
+  $("ok").addEventListener("change", function () {
+    approved = false;
+    if (this.checked && C.stop(current) && !$("stop-ok").checked) {
+      this.checked = false;
+      status("changed", "First read the \"Stop\" note above the letter. If this is still the right letter, tick the box under it.");
+    } else if (this.checked) {
+      approved = true;
+      status("ok", "You can print or copy it now." + (/\[[^\]\n]+\]/.test(C.render(current)) ? " Some blanks are still open: they print as empty lines to fill in by hand." : ""));
+    } else status("", "Read the letter and tick the box to copy or print it.");
+    buttons();
+  });
+
+  function fallbackCopy(text) {
+    var area = el("textarea", { readonly: "", "aria-hidden": "true" });
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  $("copy").addEventListener("click", function () {
+    if (!approved) return;
+    var text = C.render(current);
+    var done = function () { status("ok", "Copied. You can paste it into an email or a document."); };
+    var fail = function () {
+      if (fallbackCopy(text)) done();
+      else status("changed", "Copying didn't work. Select the text of the letter and copy it yourself.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+    else fail();
+  });
+  $("print").addEventListener("click", function () { if (approved) window.print(); });
+  $("clear").addEventListener("click", function () { if (window.confirm("Delete everything you typed?")) wipe(); });
+  $("today").addEventListener("click", function () {
+    $("date").value = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    changed();
+  });
+  each([["detail-add", "details"], ["item-add", "items"], ["enclosure-add", "enclosures"]], function (p) {
+    $(p[0]).addEventListener("click", function () { row(p[1]).querySelector("input, textarea").focus(); changed(); });
+  });
+
+  function wipe() {
+    form.reset();
+    each(["details", "items", "enclosures"], function (id) { clear($(id)); });
+    row("details");
+    row("items");
+    $("ok").checked = false;
+    approved = false;
+    refresh();
+    buttons();
+    status("", "Read the letter and tick the box to copy or print it.");
+  }
+  // The Back button can bring back a page the user had left, with the name and address still in it.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) wipe(); });
+  window.addEventListener("beforeunload", function (e) {
+    if (current && !untouched(current)) { e.preventDefault(); e.returnValue = ""; }
+  });
+  // Start empty and unapproved, even if the browser restored earlier values.
+  wipe();
+  // Our own links can open the form with one letter chosen: #debt, #credit or #card.
+  if (C.TYPES.hasOwnProperty(location.hash.slice(1))) {
+    form.querySelector("input[value=" + location.hash.slice(1) + "]").checked = true;
+    changed();
+  }
+})();
+</script>
+</body>
+</html>

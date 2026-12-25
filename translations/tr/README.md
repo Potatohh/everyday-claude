@@ -22,7 +22,9 @@ Türkiye'ye özel üç skill var. Her biri doğru yolu, yasal süreleri ve nerey
 
 Bu üç skill'i Türkiye'de henüz bir avukat incelemedi. Bir hata görürsen [bildir ya da incele](../../REVIEWING.md).
 
-**Deneme sürümü: çevrimdışı dilekçe formu (isteğe bağlı).** Skill'leri kullanmanın ana yolu yine Claude'a sohbette sormak. [v0.14.0-rc.2 ön sürümü](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.2), dilekçe skill'ine kutuları doldurarak kullanılan bir form ekliyor (`dilekce-formu.html`: tarayıcıda açılır, internete bağlanmaz, hiçbir şey kaydetmez). Yukarıdaki ZIP bağlantıları hâlâ kararlı v0.13.0 sürümünü verir; onda form yok. İndirmeden denemek için: [formu sitede aç](https://potatohh.github.io/everyday-claude/tr/dilekce/) (formun en yeni hâli; açmak için internet gerekir, ama sayfa yazdıklarını göndermez ve kaydetmez). Nasıl deneyeceğin: [test rehberi](../../evals/field-test-petition.md). Denerken ve bildirirken yalnızca uydurma bilgi kullan; gerçek adını, T.C. numaranı, adresini ya da gerçek bir resmî belgeyi paylaşma. Bilinen sınırlamalar [İngilizce README'de](../../README.md#optional-an-offline-petition-form-pre-release).
+**Kurulumsuz dilekçe formu:** [formu sitede aç](https://potatohh.github.io/everyday-claude/tr/dilekce/), kutuları doldur, dilekçe sen yazdıkça oluşsun. Sayfa yazdıklarını göndermez ve kaydetmez. İnternetsiz kullanmak istersen [dosyasını indir](https://github.com/Potatohh/everyday-claude/releases/latest/download/dilekce-formu.html). Hâlâ deneme sürümü: bir avukat incelemedi, gerçek bir iş için her satırı ve süreyi kendin kontrol et. [Bilinen sınırlar (İngilizce)](../../TESTING.md#known-limits-of-the-turkish-petition-skill-and-form) · [Dene ve bize yaz](../../evals/field-test-petition.md) (yalnızca uydurma bilgiyle).
+
+**ABD'de mi yaşıyorsun?** 🇺🇸 Borç tahsilatçısına, kredi raporundaki hataya ya da kredi kartındaki yanlış çekime itiraz için [İngilizce mektup formu](https://potatohh.github.io/everyday-claude/us/letters/).
 
 **Almanya'da mı oturuyorsun?** 🇩🇪 Mektupları Almanca yazan, sana Türkçe açıklayan 4 skill:
 

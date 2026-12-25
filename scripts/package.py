@@ -44,7 +44,10 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 # Release files that are not ZIPs: {file name in the release: path in the repository}.
-STANDALONE = {"dilekce-formu.html": "skills/turkey-official-petition/assets/dilekce-formu.html"}
+STANDALONE = {
+    "dilekce-formu.html": "skills/turkey-official-petition/assets/dilekce-formu.html",
+    "us-letter-form.html": "skills/us-debt-credit-letter/assets/us-letter-form.html",
+}
 
 
 def git(*args, binary=False):
