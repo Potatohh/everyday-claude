@@ -4,6 +4,8 @@
 
 **Przetestowane skille dla Claude do codziennych spraw urzędowych, kraj po kraju, oraz proste poradniki dla osób nieprogramujących.**
 
+🇺🇸 **Mieszkasz w USA?** [Formularz listu po angielsku](https://potatohh.github.io/everyday-claude/us/letters/) do firmy windykacyjnej, w sprawie błędu w raporcie kredytowym lub błędnego obciążenia karty kredytowej. Bez instalowania.
+
 🌐 [Strona internetowa (po angielsku)](https://potatohh.github.io/everyday-claude/) · 🗺️ [Tabela krajów](../../README.md#countries) · ➕ [Dodaj swój kraj](../../ADD-YOUR-COUNTRY.md) · 🗳️ [Zagłosuj: który kraj następny?](https://github.com/Potatohh/everyday-claude/discussions/24)
 
 > **Informacja, a nie porada prawna.** Skille pomagają zrozumieć kolejne kroki i napisać pismo; nie zastępują prawnika ani bezpłatnego punktu porad prawnych. Przepisy i kwoty się zmieniają: każdy skill zawiera linki do oficjalnych źródeł, dlatego zawsze sprawdź termin obowiązujący w Twojej sprawie. Żaden skill krajowy nie został jeszcze zweryfikowany przez lokalnego eksperta. Pracujesz z takimi przepisami lub masz to doświadczenie za sobą? [Zweryfikuj skill](../../REVIEWING.md) — umieścimy Twoje imię i nazwisko lub nick w podziękowaniach.
@@ -86,7 +88,7 @@ W Claude Code wpisz:
 /plugin install everyday-skills@everyday-skills
 ```
 
-Korzystasz tylko z aplikacji Claude (claude.ai, aplikacja desktopowa lub telefon)? Nie potrzebujesz Claude Code: pobierz plik ZIP wybranego skilla (nie rozpakowuj go) i prześlij w **Plugins → Add → Upload plugin** (nazwy w angielskiej aplikacji webowej z grudnia 2026; menu może się różnić). Instrukcja krok po kroku (po angielsku): [Używanie tych skilli w aplikacji Claude](../../guides/08-skills-in-the-claude-app.md).
+Korzystasz tylko z aplikacji Claude (claude.ai lub aplikacja desktopowa)? Nie potrzebujesz Claude Code: pobierz plik ZIP wybranego skilla (nie rozpakowuj go) i prześlij w **Plugins → Add → Upload plugin** (nazwy w angielskiej aplikacji webowej z grudnia 2026; menu może się różnić). Instrukcja krok po kroku (po angielsku): [Używanie tych skilli w aplikacji Claude](../../guides/08-skills-in-the-claude-app.md).
 
 ## Używaj w innych narzędziach AI
 
@@ -96,7 +98,7 @@ Skille to zwykłe pliki tekstowe w otwartym formacie [Agent Skills](https://agen
 - **Codex:** sam wybrał właściwy skill w 17 na 17 zapytań i żadnego przy zapytaniu niezwiązanym. Test wykonano na przedpremierowej wersji Codex CLI na Windows ([log](../../evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026), po angielsku).
 - **Pozostałe narzędzia:** ich oficjalna dokumentacja wskazuje obsługę tego formatu, ale **działanie nie zostało jeszcze potwierdzone testem**.
 
-Instrukcja instalacji, aktualizacji i usuwania krok po kroku (Windows, Mac, Linux; jeden skill lub wszystkie): [poradnik](../../guides/11-use-with-other-ai-tools.md) (po angielsku). Status każdego narzędzia i linki do dokumentacji: [tabela zgodności](../../README.md#use-with-other-ai-tools) (po angielsku). Używasz któregoś z nich? Przetestuj skill i [zgłoś wynik](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): bez programowania.
+Instrukcja instalacji, aktualizacji i usuwania krok po kroku (Windows, Mac, Linux; jeden skill lub wszystkie): [poradnik](../../guides/11-use-with-other-ai-tools.md) (po angielsku). Status każdego narzędzia i linki do dokumentacji: [tabela zgodności](../../COMPATIBILITY.md) (po angielsku). Używasz któregoś z nich? Przetestuj skill i [zgłoś wynik](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml): bez programowania.
 
 ## Jak pomóc
 

@@ -23,6 +23,7 @@ compare: for each ZIP, checks the file list against the skill folder at
          <ref>, then each file twice: raw bytes (identical?) and text with
          line endings normalised (same words?). A ZIP that differs only in
          CRLF/LF is reported as "text equal, bytes differ", not as equal.
+         Files in STANDALONE must be there and byte-identical.
 verify:  checks every ZIP (and STANDALONE file) in a folder against the
          SHA256SUMS.txt in it
          (listed but missing, changed, not listed, or listed twice).
@@ -44,7 +45,10 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)
 # Release files that are not ZIPs: {file name in the release: path in the repository}.
-STANDALONE = {"dilekce-formu.html": "skills/turkey-official-petition/assets/dilekce-formu.html"}
+STANDALONE = {
+    "dilekce-formu.html": "skills/turkey-official-petition/assets/dilekce-formu.html",
+    "us-letter-form.html": "skills/us-debt-credit-letter/assets/us-letter-form.html",
+}
 
 
 def git(*args, binary=False):
@@ -207,6 +211,13 @@ def compare(ref, zips_dir):
         print(f"{zpath.name}: {'; '.join(verdicts)}"
               + (f"; extra files {extra}" if extra else "")
               + (f"; missing files {missing}" if missing else ""))
+    for name, path in sorted(STANDALONE.items()):
+        if not git("ls-tree", "--name-only", ref, "--", path).strip():
+            continue
+        copy = Path(zips_dir) / name
+        same = copy.is_file() and copy.read_bytes() == git("show", f"{ref}:{path}", binary=True)
+        print(f"{name}: {'bytes identical' if same else 'MISSING OR DIFFERENT'}")
+        problems += not same
     print(f"\n{len(zips)} ZIPs compared with {ref}: "
           + ", ".join(f"{n} {k}" for k, n in counts.items())
           + f"; {problems} problem(s).")

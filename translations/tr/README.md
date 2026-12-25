@@ -22,7 +22,9 @@ Türkiye'ye özel üç skill var. Her biri doğru yolu, yasal süreleri ve nerey
 
 Bu üç skill'i Türkiye'de henüz bir avukat incelemedi. Bir hata görürsen [bildir ya da incele](../../REVIEWING.md).
 
-**Deneme sürümü: çevrimdışı dilekçe formu (isteğe bağlı).** Skill'leri kullanmanın ana yolu yine Claude'a sohbette sormak. [v0.14.0-rc.2 ön sürümü](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.2), dilekçe skill'ine kutuları doldurarak kullanılan bir form ekliyor (`dilekce-formu.html`: tarayıcıda açılır, internete bağlanmaz, hiçbir şey kaydetmez). Yukarıdaki ZIP bağlantıları hâlâ kararlı v0.13.0 sürümünü verir; onda form yok. İndirmeden denemek için: [formu sitede aç](https://potatohh.github.io/everyday-claude/tr/dilekce/) (formun en yeni hâli; açmak için internet gerekir, ama sayfa yazdıklarını göndermez ve kaydetmez). Nasıl deneyeceğin: [test rehberi](../../evals/field-test-petition.md). Denerken ve bildirirken yalnızca uydurma bilgi kullan; gerçek adını, T.C. numaranı, adresini ya da gerçek bir resmî belgeyi paylaşma. Bilinen sınırlamalar [İngilizce README'de](../../README.md#optional-an-offline-petition-form-pre-release).
+**Kurulumsuz dilekçe formu:** [formu sitede aç](https://potatohh.github.io/everyday-claude/tr/dilekce/), kutuları doldur, dilekçe sen yazdıkça oluşsun. Sayfa yazdıklarını göndermez ve kaydetmez. İnternetsiz kullanmak istersen [dosyasını indir](https://github.com/Potatohh/everyday-claude/releases/latest/download/dilekce-formu.html). Hâlâ deneme sürümü: bir avukat incelemedi, gerçek bir iş için her satırı ve süreyi kendin kontrol et. [Bilinen sınırlar (İngilizce)](../../TESTING.md#known-limits-of-the-turkish-petition-skill-and-form) · [Dene ve bize yaz](../../evals/field-test-petition.md) (yalnızca uydurma bilgiyle).
+
+**ABD için mektup formu** 🇺🇸 Borç tahsilatçısına, kredi raporundaki hataya ya da kredi kartındaki yanlış çekime itiraz için [İngilizce mektup formu](https://potatohh.github.io/everyday-claude/us/letters/).
 
 **Almanya'da mı oturuyorsun?** 🇩🇪 Mektupları Almanca yazan, sana Türkçe açıklayan 4 skill:
 
@@ -115,7 +117,7 @@ Skill'ler açık [Agent Skills](https://agentskills.io) biçiminde düz metin do
 - **Codex:** 17 isteğin 17'sinde doğru skill'i kendisi açtı, ilgisiz istekte hiçbirini açmadı. Test, Codex'in Windows'taki deneme (ön sürüm) CLI'ı ile yapıldı. İlk denemedeki dosya okuma hatası büyük olasılıkla bizim test düzenimizden kaynaklanıyordu ([test kaydı](../../evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026), İngilizce).
 - **Diğerleri:** resmî belgelerine göre aynı biçimi okuyorlar ama **kullanımları henüz doğrulanmadı**.
 
-Adım adım kurulum, güncelleme ve kaldırma (Windows, Mac, Linux; tek skill ya da hepsi): [Başka yapay zekâ araçlarında kullanmak](../../guides/11-use-with-other-ai-tools.md) (İngilizce). Tüm araçların durumu ve belge bağlantıları: [uyumluluk tablosu](../../README.md#use-with-other-ai-tools) (İngilizce). Bu araçlardan birini kullanıyorsan bir skill'i dene ve [sonucu bildir](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml). Yaklaşık 10 dakika sürer, kod gerekmez.
+Adım adım kurulum, güncelleme ve kaldırma (Windows, Mac, Linux; tek skill ya da hepsi): [Başka yapay zekâ araçlarında kullanmak](../../guides/11-use-with-other-ai-tools.md) (İngilizce). Tüm araçların durumu ve belge bağlantıları: [uyumluluk tablosu](../../COMPATIBILITY.md) (İngilizce). Bu araçlardan birini kullanıyorsan bir skill'i dene ve [sonucu bildir](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml). Yaklaşık 10 dakika sürer, kod gerekmez.
 
 ## Bu projeyi neden yaptım
 

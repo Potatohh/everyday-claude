@@ -2,7 +2,7 @@
 
 **In short:** the skills in this project are plain text files in the open [Agent Skills](https://agentskills.io) format: a folder with one `SKILL.md` file inside. Many AI tools besides Claude read this format. For most of them, you install the skills by copying the skill folders into **one shared folder** on your computer: `.agents/skills` in your home folder.
 
-**What has been tested:** see the [compatibility table](../README.md#use-with-other-ai-tools) in the README. Besides Claude, nine tools are **verified** in their command-line versions (we ran our skills in them once per check, mostly from a project folder rather than the home folder used below). The others are **documented only**: their official docs say they read this format, but use is not verified yet. If you use one of them, you can [report how it went](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml) (no coding).
+**What has been tested:** see the [compatibility table](../COMPATIBILITY.md). Besides Claude, nine tools are **verified** in their command-line versions (we ran our skills in them once per check, mostly from a project folder rather than the home folder used below). The others are **documented only**: their official docs say they read this format, but use is not verified yet. If you use one of them, you can [report how it went](https://github.com/Potatohh/everyday-claude/issues/new?template=compatibility-report.yml) (no coding).
 
 Using Claude? You don't need this guide: see [How to use them](../README.md#how-to-use-them). These steps need a computer; on a phone, you can try the Claude app ([guide 8](08-skills-in-the-claude-app.md)), but we haven't tested uploading a skill from a phone.
 
@@ -181,7 +181,7 @@ The download is the current version of the project on GitHub (the `main` branch)
 2. Ask: *"List the skills you can use."* Our skills (formal-letter, plain-language, us-tenant-letter…) should be in the list. Some tools have a command for this (below), which is more reliable than asking.
 3. Ask normally, for example *"My landlord won't return my deposit, help me write to him."* A good tool picks the matching skill by itself. If it doesn't, name it: *"Use the us-tenant-letter skill."*
 
-Tool-specific notes, from each tool's official docs (not tested by us unless the [table](../README.md#use-with-other-ai-tools) says so):
+Tool-specific notes, from each tool's official docs (not tested by us unless the [table](../COMPATIBILITY.md) says so):
 
 - **OpenAI Codex:** call a skill on purpose with `$` and its name, for example `$resume-builder`. If a new skill doesn't show up, restart Codex. In our test (a pre-release Codex CLI on Windows, one run per skill), Codex picked and opened the right skill by itself for all 17 skills, and followed it fully in 12 ([test log](../evals/runs/2026-12-16-other-tools-compat.md#codex-cli-17-skill-run-17-december-2026)). If it ever doesn't use a skill, name it with `$`. On Windows, Codex reads skill files through its Windows sandbox; if it refuses to run commands, set up its Windows sandbox as the Codex documentation describes. [Docs](https://developers.openai.com/codex/skills)
 - **OpenCode:** no setup needed; it also reads `~/.claude/skills`. [Docs](https://opencode.ai/docs/skills/)

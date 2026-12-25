@@ -1,8 +1,8 @@
-# Dilekçe skill'ini ve formunu deneyin (v0.14.0-rc.2)
+# Dilekçe skill'ini ve formunu deneyin (v0.14.0)
 
-*For maintainers, in English: a short guide for real users to try the turkey-official-petition pre-release (the chat route and the optional offline form) with made-up details, and report back through the [feedback form](https://github.com/Potatohh/everyday-claude/issues/new?template=petition-rc-feedback.yml). The rest is in Turkish, for the people who write dilekçe.*
+*For maintainers, in English: a short guide for real users to try the turkey-official-petition skill (the chat route and the optional offline form) with made-up details, and report back through the [feedback form](https://github.com/Potatohh/everyday-claude/issues/new?template=petition-rc-feedback.yml). The rest is in Turkish, for the people who write dilekçe.*
 
-Bu bir **deneme sürümü** (ön sürüm). Amacımız, dilekçenin sizin yazmadığınız bir şeyi içerip içermediğini gerçek kullanıcılarla görmek. Yaklaşık 15 dakika sürer, kod bilmeniz gerekmez.
+Bu formu henüz gerçek kullanıcılar ve avukatlar denemedi. Amacımız, dilekçenin sizin yazmadığınız bir şeyi içerip içermediğini gerçek kullanıcılarla görmek. Yaklaşık 15 dakika sürer, kod bilmeniz gerekmez.
 
 ## Önce bunu okuyun
 
@@ -16,9 +16,9 @@ Bu bir **deneme sürümü** (ön sürüm). Amacımız, dilekçenin sizin yazmad�
 
 Skill'i kullanmanın ana yolu, yapay zekâya sohbette sormak.
 
-1. Skill'i ön sürümden kurun:
-   - **Claude uygulaması:** [ön sürüm sayfasından](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.2) `turkey-official-petition.zip` dosyasını indirin, açmadan yükleyin: **Keşfet → Eklentileriniz → Ekle**, sonra açılan menüdeki yükleme seçeneği (İngilizce arayüzde **Plugins → Add → Upload plugin**; Türkçe adını doğrulamadık, gördüğünüz adı geri bildirimde yazın) ([rehber 8](../guides/08-skills-in-the-claude-app.md)).
-   - **Başka bir yapay zekâ aracı:** [rehber 11](../guides/11-use-with-other-ai-tools.md)'deki adımları izleyin. Rehberdeki "Want one fixed version instead" kısmında `refs/tags/v0.14.0-rc.2.zip` ve `everyday-claude-0.14.0-rc.2` yazın.
+1. Skill'i kurun:
+   - **Claude uygulaması:** [sürüm sayfasından](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0) `turkey-official-petition.zip` dosyasını indirin, açmadan yükleyin: **Keşfet → Eklentileriniz → Ekle**, sonra açılan menüdeki yükleme seçeneği (İngilizce arayüzde **Plugins → Add → Upload plugin**; Türkçe adını doğrulamadık, gördüğünüz adı geri bildirimde yazın) ([rehber 8](../guides/08-skills-in-the-claude-app.md)).
+   - **Başka bir yapay zekâ aracı:** [rehber 11](../guides/11-use-with-other-ai-tools.md)'deki adımları izleyin. Rehberdeki "Want one fixed version instead" kısmında `refs/tags/v0.14.0.zip` ve `everyday-claude-0.14.0` yazın.
 2. Uydurma bir örnekle isteyin. Örneğin:
 
    > su faturam bu ay 2400 geldi, önceden 950 civarıydı. dilekçe yazar mısın
@@ -34,9 +34,9 @@ Skill'i kullanmanın ana yolu, yapay zekâya sohbette sormak.
 
 Kutuları doldurmayı tercih edenler için.
 
-**En kolayı:** [formu sitede açın](https://potatohh.github.io/everyday-claude/tr/dilekce/); indirmeniz gerekmez, doğrudan 3. adıma geçin. Burada da uydurma bilgi kullanın. Sitedeki form en yeni hâlidir, indirilen ön sürümden farklı olabilir. İnternetsiz çalışan dosyayı denemek isterseniz 1. adımdan başlayın.
+**En kolayı:** [formu sitede açın](https://potatohh.github.io/everyday-claude/tr/dilekce/); indirmeniz gerekmez, doğrudan 3. adıma geçin. Burada da uydurma bilgi kullanın. Sitedeki form en yeni hâlidir, indirilen dosyadan farklı olabilir. İnternetsiz çalışan dosyayı denemek isterseniz 1. adımdan başlayın.
 
-1. [Ön sürüm sayfasından](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0-rc.2) `dilekce-formu.html` dosyasını indirin. (Aynı dosya `turkey-official-petition.zip` içinde, `assets` klasöründe de var.)
+1. [Sürüm sayfasından](https://github.com/Potatohh/everyday-claude/releases/tag/v0.14.0) `dilekce-formu.html` dosyasını indirin. (Aynı dosya `turkey-official-petition.zip` içinde, `assets` klasöründe de var.)
 2. Dosyaya çift tıklayın; tarayıcıda açılır. İnternet gerekmez, hiçbir şey kurmanız gerekmez.
    - Telefonda indirilen dosyayı "Dosyalar" uygulamasından açmayı deneyin. Bazı telefonlar yerel HTML dosyasını açmayabilir; böyle olursa bunu da bildirin.
 3. Şu küçük denemeleri yapın:

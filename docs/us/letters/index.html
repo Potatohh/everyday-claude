@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Free US dispute letter: debt collector, credit report, card</title>
+<meta name="description" content="Fill in the boxes and get a letter to a debt collector, credit bureau or credit card company. Free, no account, and nothing you type is sent or saved.">
+<link rel="canonical" href="https://potatohh.github.io/everyday-claude/us/letters/">
+<meta property="og:title" content="Free US dispute letter form">
+<meta property="og:description" content="Debt collector, credit report mistake or wrong credit card charge: fill in the boxes, print, sign, mail.">
+<meta property="og:image" content="https://potatohh.github.io/everyday-claude/img/social-preview.png">
+<meta property="og:url" content="https://potatohh.github.io/everyday-claude/us/letters/">
+<!-- everyday-claude · MIT.
+     Built by scripts/build_us_letter_form.py from scripts/us_letter_form/: edit those, not this file.
+
+MIT License
+
+Copyright (c) 2026 everyday-claude contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. -->
+<style>
+:root {
+  --ink: #1b1f24; --muted: #4a5360; --line: #c9d0d8; --soft: #f3f5f8; --paper: #ffffff;
+  --accent: #1d5aa6; --accent-ink: #ffffff; --warn-bg: #fff6e0; --warn-line: #b7791f;
+  --ok-bg: #e8f5ec; --ok-line: #2f7a46; --focus: #9a6700;
+}
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body { margin: 0; color: var(--ink); background: var(--soft);
+  font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem .75rem; z-index: 10; }
+header, main, footer { max-width: 76rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.25rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 .5rem; }
+h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
+p { margin: 0 0 .75rem; }
+.lead { color: var(--muted); max-width: 46rem; }
+.note { border-left: 4px solid var(--warn-line); background: var(--warn-bg); padding: .75rem 1rem; border-radius: 6px; max-width: 52rem; }
+.note p:last-child { margin: 0; }
+.note[hidden] { display: none; }
+summary { cursor: pointer; margin: 0 0 .75rem; }
+details p, .note details p:last-child { margin: 0 0 .75rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1rem; padding-bottom: 2rem; }
+@media (min-width: 60rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .preview-pane { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+}
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; }
+fieldset { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); margin: 0 0 1rem; padding: .9rem 1.1rem 1rem; }
+legend { font-weight: 700; font-size: 1.08rem; padding: 0 .35rem; }
+label { display: block; font-weight: 600; margin: .6rem 0 .2rem; }
+.hint { display: block; color: var(--muted); font-size: .95rem; margin: 0 0 .35rem; }
+input[type=text], input[type=email], input[type=tel], textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+  border: 1px solid #8a94a1; border-radius: 6px; padding: .55rem .65rem; }
+textarea { min-height: 4.5rem; resize: vertical; }
+input:focus, textarea:focus, button:focus, .choice input:focus, #preview:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice { display: flex; gap: .6rem; align-items: flex-start; font-weight: 500; margin: .45rem 0; }
+.choice input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; flex: none; }
+.row { border-top: 1px dashed var(--line); padding-top: .6rem; margin-top: .6rem; }
+.row:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.row-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.row-head label { margin: .2rem 0; }
+button { font: inherit; font-size: 1rem; border-radius: 6px; padding: .55rem .95rem; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--paper); color: var(--accent); min-height: 2.75rem; }
+button.primary { background: var(--accent); color: var(--accent-ink); }
+button.small { padding: .25rem .65rem; min-height: 2.25rem; font-size: .95rem; }
+button.danger { border-color: #9b2c2c; color: #9b2c2c; }
+button:disabled { cursor: not-allowed; opacity: 1; background: #e6e9ee; color: #5d6672; border-color: #b6bdc6; }
+.add { margin-top: .75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .85rem; }
+.warnings { border-left: 4px solid var(--warn-line); background: var(--warn-bg); border-radius: 6px; padding: .6rem .9rem; margin-bottom: .9rem; }
+.warnings ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+.warnings[hidden] { display: none; }
+.status { border-radius: 6px; padding: .6rem .9rem; margin: .75rem 0 0; border-left: 4px solid var(--line); background: var(--soft); }
+.status.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+.status.changed { border-color: var(--warn-line); background: var(--warn-bg); }
+#preview { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem 1.1rem;
+  font: 1rem/1.5 "Times New Roman", Times, Georgia, serif; overflow-wrap: anywhere; }
+#preview .l { white-space: pre-wrap; min-height: 1.5em; }
+#preview .right { text-align: right; }
+#preview .center { text-align: center; font-weight: 700; }
+#preview .sig { margin-left: 62%; }
+#preview .ph { background: #fff1b8; }
+.confirm { margin-top: .9rem; padding: .75rem .9rem; border: 2px solid var(--accent); border-radius: 8px; background: #f0f5fc; }
+.confirm .choice { font-weight: 600; margin: 0; }
+#print-note { display: none; }
+footer { color: var(--muted); font-size: .92rem; padding-bottom: 2rem; }
+[hidden] { display: none !important; }
+@media print {
+  @page { margin: 2.2cm 2cm; }
+  body { background: #fff; }
+  body * { visibility: hidden; }
+  #preview, #preview * { visibility: visible; }
+  /* Ctrl+P before approval prints a note, not the petition. */
+  body:not(.approved) #preview, body:not(.approved) #preview * { visibility: hidden !important; }
+  body:not(.approved) #print-note { display: block; visibility: visible; position: absolute; left: 0; top: 0; }
+  /* Hidden boxes keep their height and would print as empty pages, so everything else is taken out. */
+  header, footer, #f, .preview-pane > :not(#preview) { display: none; }
+  .layout, .preview-pane { display: block; position: static; max-width: none; max-height: none; overflow: visible; margin: 0; padding: 0; border: 0; }
+  #preview { border: 0; padding: 0; font-size: 12pt; }
+  #preview .ph { background: none; }
+  /* Our own blanks print as an empty line to write on, not as [Ad Soyad]. */
+  #preview .ph.blank { color: transparent; border-bottom: 1px dotted #000; display: inline-block; min-width: 6cm; }
+}
+#preview .bold { font-weight: 700; }
+select { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid #8a94a1; border-radius: 6px; padding: .55rem .65rem; min-height: 2.75rem; }
+select:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.next { margin-top: 1.25rem; overflow-wrap: anywhere; }
+.next li { margin-bottom: .5rem; }
+@media print { @page { size: letter; margin: .75in 1in; } #preview { font-size: 11pt; line-height: 1.3; } #preview .l { min-height: 1.3em; break-inside: avoid; } #preview .keep, #preview .end { break-before: avoid; } }
+</style>
+</head>
+<body>
+<noscript><p class="note">This form needs JavaScript. Open it in a web browser such as Chrome, Safari, Firefox or Edge.</p></noscript>
+<a class="skip" href="#preview">Skip to the letter</a>
+<p id="print-note">This letter isn't approved yet. Read the preview, tick the box, then print.</p>
+<header>
+  <p><a href="../../" target="_blank" rel="noopener noreferrer">Everyday Claude</a></p>
+  <h1>US dispute letter form <small>(new)</small></h1>
+  <p class="lead">Fill in the boxes and your letter appears as you type (on a phone, below the form). The letter contains only what you type or choose, plus standard sentences. Write in English. Anything still missing shows as [a blank].</p>
+  <div class="note">
+    <p><strong>What you type isn't sent or saved.</strong> It's gone when you close the page. This isn't a government site, and it doesn't mail the letter for you.</p>
+    <p><strong>Got court papers?</strong> Don't use this form for them. Answer the court, or appear, by the date on the papers, or you can lose automatically. Free legal help: lawhelp.org.</p>
+    <p>This is information, not legal advice. No lawyer has reviewed this form. It doesn't work out deadlines.</p>
+  </div>
+</header>
+
+<main class="layout">
+<form id="f" autocomplete="off" spellcheck="false" novalidate>
+  <fieldset>
+    <legend>1. What is the problem?</legend>
+    <label class="choice"><input type="radio" name="type" value="debt" checked> <span>A debt collector says I owe money</span></label>
+    <label class="choice"><input type="radio" name="type" value="credit"> <span>My credit report has a mistake</span></label>
+    <label class="choice"><input type="radio" name="type" value="card"> <span>There is a wrong charge on my credit card</span></label>
+    <div aria-live="polite">
+      <div class="note" data-type="debt">
+        <p><strong>Look for the date on their notice.</strong> It shows the last day you can dispute. Mail your letter early enough to reach them by that date: they must then stop collecting until they send you verification (information that backs up the debt). After that date you can still send it, but they may not have to stop. This letter doesn't cancel the debt or stop a lawsuit. If the notice has its own boxes to tick ("How do you want to respond?"), you can use those too.</p>
+        <p><strong>Only got a call, or not sure they're real?</strong> Don't pay, and don't give bank, card or Social Security numbers. Ask for the written notice first. A letter alone doesn't prove they're real: ask the original creditor, at a number you find yourself, who has the debt.</p>
+        <p><strong>Old debt?</strong> Don't pay or promise anything before you get advice: in some states that restarts the time they have to sue you.</p>
+        <p>This letter is for a <strong>collection company</strong>, not for the store, bank or hospital you first dealt with. A company that bought your debt may not have to stop, but you can still send it. Business debts aren't covered.</p>
+      </div>
+      <div class="note" data-type="credit" hidden>
+        <p><strong>Send one letter to each bureau</strong> whose report has the mistake. Free reports: annualcreditreport.com. Only dispute things that are wrong or too old: most negative items must come off after about seven years, a bankruptcy after ten.</p>
+        <p><strong>An account that isn't yours?</strong> If someone used your information, start at IdentityTheft.gov: it's free and gives you stronger rights. If another person's account was mixed into your report, use this letter. Not sure? Do both.</p>
+        <p><strong>A medical bill you already paid?</strong> The three bureaus have said they take these off reports, so ask them to remove it.</p>
+      </div>
+      <div class="note" data-type="card" hidden>
+        <p><strong>Your letter must reach the card company within 60 days</strong> after it sent the first statement with the wrong charge. Send it to the address for <strong>billing inquiries</strong>, not the one for payments. More than one wrong charge? Write one letter for each: the 60 days count separately. Too late? You can still ask, but this law may not make them fix it. <strong>If nobody you allowed made the charge, report it anyway:</strong> federal law limits what you owe for it to $50, even after 60 days. Cards used mainly for a business have other rules.</p>
+        <p><strong>Does the card say "debit", or was a card lost or stolen?</strong> Call the bank now, at the number on your card. Debit cards have different rules. Lost or stolen: call within two business days after you find out. Still have the card, but see charges you didn't make? Tell the bank at once, and within 60 days after it sent the statement, or you can lose money taken later. Already late? Still call now.</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Who gets the letter?</legend>
+    <div data-type="credit" hidden>
+      <label for="bureau">Credit bureau</label>
+      <select id="bureau"><option value="">Choose one</option></select>
+      <span class="hint">This fills in the mailing address. Check it against the address on your report.</span>
+    </div>
+    <div data-type="debt card">
+      <label for="to" id="to-label">Name of the collection company</label>
+      <input type="text" id="to">
+    </div>
+    <label for="toAddress">Their address</label>
+    <span class="hint" id="toAddress-h">The address on their letter.</span>
+    <textarea id="toAddress" rows="3" aria-describedby="toAddress-h"></textarea>
+  </fieldset>
+
+  <fieldset data-type="debt">
+    <legend>3. About the debt</legend>
+    <label for="ref-debt">Reference number on their letter</label>
+    <input type="text" id="ref-debt">
+    <label for="theirDate">Date on their letter (if you got one)</label>
+    <input type="text" id="theirDate">
+    <label for="creditor">Who they say you owe (optional)</label>
+    <input type="text" id="creditor">
+    <label for="amount-debt">Amount they say you owe (optional)</label>
+    <input type="text" id="amount-debt">
+    <label for="reason-debt">What is wrong?</label>
+    <select id="reason-debt"><option value="">Choose one</option></select>
+  </fieldset>
+
+  <fieldset data-type="credit" hidden>
+    <legend>3. What is wrong on the report?</legend>
+    <label for="ref-credit">Report or file number (if there is one)</label>
+    <input type="text" id="ref-credit">
+    <div id="items"></div>
+    <button type="button" class="add" id="item-add">+ Add another mistake</button>
+  </fieldset>
+
+  <fieldset data-type="card" hidden>
+    <legend>3. About the charge</legend>
+    <label for="last4">Last 4 digits of your card</label>
+    <span class="hint" id="last4-h">Only these four. You write the full number on the printed letter by hand.</span>
+    <input type="text" id="last4" inputmode="numeric" aria-describedby="last4-h">
+    <label for="statementDate">Date of the first statement that shows it</label>
+    <input type="text" id="statementDate">
+    <label for="merchant">Name of the charge, as the statement shows it</label>
+    <input type="text" id="merchant">
+    <label for="chargeDate">Date of the charge (optional)</label>
+    <input type="text" id="chargeDate">
+    <label for="amount-card">Amount you dispute</label>
+    <span class="hint" id="amount-card-h">One charge only. Make a second letter for the next one.</span>
+    <input type="text" id="amount-card" aria-describedby="amount-card-h">
+    <label for="reason-card">What is wrong?</label>
+    <select id="reason-card"><option value="">Choose one</option></select>
+  </fieldset>
+
+  <fieldset data-type="debt card">
+    <legend>4. Anything to add? (optional)</legend>
+    <span class="hint" id="details-h">They will read this, so write only facts you are sure about: no worries, questions or offers to pay.</span>
+    <div id="details"></div>
+    <button type="button" class="add" id="detail-add">+ Add another fact</button>
+    <div data-type="debt">
+      <label class="choice"><input type="checkbox" id="noWork"> <span>Ask them not to call me at work</span></label>
+      <label class="choice"><input type="checkbox" id="mailOnly"> <span>Ask them to contact me only by mail</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>5. Copies you will enclose</legend>
+    <span class="hint">Send copies and keep the originals. Only documents with the box ticked are listed in the letter.</span>
+    <span class="hint" data-type="credit" hidden>Bureaus usually ask for a copy of your ID and something that shows your address, such as a bill, plus proof of the mistake.</span>
+    <div id="enclosures"></div>
+    <button type="button" class="add" id="enclosure-add">+ Add a document</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>6. You</legend>
+    <span class="hint">You can leave these blank and write them on the paper by hand. Never type your Social Security number here.</span>
+    <label for="name">Your name</label>
+    <input type="text" id="name">
+    <label for="address">Your mailing address</label>
+    <textarea id="address" rows="2"></textarea>
+    <label for="date">Date of the letter</label>
+    <input type="text" id="date">
+    <button type="button" class="add" id="today">Use today's date</button>
+  </fieldset>
+</form>
+
+<section class="preview-pane card" aria-labelledby="preview-title">
+  <h2 id="preview-title">Your letter</h2>
+  <div aria-live="polite"><div class="warnings" id="warnings" hidden>
+    <strong>Please check:</strong>
+    <ul id="warning-list"></ul>
+  </div></div>
+  <div id="preview" translate="no" tabindex="0" role="document" aria-label="Your letter"></div>
+  <div class="confirm">
+    <label class="choice" id="stop-wrap" hidden><input type="checkbox" id="stop-ok"> <span>I read every "Stop" note above, and this letter is still the one I need.</span></label>
+    <label class="choice"><input type="checkbox" id="ok"> <span>I read the whole letter. Everything in it is true.</span></label>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">Read the letter and tick the box to copy or print it.</p>
+  <div class="actions">
+    <button type="button" class="primary" id="print" disabled>Print / save as PDF</button>
+    <button type="button" class="primary" id="copy" disabled>Copy the text</button>
+    <button type="button" class="danger" id="clear">Clear the form</button>
+  </div>
+  <p class="hint">Print does nothing? Open this page in Chrome or Safari instead of inside another app.</p>
+  <div class="next">
+    <h2>After you print it</h2>
+    <ol>
+      <li>Fill in the blanks by hand and sign it. Make a copy or take a photo of every page. No printer? Copy the text and print it at a library or copy shop, or write it out by hand.</li>
+      <li>Mail it at a post office by <strong>certified mail with a return receipt</strong>. That proves when they got it. An email may not protect your rights, unless the company says it accepts disputes that way.</li>
+      <li data-type="debt">Keep every letter they send. If court papers ever arrive, answer the court, or appear, by the date on them. For a medical bill, also ask the hospital for its financial assistance application.</li>
+      <li data-type="credit" hidden>The bureau usually has 30 days from the day it gets your letter, or 45 if you dispute after getting your free annual report or send more information. It must send you the result. Experian and TransUnion also ask for their own dispute form with the letter: find it on their websites. You can send the company that reported the mistake a letter too.</li>
+      <li data-type="card" hidden>Keep paying the rest of your bill. If they got your letter within the 60 days, you can hold back the amount you dispute while they investigate. They must write within 30 days to say they got your letter, unless they have already settled it, and finish within two billing cycles (90 days at most).</li>
+      <li>Not solved? You can complain to the Consumer Financial Protection Bureau: consumerfinance.gov/complaint.<span data-type="credit" hidden> For a credit report mistake, dispute it with the bureau first. Then wait for the answer, or 45 days, before you complain.</span></li>
+    </ol>
+    <details><summary>Where these rules come from</summary>
+      <p data-type="debt">Fair Debt Collection Practices Act, 15 U.S.C. §§ 1692c, 1692e(8) and 1692g; Regulation F, 12 CFR §§ 1006.6, 1006.14(h), 1006.34 and 1006.38. They cover personal, family and household debts.</p>
+      <p data-type="credit" hidden>Fair Credit Reporting Act, 15 U.S.C. §§ 1681c, 1681c-2, 1681i and 1681j.</p>
+      <p data-type="card" hidden>Fair Credit Billing Act, 15 U.S.C. §§ 1643, 1666 and 1666a; Regulation Z, 12 CFR §§ 1026.12 and 1026.13. Debit cards: Regulation E, 12 CFR § 1005.6.</p>
+      <p>These are federal rules, the same in every state. Your state may give you more rights. An AI assistant checked them against the official texts on December 25, 2026; no lawyer has. You can also use the official sample letters: search for "sample letters" at consumerfinance.gov.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Everyday Claude is an independent community project, not affiliated with Anthropic or any government office. An AI assistant helped write this form; no AI runs while you fill it in, and no lawyer has reviewed it. Text you copy or save as a PDF stays on your device, unless your device syncs it. GitHub hosts this page and logs visitors' IP addresses.</p>
+  <p><a href="https://github.com/Potatohh/everyday-claude/issues/new?template=fix-or-correction.yml" target="_blank" rel="noopener noreferrer">Report a mistake</a> (public, needs a free GitHub account; never post real details) · <a href="https://github.com/Potatohh/everyday-claude/tree/main/scripts/us_letter_form" target="_blank" rel="noopener noreferrer">Source code</a> · <a href="https://github.com/Potatohh/everyday-claude/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></p>
+</footer>
+
+<script>
+/* US letter core: one small program behind the letter form (scripts/build_us_letter_form.py).
+ *
+ * Three letters, all under federal rules that apply in every state:
+ *   debt    dispute to a debt collector            15 U.S.C. 1692g
+ *   credit  dispute to a credit bureau             15 U.S.C. 1681i
+ *   card    billing error notice to a card issuer  15 U.S.C. 1666, 12 CFR 1026.13
+ *
+ * It only arranges what the user typed or ticked. Every sentence in a letter is the user's own
+ * text, a fixed sentence for an option the user chose, or a [blank]. It works out no deadline.
+ * No dependencies, no network. MIT licence, part of everyday-claude.
+ */
+(function (root) {
+  "use strict";
+
+  var TYPES = { debt: "Debt collector", credit: "Credit report", card: "Credit card charge" };
+  var TEXT_FIELDS = ["name", "address", "date", "to", "toAddress", "ref", "theirDate", "creditor", "amount",
+    "last4", "statementDate", "merchant", "chargeDate", "reason"];
+  var FIELDS = ["type"].concat(TEXT_FIELDS, ["details", "items", "enclosures", "noWork", "mailOnly"]);
+
+  /* What the user can choose, and the sentence it puts in the letter. */
+  var REASONS = {
+    debt: {
+      unknown: ["I don't recognize this debt", "I dispute this debt. I do not recognize it."],
+      notmine: ["I don't owe this debt", "I dispute this debt. I do not owe it."],
+      amount: ["The amount is wrong", "I dispute the amount of this debt."]
+    },
+    card: {
+      notme: ["I didn't make or allow this charge", "I did not make or authorize this charge."],
+      twice: ["I was charged twice for one purchase", "I was charged more than once for the same purchase."],
+      wrong: ["The amount is wrong", "The amount charged is wrong."],
+      cancelled: ["I cancelled, but they kept charging me", "I cancelled with this seller before this charge was made. I did not authorize the charge."],
+      missing: ["I paid but never got it", "The goods or services I paid for were not delivered."],
+      refund: ["The seller gave a refund, but it isn't on my statement", "A refund or credit the seller issued is not on my statement."],
+      other: ["Something else (explain below)", ""]
+    }
+  };
+  var FIXES = {
+    remove: ["Remove it", "Please remove this item from my file."],
+    notmine: ["Remove it: it isn't mine", "This account is not mine. Please remove it from my file."],
+    correct: ["Correct it (say how)", "Please correct this item."]
+  };
+  var BUREAUS = {
+    Equifax: "Equifax Information Services LLC\nP.O. Box 740256\nAtlanta, GA 30374-0256",
+    Experian: "Experian\nP.O. Box 4500\nAllen, TX 75013",
+    TransUnion: "TransUnion Consumer Solutions\nP.O. Box 2000\nChester, PA 19016-2000"
+  };
+
+  var P = {
+    name: "[Your name]",
+    address: "[Your mailing address]",
+    date: "[Date]",
+    to: { debt: "[Collection company name]", credit: "[Credit bureau]", card: "[Card company name]" },
+    toAddress: { debt: "[Address on their letter]", credit: "[Bureau's dispute address]", card: "[Address for billing inquiries on your statement]" },
+    ref: "[Reference number on their letter]",
+    reason: "[Choose what is wrong]",
+    company: "[Company name on the report]",
+    wrong: "[What is wrong, in your words]",
+    fix: "[Choose: remove or correct]",
+    statementDate: "[Date of the first statement that shows it]",
+    merchant: "[Name of the charge on your statement]",
+    amount: "[Amount]",
+    account: "[Write your account number here by hand]",
+    birth: "[Write by hand]",
+    signature: "[Sign here]"
+  };
+
+  function InputError(message) { this.name = "InputError"; this.message = message; }
+  InputError.prototype = Object.create(Error.prototype);
+
+  /* Invisible direction marks and control characters are removed, so the preview the user reads
+   * can't differ from the letter. Line breaks, tabs and the emoji joiner stay. */
+  var INVISIBLE = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u061C\u200B\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+  function clean(value) {
+    return String(value).normalize("NFC").replace(/\r\n?/g, "\n").replace(INVISIBLE, "").split("\n").map(function (x) { return x.trimEnd(); }).join("\n").trim();
+  }
+  /* A full number typed by mistake is cut to its last four digits, so it can't be printed. An expiry date is dropped. */
+  function lastFour(value) {
+    var digits = value.replace(/\b\d\d? ?\/ ?\d\d(\d\d)?\b/g, "").replace(/\D/g, "");
+    return digits.length >= 4 ? digits.slice(-4) : value;
+  }
+  function has(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function text(obj, key, where) {
+    var v = obj[key];
+    if (v === undefined || v === null) return "";
+    if (typeof v !== "string") throw new InputError(where + key + " must be text");
+    return clean(v);
+  }
+  function flag(obj, key, where) {
+    if (obj[key] !== undefined && typeof obj[key] !== "boolean") throw new InputError(where + key + " must be true or false");
+    return obj[key] === true;
+  }
+  function list(input, key) {
+    var v = input[key];
+    if (v === undefined || v === null) return [];
+    if (!Array.isArray(v)) throw new InputError(key + " must be a list");
+    return v;
+  }
+  function objects(input, key, allowed) {
+    return list(input, key).map(function (x, i) {
+      var where = key + "[" + i + "].";
+      if (x === null || typeof x !== "object" || Array.isArray(x)) throw new InputError(key + "[" + i + "] must be an object");
+      Object.keys(x).forEach(function (k) { if (allowed.indexOf(k) === -1) throw new InputError(where + k + " is not a known field"); });
+      return [x, where];
+    });
+  }
+
+  /* Checks the shape and returns a clean copy. Unknown keys are refused. Fields that belong to
+   * another letter are emptied, so nothing hidden on the page can end up in the letter. */
+  var OWN = { debt: ["ref", "theirDate", "creditor", "amount", "reason"], credit: ["ref"],
+    card: ["last4", "statementDate", "merchant", "chargeDate", "amount", "reason"] };
+  function normalize(input) {
+    if (input === null || typeof input !== "object" || Array.isArray(input)) throw new InputError("The input must be an object");
+    Object.keys(input).forEach(function (k) { if (FIELDS.indexOf(k) === -1) throw new InputError("Unknown field: " + k); });
+    var type = input.type === undefined || input.type === "" ? "debt" : input.type;
+    if (!has(TYPES, type)) throw new InputError("type must be one of: " + Object.keys(TYPES).join(", "));
+    var d = { type: type };
+    TEXT_FIELDS.forEach(function (k, i) {
+      d[k] = text(input, k, "");
+      if (i >= 5 && OWN[type].indexOf(k) === -1) d[k] = ""; // the first five are in every letter
+    });
+    d.last4 = lastFour(d.last4);
+    if (d.reason && !has(REASONS[type], d.reason)) throw new InputError("Unknown reason: " + d.reason);
+    d.details = list(input, "details").map(function (x, i) {
+      if (typeof x !== "string") throw new InputError("details[" + i + "] must be text");
+      return clean(x);
+    }).filter(Boolean);
+    if (type === "credit") d.details = [];
+    d.items = type !== "credit" ? [] : objects(input, "items", ["company", "last4", "wrong", "fix", "should"]).map(function (p) {
+      var o = {};
+      ["company", "last4", "wrong", "fix", "should"].forEach(function (k) { o[k] = text(p[0], k, p[1]); });
+      if (o.fix && !has(FIXES, o.fix)) throw new InputError(p[1] + "fix must be one of: " + Object.keys(FIXES).join(", "));
+      o.last4 = lastFour(o.last4);
+      if (o.fix !== "correct") o.should = "";
+      return o;
+    }).filter(function (o) { return o.company || o.last4 || o.wrong || o.fix; });
+    // Having a document is not enclosing it: only an explicit true lists it.
+    d.enclosures = objects(input, "enclosures", ["name", "attach"]).map(function (p) {
+      return { name: text(p[0], "name", p[1]), attach: flag(p[0], "attach", p[1]) };
+    }).filter(function (o) { return o.name; });
+    d.noWork = flag(input, "noWork", "") && type === "debt";
+    d.mailOnly = flag(input, "mailOnly", "") && type === "debt";
+    return d;
+  }
+
+  function lines(d) {
+    var out = [];
+    var add = function (t, a) { String(t).split("\n").forEach(function (x) { out.push({ t: x, a: a || "left" }); }); };
+    var gap = function () { add(""); };
+    var para = function (t) { add(t); gap(); };
+
+    add(d.name || P.name);
+    para(d.address || P.address);
+    para(d.date || P.date);
+    // A bureau's address usually starts with its name already.
+    if (d.type !== "credit" || !d.toAddress || (d.to && d.toAddress.indexOf(d.to) !== 0)) add(d.to || P.to[d.type]);
+    para(d.toAddress || P.toAddress[d.type]);
+
+    if (d.type === "debt") {
+      add("Re: Dispute of debt, reference number " + (d.ref || P.ref), "bold");
+      if (d.creditor) add("Creditor you named: " + d.creditor);
+      if (d.amount) add("Amount you say I owe: " + d.amount);
+      gap();
+      para("To whom it may concern:");
+      para(d.theirDate ? "I am writing about your letter dated " + d.theirDate + "." : "I am writing about the debt you contacted me about.");
+      para(d.reason ? REASONS.debt[d.reason][1] : P.reason);
+      d.details.forEach(para);
+      para("Please stop collecting this debt" + (d.reason === "amount" ? ", or at least the part I dispute," : "") + " until you send me verification of it, as 15 U.S.C. § 1692g(b) requires for a written dispute made within the validation period.");
+      add("Please also send me:");
+      add("1. The name and address of the original creditor, if different from the current creditor.");
+      para("2. An itemization of the amount, including any interest, fees, payments and credits.");
+      para("If you report this debt to a credit bureau, you must also report that I dispute it (15 U.S.C. § 1692e(8)).");
+      if (d.noWork) para("Calls at work are inconvenient for me. Do not call me there.");
+      if (d.mailOnly) para("Do not call, text or email me about this debt. Write to me at the address above.");
+      para("This letter is not an acknowledgment that I owe this debt.");
+    } else if (d.type === "credit") {
+      add("Re: Dispute of information in my credit file", "bold");
+      if (d.ref) add("Report or file number: " + d.ref);
+      add("Date of birth: " + P.birth);
+      para("Social Security number: " + P.birth);
+      para("To whom it may concern:");
+      para("I dispute the following information in my credit file:");
+      var items = d.items.length ? d.items : [{ company: "", last4: "", wrong: "", fix: "", should: "" }];
+      items.forEach(function (o, i) {
+        add((i + 1) + ". " + (o.company || P.company) + (o.last4 ? ", account ending in " + o.last4 : ""), "bold");
+        if (o.wrong || o.fix !== "notmine") add("What is wrong: " + (o.wrong || P.wrong), "keep");
+        add(o.fix ? FIXES[o.fix][1] + (o.should ? " It should say: " + o.should : "") : P.fix, "keep");
+        gap();
+      });
+      para("Please investigate these items. Correct or delete anything that is inaccurate, incomplete or cannot be verified, and send me the results in writing, as 15 U.S.C. § 1681i requires.");
+    } else {
+      add("Re: Billing error notice", "bold");
+      add("Account number: " + P.account + (d.last4 ? " (ends in " + d.last4 + ")" : ""));
+      gap();
+      para("To whom it may concern:");
+      para("I believe there is a billing error on my account. It first appears on my statement dated " + (d.statementDate || P.statementDate) + ".");
+      add("Charge: " + (d.merchant || P.merchant));
+      if (d.chargeDate) add("Date of the charge: " + d.chargeDate);
+      para("Amount I dispute: " + (d.amount || P.amount));
+      if (!d.reason) para(P.reason);
+      else if (REASONS.card[d.reason][1]) para(REASONS.card[d.reason][1]);
+      d.details.forEach(para);
+      if (d.reason === "other" && !d.details.length) para(P.wrong);
+      para("Please correct this error and credit my account for the disputed amount and any related finance or other charges, or send me a written explanation, as 15 U.S.C. § 1666 and 12 CFR § 1026.13 require.");
+    }
+
+    var enc = d.enclosures.filter(function (x) { return x.attach; });
+    // "end" lines stay on the same printed page as the last paragraph: no page with only a signature.
+    out[out.length - 1].a = "end";
+    ["Sincerely,", "", P.signature, "", d.name || P.name].forEach(function (t) { add(t, "end"); });
+    if (enc.length) {
+      gap();
+      add("Enclosures (copies):");
+      enc.forEach(function (x, i) { add((i + 1) + ". " + x.name); });
+    }
+    return out;
+  }
+
+  function render(d) { return lines(d).map(function (l) { return l.t; }).join("\n").replace(/\n+$/, "") + "\n"; }
+
+  /* Everything the user typed, in one string, for the checks below. */
+  function typed(d) {
+    return TEXT_FIELDS.filter(function (k) { return k !== "reason"; }).map(function (k) { return d[k]; }).concat(d.details,
+      d.items.map(function (o) { return [o.company, o.last4, o.wrong, o.should].join(" "); }), d.enclosures.map(function (o) { return o.name; })).join("\n");
+  }
+
+  /* Choices the letter makes no sense without. On paper they would only be an empty line. */
+  function missing(d) {
+    if (d.type === "credit") {
+      if (!d.items.length) return "Describe at least one mistake first.";
+      return d.items.every(function (o) { return o.company && o.fix && (o.wrong || o.fix === "notmine"); }) ? "" :
+        "For every mistake, fill in the company, what is wrong and what the bureau should do.";
+    }
+    if (!d.reason) return "Choose what is wrong first.";
+    return d.reason === "other" && !d.details.length ? "Say what is wrong, in part 4." : "";
+  }
+
+  /* Situations where this letter is the wrong first step. The form asks for an extra tick. */
+  var STOPS = {
+    court: "Stop: did you get court papers? A letter to the collector does not answer a lawsuit. You must answer the court, or appear, by the date on the papers, or you can lose automatically. Call the court clerk (find the number yourself, not on the letter) and legal aid today: lawhelp.org. If it is only a threat and no papers came, you can go on.",
+    debit: "Stop: is this a debit card or bank account? This letter is for credit cards. Call your bank now, at the number on your card: the longer you wait, the more you can lose. Then confirm it in writing.",
+    theft: "Stop: did someone use your identity? Start at IdentityTheft.gov, the federal site. It is free, and its report gives you stronger rights than this letter alone.",
+    pay: "Stop: your own words may read as if you agree that you owe the debt or promise to pay. In some states that can restart the time they have to sue you over an old debt. Take those words out unless you mean them."
+  };
+  var COURT = new RegExp("\\b(summons|summoned|subpoena|lawsuit|sued|suing|sue (me|us)|going to sue|file suit|filed (a )?suit|legal action|small claims|process server|" +
+    "default judgment|judge?ment (was |is )?(against|entered)|got a judge?ment|garnish\\w*|levied|froze(n)? my|(got|was|were|been|being|am) served|served (me|with|papers)|" +
+    "(they|company|collector|bank) filed a (case|complaint)|(case|complaint) (was )?(filed )?against (me|us)|notice to appear|hearing (on|date|notice)|file an answer|" +
+    "to court|from (the |a )?court|court (papers|date|case|hearing|notice|order))\\b", "i");
+  var NO_COURT = /\b(never|not) been (sued|served)\b|\bno (lawsuit|summons|court (papers|date|case))\b/gi;
+  var DEBIT = new RegExp("\\b(debit|(checking|savings|bank) account|(bank|atm|check) card|(out of|from) my (checking|savings|bank)|zelle|venmo|cash ?app|wire transfer|" +
+    "money (was |is )?(taken|gone|stolen))\\b", "i");
+  var THEFT = new RegExp("\\b(id(entity)? (theft|thief|fraud)|stole my (identity|information|ssn|social)|stolen identity|my (identity|information|ssn|social( security number)?) (was |got |has been |is )?stolen|" +
+    "(used?|using) my (name|identity|information|social|ssn)|(opened|took( out)?|got) (\\w+ ){0,4}(in|under|using|with) my name)\\b", "i");
+  var NO_THEFT = /\b(not|isn[’']t|never had) (an? )?id(entity)? (theft|fraud)|\bstop using my name\b|\bI (opened|took out) (\w+ ){0,4}(in|under|with) my name\b/gi;
+  var PAY = new RegExp("\\bI (do )?owe\\b(?! (them |you )?nothing)|\\bI([’']?ll| will| can| could| want to| promise to)( only| maybe)? (pay(?! nothing)|settle|make (a )?payments?|send ([^.\\n]{0,12} )?\\$|" +
+    "send [^.\\n]{0,12}(payment|money|something))|\\bcan I pay\\b|\\bI (promise|admit|paid (part|some))\\b|\\bmade a (partial )?payment\\b|\\bset up (a )?payments?\\b|\\bpayment plan\\b|" +
+    "\\b(willing|offer(ing)?|like|able|happy|ready|going|agreed?|plan(ning)?) to (pay|settle)\\b|\\boffering \\$|" +
+    "\\$ ?[\\d,.]+ (weekly|monthly)\\b|\\b\\d[\\d,.]*( dollars| bucks)? (a|per|each|every) (week|month)\\b", "i");
+  // "I never said I will pay" admits nothing, but "I never got a letter, but I can pay" does.
+  var NO_PAY = /\b(never|didn[’']t|did not|don[’']t think|refuse to)\b((?!\bbut\b)[^.,\n])*|\b(say|says|said|claims?|think) (that )?I owe\b/gi;
+  /* The names of all notes that apply, separated by a space, or "". */
+  function stop(d) {
+    var t = typed(d), found = [];
+    if (d.type === "debt" && COURT.test(t.replace(NO_COURT, ""))) found.push("court");
+    // "not a debit card" and "I pay this card from my bank account" are fine.
+    if (d.type === "card" && DEBIT.test(t.replace(/\b(not|isn[’']t|don[’']t have) (a |my |from my )?(debit( card)?|(bank|checking) account)/gi, "")
+      .replace(/\b(pa(y|id|ying) (my|the|this) ((credit )?card|bill|balance)|autopay)[^.\n]*/gi, "").split(/[.\n]/)
+      .map(function (x) { return /\bcredit card\b/i.test(x) ? x.replace(/money (was |is )?(taken|gone|stolen)/gi, "") : x; }).join("\n"))) found.push("debit");
+    if (THEFT.test(t.replace(NO_THEFT, ""))) found.push("theft");
+    if (d.type === "debt" && PAY.test(d.details.join("\n").replace(NO_PAY, ""))) found.push("pay");
+    return found.join(" ");
+  }
+
+  /* Real card numbers pass this check digit; most reference and phone numbers don't. */
+  function cardNumber(s) {
+    var sum = 0;
+    s.replace(/\D/g, "").split("").reverse().forEach(function (c, i) { var n = +c * (i % 2 ? 2 : 1); sum += n > 9 ? n - 9 : n; });
+    return sum % 10 === 0;
+  }
+  /* The whole number, or a card number with an expiry date or security code typed after it. */
+  function hasCard(run) {
+    var n = run.replace(/\D/g, ""), card = n.match(/^(3[47]\d{13}|(4|5[1-5]|2[2-7]|6)\d{14,15})/);
+    return (n.length <= 19 && cardNumber(n)) || (!!card && cardNumber(card[0].slice(0, n[0] === "3" ? 15 : 16)));
+  }
+
+  function warnings(d) {
+    var w = [], t = typed(d), s = stop(d);
+    if (s) s.split(" ").forEach(function (k) { w.push(STOPS[k]); });
+    if (/\b\d{3}[-. –]\d{2}[-. –]\d{4}\b/.test(t) || /\b(ssn|social( security)?)\b\D{0,20}\d{9}\b/i.test(t)) w.push("That looks like a Social Security number. Delete it here. If the letter needs it, write it on the paper by hand.");
+    if ((t.match(/\b\d(?:[ .–-]{0,2}\d){12,}/g) || []).some(hasCard)) w.push("That looks like a full card number. Delete it here and write it on the paper by hand.");
+    if (d.type === "debt") {
+      if (/\b(IRS|tax(es)? debt|back taxes|student loans?)\b/i.test(t)) w.push("Tax debts and federal student loans have their own rules. Check irs.gov or studentaid.gov before you send this letter.");
+    }
+    if (d.type === "card" && d.reason === "cancelled" && !d.details.length) w.push("In part 4, add the date you cancelled and how. Enclose a copy of the proof if you have it.");
+    if (d.type === "card" && /\b(broken|defective|(poor|bad) quality|damaged|not as described)\b/i.test(d.details.join("\n"))) {
+      w.push("A complaint about the quality of something you accepted is usually not a billing error. Ask the seller for a refund in writing first; other rules may still let you hold the card company responsible.");
+    }
+    if (d.enclosures.some(function (o) { return !o.attach; })) w.push("You named a document but didn't tick \"I will enclose a copy\", so the letter doesn't list it.");
+    if (d.type === "card" && d.reason !== "twice" && /\d\D*( and |&)/i.test(d.chargeDate)) w.push("That looks like more than one charge. Write one letter for each: the 60 days count separately.");
+    if (d.items.some(function (o) { var x = o.company + " " + o.wrong; return o.fix === "correct" && /\b(medical|hospital|clinic|doctor)\b/i.test(x) && /\bpaid\b/i.test(x); })) {
+      w.push("A medical bill in collections that you already paid? The three bureaus have said they take these off reports. Choose \"Remove it\".");
+    }
+    if (d.items.some(function (o) { return o.fix === "correct" && !o.should; })) w.push("Say what the corrected item should show.");
+    return w;
+  }
+
+  var api = { TYPES: TYPES, REASONS: REASONS, FIXES: FIXES, BUREAUS: BUREAUS, PLACEHOLDERS: P, STOPS: STOPS, InputError: InputError,
+    normalize: normalize, lines: lines, render: render, warnings: warnings, stop: stop, missing: missing };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.LetterCore = api;
+})(this);
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = window.LetterCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("f"), type = "", current = null, approved = false, counter = 0;
+  var LONGEST = 4000; // a whole document pasted by mistake would make the page slow
+  Array.prototype.forEach.call(document.querySelectorAll("input[type=text], textarea"), function (n) { n.maxLength = LONGEST; });
+
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text !== undefined) n.textContent = text;
+    if (tag === "input" || tag === "textarea") n.maxLength = LONGEST;
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function map(list, fn) { return Array.prototype.map.call(list, fn); }
+  function options(select, choices) {
+    Object.keys(choices).forEach(function (k) { select.appendChild(el("option", { value: k }, Array.isArray(choices[k]) ? choices[k][0] : k)); });
+  }
+
+  options($("reason-debt"), C.REASONS.debt);
+  options($("reason-card"), C.REASONS.card);
+  options($("bureau"), C.BUREAUS);
+
+  var NAMES = { details: "Fact", items: "Mistake", enclosures: "Document" };
+  var ADD = { details: "detail-add", items: "item-add", enclosures: "enclosure-add" };
+  function renumber(list) {
+    each(list.children, function (r, i) {
+      var name = NAMES[list.id] + " " + (i + 1);
+      r.querySelector(".row-title").textContent = name;
+      r.querySelector(".row-head button").setAttribute("aria-label", "Remove " + name.toLowerCase());
+    });
+  }
+  function row(listId) {
+    var list = $(listId), id = listId + "-" + (++counter);
+    var r = el("div", { "class": "row", role: "group", "aria-labelledby": id + "-title" }), head = el("div", { "class": "row-head" });
+    var remove = el("button", { type: "button", "class": "small" }, "Remove");
+    remove.addEventListener("click", function () { r.remove(); renumber(list); changed(); $(ADD[listId]).focus(); });
+    var single = listId !== "items";
+    head.appendChild(el(single ? "label" : "strong", single ? { "for": id, id: id + "-title", "class": "row-title" } : { id: id + "-title", "class": "row-title" }));
+    head.appendChild(remove);
+    r.appendChild(head);
+    var field = function (key, label, node) {
+      node.id = id + "-" + key;
+      node.setAttribute("data-key", key);
+      var box = el("div", { "data-field": key });
+      box.appendChild(el("label", { "for": node.id }, label));
+      box.appendChild(node);
+      r.appendChild(box);
+    };
+    if (listId === "details") r.appendChild(el("textarea", { id: id, rows: "2", "aria-describedby": "details-h" }));
+    if (listId === "enclosures") {
+      r.appendChild(el("input", { type: "text", id: id, "class": "doc" }));
+      var choice = el("label", { "class": "choice" });
+      choice.appendChild(el("input", { type: "checkbox", "class": "attach" }));
+      choice.appendChild(el("span", {}, "I will enclose a copy"));
+      r.appendChild(choice);
+    }
+    if (listId === "items") {
+      field("company", "Company name, as the report shows it", el("input", { type: "text" }));
+      field("last4", "Last 4 digits of the account (if shown)", el("input", { type: "text", inputmode: "numeric" }));
+      field("wrong", "What is wrong?", el("textarea", { rows: "2" }));
+      var fix = el("select", {});
+      fix.appendChild(el("option", { value: "" }, "Choose one"));
+      options(fix, C.FIXES);
+      field("fix", "What should the bureau do?", fix);
+      field("should", "What should it say?", el("input", { type: "text" }));
+    }
+    list.appendChild(r);
+    renumber(list);
+    return r;
+  }
+
+  function value(id) { return $(id).value; }
+  function collect() {
+    var t = form.querySelector("input[name=type]:checked").value;
+    return {
+      type: t, name: value("name"), address: value("address"), date: value("date"),
+      to: t === "credit" ? value("bureau") : value("to"), toAddress: value("toAddress"),
+      ref: t === "credit" ? value("ref-credit") : value("ref-debt"), theirDate: value("theirDate"), creditor: value("creditor"),
+      amount: t === "card" ? value("amount-card") : value("amount-debt"), last4: value("last4"), statementDate: value("statementDate"),
+      merchant: value("merchant"), chargeDate: value("chargeDate"),
+      reason: t === "credit" ? "" : value("reason-" + t),
+      details: map($("details").querySelectorAll("textarea"), function (x) { return x.value; }),
+      items: map($("items").children, function (r) {
+        var o = {};
+        each(r.querySelectorAll("[data-key]"), function (x) { o[x.getAttribute("data-key")] = x.value; });
+        return o;
+      }),
+      enclosures: map($("enclosures").children, function (r) { return { name: r.querySelector(".doc").value, attach: r.querySelector(".attach").checked }; }),
+      noWork: $("noWork").checked, mailOnly: $("mailOnly").checked
+    };
+  }
+
+  function applyType(next) {
+    each($("items").children, function (r) {
+      r.querySelector("[data-field=should]").hidden = r.querySelector("[data-key=fix]").value !== "correct";
+    });
+    if (next === type) return;
+    // The address belongs to one recipient: it must not follow the user to another letter.
+    if (type) { $("to").value = ""; $("toAddress").value = ""; $("bureau").value = ""; }
+    type = next;
+    each(document.querySelectorAll("[data-type]"), function (n) { n.hidden = n.getAttribute("data-type").split(" ").indexOf(type) === -1; });
+    $("to-label").textContent = type === "card" ? "Name of the card company or bank" : "Name of the collection company";
+    $("toAddress-h").textContent = { debt: "The address on their letter.", credit: "Filled in when you choose a bureau.",
+      card: "On your statement, look for \"billing inquiries\" or \"billing errors\". Not the payment address." }[type];
+  }
+
+  // Only the form's own blanks count: [brackets] the user typed stay ordinary text and are printed.
+  var BLANKS = {};
+  Object.keys(C.PLACEHOLDERS).forEach(function (k) {
+    var p = C.PLACEHOLDERS[k];
+    (typeof p === "string" ? [p] : map(Object.keys(p), function (t) { return p[t]; })).forEach(function (x) { BLANKS[x] = true; });
+  });
+  // Placeholders are highlighted; every piece is set with textContent, never as HTML.
+  function fillLine(div, text) {
+    var re = /\[[^\]\n]*\]/g, last = 0, m;
+    while ((m = re.exec(text))) {
+      if (BLANKS[m[0]] !== true) continue;
+      if (m.index > last) div.appendChild(document.createTextNode(text.slice(last, m.index)));
+      div.appendChild(el("span", { "class": "ph blank" }, m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) div.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  var EMPTY = {};
+  function untouched(d) {
+    var e = EMPTY[d.type] || (EMPTY[d.type] = C.render(C.normalize({ type: d.type })));
+    return C.render(d) === e && !d.enclosures.length;
+  }
+  var shown = "", lastStop = "";
+  function refresh() {
+    var raw = collect();
+    applyType(raw.type);
+    raw = collect();
+    current = C.normalize(raw);
+    var box = $("preview");
+    clear(box);
+    C.lines(current).forEach(function (line) {
+      var div = el("div", { "class": "l " + line.a });
+      fillLine(div, line.t);
+      box.appendChild(div);
+    });
+    var w = C.warnings(current);
+    // Rebuilt only when it changes, so a screen reader doesn't repeat it on every key press.
+    if (w.join("\n") !== shown) {
+      shown = w.join("\n");
+      clear($("warning-list"));
+      w.forEach(function (x) { $("warning-list").appendChild(el("li", {}, x)); });
+    }
+    $("warnings").hidden = !w.length;
+    var stop = C.stop(current);
+    $("stop-wrap").hidden = !stop;
+    if (stop !== lastStop) $("stop-ok").checked = false;
+    lastStop = stop;
+  }
+
+  function status(kind, text) { $("status").className = "status" + (kind ? " " + kind : ""); $("status").textContent = text; }
+  function buttons() {
+    $("copy").disabled = $("print").disabled = !approved;
+    document.body.classList.toggle("approved", approved);
+  }
+  // Any change after approval cancels it.
+  function changed() {
+    refresh();
+    if (approved || $("ok").checked) {
+      approved = false;
+      $("ok").checked = false;
+      status("changed", "Something changed. Read the letter again and tick the box.");
+    }
+    buttons();
+  }
+  form.addEventListener("input", changed);
+  form.addEventListener("change", changed);
+  form.addEventListener("submit", function (e) { e.preventDefault(); });
+  $("stop-ok").addEventListener("change", changed);
+  $("bureau").addEventListener("change", function () { $("toAddress").value = C.BUREAUS[this.value] || ""; });
+
+  $("ok").addEventListener("change", function () {
+    approved = false;
+    if (this.checked && C.missing(current)) {
+      this.checked = false;
+      status("changed", C.missing(current));
+    } else if (this.checked && C.stop(current) && !$("stop-ok").checked) {
+      this.checked = false;
+      status("changed", "First read the \"Stop\" note above the letter. If this is still the right letter, tick the box under it.");
+    } else if (this.checked) {
+      approved = true;
+      status("ok", "You can print or copy it now." + ($("preview").querySelector(".blank") ? " The [blanks] print as empty lines, so note what goes where. In copied text, replace them yourself." : ""));
+    } else status("", "Read the letter and tick the box to copy or print it.");
+    buttons();
+  });
+
+  function fallbackCopy(text) {
+    var area = el("textarea", { readonly: "", "aria-hidden": "true" });
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+  $("copy").addEventListener("click", function () {
+    if (!approved) return;
+    var text = C.render(current);
+    var done = function () { status("ok", "Copied. Paste it into a document to print, then sign and mail it."); };
+    var fail = function () {
+      if (fallbackCopy(text)) done();
+      else status("changed", "Copying didn't work. Select the text of the letter and copy it yourself.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+    else fail();
+  });
+  $("print").addEventListener("click", function () { if (approved) window.print(); });
+  $("clear").addEventListener("click", function () { if (window.confirm("Delete everything you typed?")) wipe(); });
+  $("today").addEventListener("click", function () {
+    $("date").value = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+    changed();
+  });
+  each([["detail-add", "details"], ["item-add", "items"], ["enclosure-add", "enclosures"]], function (p) {
+    $(p[0]).addEventListener("click", function () { row(p[1]).querySelector("input, textarea").focus(); changed(); });
+  });
+
+  function wipe() {
+    form.reset();
+    each(["details", "items", "enclosures"], function (id) { clear($(id)); });
+    row("details");
+    row("items");
+    $("ok").checked = false;
+    approved = false;
+    refresh();
+    buttons();
+    status("", "Read the letter and tick the box to copy or print it.");
+  }
+  // The Back button can bring back a page the user had left, with the name and address still in it.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) wipe(); });
+  window.addEventListener("beforeunload", function (e) {
+    if (current && !untouched(current)) { e.preventDefault(); e.returnValue = ""; }
+  });
+  // Start empty and unapproved, even if the browser restored earlier values.
+  wipe();
+  // Our own links can open the form with one letter chosen: #debt, #credit or #card.
+  if (C.TYPES.hasOwnProperty(location.hash.slice(1))) {
+    form.querySelector("input[value=" + location.hash.slice(1) + "]").checked = true;
+    changed();
+  }
+})();
+</script>
+</body>
+</html>

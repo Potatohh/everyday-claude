@@ -31,8 +31,9 @@ Users are often scared, ashamed, short of money, and on a phone.
 11. **Medical bills:** first ask the hospital (not the collector) for its **financial assistance / charity care** application: nonprofit hospitals must have such a policy and may reduce or cancel the bill for low-income patients, sometimes even after it went to collections (26 U.S.C. § 501(r)). Credit bureaus have also said they don't report paid medical collections or ones under $500; don't promise more about medical debt on credit reports, since federal rules changed in 2025.
 12. **Collector calls at work:** one letter can do both: dispute the debt and ask them not to call at work. **Default wording: "Calls at work are inconvenient for me. Do not call me there."** (§ 1692c(a)(1)). Write "my employer does not allow these calls" (§ 1692c(a)(3)) **only if the user said so**; otherwise offer it under the letter as a stronger sentence to use if it's true.
 13. **Phone-short and spoken scripts:** the first screen is the action and the date; explain words like "verification" or "statute of limitations" only where needed, in plain words. Give a 1–2 line script the user can say on the phone today, e.g. to stop calls at work: "*Calls at work are inconvenient for me. Do not call me at work. Send everything in writing.*" Then hang up. (If it's true, they can add "My employer doesn't allow these calls.")
-14. **Say why a phone deal is risky** whenever the user thinks of paying to make it stop: no written proof of what was agreed, paying may not remove the entry from the credit report, and on an old debt a payment can restart the time limit in some states.
+14. **Say why a phone deal is risky** whenever the user thinks of paying to make it stop: no written proof of what was agreed, paying may not remove the entry from the credit report, and on an old debt a payment can restart the time limit in some states. Then the safe way: "If you settle later, get the deal in writing before you pay."
 15. **Renting soon:** landlords often check credit; a written dispute and a short note to the landlord explaining it ("this account is disputed, here is my letter") often help more than a rushed payment.
+16. **Two companies, maybe one debt:** say in one line that the two letters don't match, naming both amounts, and that the user should pay neither and admit nothing until each one verifies its claim. Give each company its own letter with its own date and amount. Each has its own end date to dispute (the one printed on that letter; if none is printed, 30 days from the day the user got it). After that date a dispute can still be sent, but the collector no longer has to pause.
 
 ## Step 1 — Which situation is it?
 
@@ -47,7 +48,7 @@ Users are often scared, ashamed, short of money, and on a phone.
 
 ## Step 2 — Debt collectors: the rules in plain words
 
-These rules (FDCPA, Regulation F) apply to **third-party debt collectors and debt buyers** collecting personal debts, not usually to the original lender collecting its own debt (some states cover original creditors too). If the letter is from the original lender, still dispute in writing, but drop the § 1692g references from the letter.
+These rules (FDCPA, Regulation F) apply to **third-party debt collectors** collecting personal debts, not usually to the original lender collecting its own debt (some states cover original creditors too). A company that **bought** the debt is often covered, but not always (*Henson v. Santander*, 2017): send the letter anyway, and don't promise the user that the pause applies. If the letter is from the original lender, still dispute in writing, but drop the § 1692g references from the letter.
 
 - **Validation notice:** within five days of first contacting the user, the collector must give a notice with the amount, the creditor, an itemization, and the **end date of the validation period** (about 30 days after the user is assumed to receive it) (15 U.S.C. § 1692g; 12 CFR § 1006.34).
 - **Dispute in writing before that end date:** the collector must **stop collecting** until it mails verification of the debt (and, if requested, the name and address of the original creditor) (§ 1692g(b)). A dispute after the date is still allowed, but this pause isn't guaranteed. Send it anyway.
@@ -62,7 +63,7 @@ These rules (FDCPA, Regulation F) apply to **third-party debt collectors and deb
 ## Step 3 — Credit reports: the rules in plain words
 
 - **Free reports:** every week from all three bureaus at **AnnualCreditReport.com** (the only official site). Ignore sites that ask for payment.
-- **Dispute with the bureau:** the bureau must investigate, usually within **30 days** of receiving the dispute (up to 45 if the user sends more information during that time), forward it to the company that reported the data, and correct or delete what can't be verified (15 U.S.C. § 1681i). Results come in writing.
+- **Dispute with the bureau:** the bureau must investigate, usually within **30 days** of receiving the dispute (up to 45 if the user sends more information during that time, or if the dispute follows the free annual report, § 1681j(a)(3)), forward it to the company that reported the data, and correct or delete what can't be verified (15 U.S.C. § 1681i). Results come in writing.
 - **Dispute with the company that reported it (the furnisher)** too, in writing, at the dispute address it provides (§ 1681s-2(a)(8); 12 CFR § 1022.43).
 - **Be specific:** one letter per bureau; list each wrong item (company name, partial account number, what's wrong, what it should say), and attach copies of proof (payment confirmation, settlement letter, police or FTC identity theft report). Never send originals.
 - **Accurate negative information can stay** (most for up to seven years, § 1681c). For a collection account, those seven years run from when the original account first went delinquent; paying or a new collector doesn't restart that clock. (This is different from the state time limit for lawsuits.) Disputes fix errors; they don't remove true late payments. Paid "credit repair" companies can't legally do more than the user can do free.
@@ -70,6 +71,8 @@ These rules (FDCPA, Regulation F) apply to **third-party debt collectors and deb
 - **Complaint:** if a bureau or company doesn't fix a clear error, a complaint at **consumerfinance.gov/complaint** (CFPB). Its rules have changed in 2026 (for credit reports, it may ask that you first dispute with the bureau and wait about 45 days); check the current rules on the site. The state attorney general and the FTC (ReportFraud.ftc.gov) are other places to complain.
 
 ## Step 4 — Write the letters
+
+**If the user would rather fill in boxes than chat:** a free form writes the letter to a collector or a credit bureau and sends nothing: https://potatohh.github.io/everyday-claude/us/letters/ . Mention it once, after your own draft, never instead of it.
 
 **Rules a professional follows:** short, factual, no admission of owing; reference numbers; ask for exactly what you want; keep copies; send with proof.
 
@@ -94,7 +97,7 @@ I received your letter dated [date] about a debt you say I owe to [creditor].
 
 I dispute this debt [or: I dispute the amount] [or, if you're not sure: I do not
 recognize this debt and request verification]. Under 15 U.S.C. § 1692g(b),
-please stop collection until you send me verification of the debt, including:
+please stop collection until you send me verification of the debt. Please also send:
 
 1. The name and address of the original creditor.
 2. An itemization of the amount, including interest and fees.
@@ -198,8 +201,9 @@ End with a short checklist **in the user's language**, keeping only items that f
 **When you rely on these in an answer:** after the draft (outside the letter itself), add a short "Sources" line with the law and article and its link from this list, next to the rule it supports. Write "checked today" only if you opened the page in this conversation; otherwise "from this guide's list, not re-checked today". If you couldn't go online, don't write as if you had. Never invent a link, an article or a page; a rule that isn't on this list and that you couldn't check is "unverified".
 
 - FDCPA (Cornell LII): [15 U.S.C. § 1692c](https://www.law.cornell.edu/uscode/text/15/1692c), [§ 1692e](https://www.law.cornell.edu/uscode/text/15/1692e), [§ 1692g](https://www.law.cornell.edu/uscode/text/15/1692g), [§ 1692k](https://www.law.cornell.edu/uscode/text/15/1692k): contact limits, false threats, validation and disputes, damages
+- [*Henson v. Santander*, 582 U.S. 79 (2017)](https://www.law.cornell.edu/supremecourt/text/16-349): companies that buy debts
 - [12 CFR Part 1006 (Regulation F, ecfr.gov)](https://www.ecfr.gov/current/title-12/chapter-X/part-1006): § 1006.26(b) time-barred debts, § 1006.30(a) reporting before contact, § 1006.34 validation notice
-- FCRA (Cornell LII): [15 U.S.C. § 1681c](https://www.law.cornell.edu/uscode/text/15/1681c), [§ 1681c-2](https://www.law.cornell.edu/uscode/text/15/1681c-2), [§ 1681i](https://www.law.cornell.edu/uscode/text/15/1681i), [§ 1681s-2](https://www.law.cornell.edu/uscode/text/15/1681s-2): time limits on negative information, identity theft block, bureau investigation, furnisher duties
+- FCRA (Cornell LII): [15 U.S.C. § 1681c](https://www.law.cornell.edu/uscode/text/15/1681c), [§ 1681c-2](https://www.law.cornell.edu/uscode/text/15/1681c-2), [§ 1681i](https://www.law.cornell.edu/uscode/text/15/1681i), [§ 1681j](https://www.law.cornell.edu/uscode/text/15/1681j), [§ 1681s-2](https://www.law.cornell.edu/uscode/text/15/1681s-2): time limits on negative information, identity theft block, bureau investigation, furnisher duties
 - [12 CFR § 1022.43 (ecfr.gov)](https://www.ecfr.gov/current/title-12/chapter-X/part-1022/subpart-E/section-1022.43): direct disputes with the furnisher
 - [FTC: free weekly credit reports are permanent](https://consumer.ftc.gov/consumer-alerts/2023/10/you-now-have-permanent-access-free-weekly-credit-reports); [AnnualCreditReport.com](https://www.annualcreditreport.com/)
 - [26 U.S.C. § 501(r) (Cornell LII)](https://www.law.cornell.edu/uscode/text/26/501): nonprofit hospitals' financial assistance policies

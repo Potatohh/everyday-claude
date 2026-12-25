@@ -44,7 +44,7 @@ jobs:
             --exclude '^https://www\.bundesgerichtshof\.de/'
             --exclude '^https://www\.gesetze-im-internet\.de/'
             --exclude-path _drafts --exclude-path evals/runs
-            './**/*.md'
+            './**/*.md' './docs/**/*.html'
           fail: false
       - name: List links that refused the robot apart from broken ones
         if: steps.lychee.outputs.exit_code != 0

@@ -46,7 +46,7 @@ WEB_EDITS = [
      '  <p>Denediniz mi? <a href="' + FEEDBACK + '" target="_blank" rel="noopener noreferrer">Ne işe yaradı, ne yaramadı, yazın</a> '
      '(ücretsiz GitHub hesabı gerekir; yazdıklarınız herkese açık olur, gerçek bilgi yazmayın). '
      'Hesabınız yoksa ve bu sayfayı size biri gönderdiyse, düşüncenizi ona anlatabilirsiniz.</p>\n'
-     '  <p>Bu sayfa formun en yeni hâlidir; indirilen ön sürümden farklı olabilir.</p>'),
+     '  <p>Bu sayfa formun en yeni hâlidir; indirilen dosyadan farklı olabilir.</p>'),
 ]
 
 

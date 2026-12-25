@@ -80,4 +80,4 @@ body:
   - type: markdown
     attributes:
       value: |
-        **What happens next:** a maintainer reads your report and may ask a question. Once it's checked, the tool's row in the README table changes (🤝 if it worked, ⛔ if it didn't). **Want to be listed as a contributor?** You can make that change yourself with a pull request that links to this report. It takes about 5 minutes in the browser: [how](https://github.com/Potatohh/everyday-claude/blob/main/CONTRIBUTING.md#your-first-pull-request-in-5-minutes-browser-only).
+        **What happens next:** a maintainer reads your report and may ask a question. Once it's checked, the tool's row in [COMPATIBILITY.md](https://github.com/Potatohh/everyday-claude/blob/main/COMPATIBILITY.md) changes (🤝 if it worked, ⛔ if it didn't). **Want to be listed as a contributor?** You can make that change yourself with a pull request that links to this report. It takes about 5 minutes in the browser: [how](https://github.com/Potatohh/everyday-claude/blob/main/CONTRIBUTING.md#your-first-pull-request-in-5-minutes-browser-only).
