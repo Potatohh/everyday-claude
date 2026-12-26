@@ -46,7 +46,7 @@ Bunları mesaj kutusuna yaz ve Enter'a bas:
 2. **Özetle:** "Bu klasördeki her PDF'i 3 maddeyle özetle ve özetleri ozetler.md adlı bir dosyaya kaydet."
 3. **Düzenle:** "Bu klasördeki fotoğraflar için tarihlerine göre daha iyi adlar öner. Önce listeyi göster, ben 'evet' demeden hiçbir şeyin adını değiştirme."
 
-3. görevdeki alışkanlığa dikkat: **önce plan iste, sonra onayla.** Hataların çoğunu bu tek alışkanlık önler.
+Üçüncü görevdeki alışkanlığa dikkat: **önce plan iste, sonra onayla.** Hataların çoğunu bu tek alışkanlık önler.
 
 ## 6. Bu projenin skill'lerini ekle
 
