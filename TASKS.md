@@ -79,7 +79,6 @@ Start small: translating only the README is a complete first contribution.
 ## New guides
 
 - [ ] Getting started with the Claude mobile app
-- [ ] 10 rules for asking Claude good questions (prompting for beginners) ([#10](https://github.com/Potatohh/everyday-claude/issues/10))
 - [ ] Editing a spreadsheet or CSV with Claude
 - [ ] What are Claude Projects?
 - [ ] Building a simple web page with Claude Code, without coding

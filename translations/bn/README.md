@@ -183,6 +183,7 @@
 | 9 | [গোপনীয়তা: কী শেয়ার করবেন, আর কী নয়](../../guides/09-privacy.md) | কখনো যা পেস্ট করবেন না, প্লেসহোল্ডার, এবং যেসব গোপনীয়তা সেটিংস গুরুত্বপূর্ণ |
 | 10 | [একটি লম্বা PDF বা নথি সংক্ষেপ করা](../../guides/10-summarise-a-pdf.md) | একটি ফাইল টেনে এনে, তৈরি অনুরোধ পেস্ট করুন: ফ্রি প্ল্যানেই কাজ করে |
 | 11 | [অন্য AI টুল দিয়ে এই স্কিলগুলো ব্যবহার করা](../../guides/11-use-with-other-ai-tools.md) | Codex, OpenCode, ZCode, Gemini, Copilot…: ইনস্টল, আপডেট ও সরানো |
+| 12 | [Claude-কে ভালো প্রশ্ন করার ১০টি নিয়ম](../../guides/12-asking-good-questions.md) | অস্পষ্ট অনুরোধকে কাজের অনুরোধে বদলানোর দশটি উপায় (ইংরেজিতে) |
 
 ## অবদান রাখা
 
@@ -208,6 +209,8 @@
 - [@kr1shhna](https://github.com/kr1shhna): শব্দকোষে "Issue" ও "MCP" এন্ট্রি আরও স্পষ্ট করা
 - [@olaf6630](https://github.com/olaf6630): README-এর পোলিশ অনুবাদ
 - [@mdabydeen](https://github.com/mdabydeen): `validate.py`-এ skill হেডারের আরও কড়া যাচাই ও টেস্ট
+- [@jeremyjpj0916](https://github.com/jeremyjpj0916): গাইড ১২, "10 rules for asking Claude good questions"
+- [@AKM-8byte](https://github.com/AKM-8byte): তুর্কি "Start here" গাইডে তালিকার একটি ত্রুটি সংশোধন
 
 *আপনার প্রথম পুল রিকোয়েস্ট মার্জ হলে এখানে আপনার নাম থাকবে।*
 

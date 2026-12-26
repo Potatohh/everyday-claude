@@ -102,4 +102,4 @@ Daha fazlası: [gizlilik rehberi](09-gizlilik.md).
 
 ---
 
-← Önceki: [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](09-gizlilik.md) · [Tüm rehberler](../README.md#rehberler)
+← Önceki: [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](09-gizlilik.md) · [Tüm rehberler](../README.md#rehberler) · Sonraki: [Claude'a iyi soru sormanın 10 kuralı](12-iyi-soru-sorma.md) →

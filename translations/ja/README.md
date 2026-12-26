@@ -142,6 +142,7 @@
 | 9 | [プライバシー：共有してよいもの、いけないもの](../../guides/09-privacy.md) | 絶対に貼り付けてはいけないもの、プレースホルダー、押さえるべきプライバシー設定 |
 | 10 | [長い PDF や文書を要約する](../../guides/10-summarise-a-pdf.md) | ファイルをドラッグして、用意されたリクエストを貼り付けるだけ：無料プランで動作 |
 | 11 | [これらのスキルを他の AI ツールで使う](../../guides/11-use-with-other-ai-tools.md) | Codex、OpenCode、ZCode、Gemini、Copilot など：インストール・更新・削除（英語） |
+| 12 | [Claude に上手に質問する10のルール](../../guides/12-asking-good-questions.md) | あいまいな依頼を役に立つ依頼に変える10の方法（英語） |
 
 ## コントリビュート
 
@@ -165,6 +166,8 @@
 - [@kr1shhna](https://github.com/kr1shhna): 用語集の「Issue」と「MCP」項目の改善
 - [@olaf6630](https://github.com/olaf6630): README のポーランド語翻訳
 - [@mdabydeen](https://github.com/mdabydeen): `validate.py` のスキルヘッダー検証の強化とテスト
+- [@jeremyjpj0916](https://github.com/jeremyjpj0916): ガイド 12「10 rules for asking Claude good questions」
+- [@AKM-8byte](https://github.com/AKM-8byte): トルコ語版「Start here」ガイドのリスト表示の修正
 
 *最初のプルリクエストがマージされると、ここにあなたの名前が載ります。*
 

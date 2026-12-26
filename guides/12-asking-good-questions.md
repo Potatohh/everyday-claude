@@ -2,7 +2,7 @@
 
 **In short** — Tell Claude what you want to do with the answer. If the first try misses the mark, say what to keep and what to change.
 
-Imagine you’re organising a book swap. You need an invitation, a plan for the day and a little help making decisions. Try one rule at a time.
+Imagine you’re organising a book swap. You need an invitation, a plan for the day and a little help making decisions. Try the examples in order, in one chat: each builds on the one before.
 
 ## 1. Say what you need to do next
 
@@ -58,7 +58,7 @@ Imagine you’re organising a book swap. You need an invitation, a plan for the 
 
 **Clearer** — “Compare asking visitors to take their books home with arranging a donation. Which needs less work on the day, and what would I need to check first?”
 
-## 10. Improve one thing at a time
+## 10. Say what to keep and what to change
 
 **Vague** — “Try again.”
 
@@ -66,11 +66,11 @@ Imagine you’re organising a book swap. You need an invitation, a plan for the 
 
 ## Try it
 
-Copy this into your chat and replace the words in brackets.
+Copy this into your chat and replace the words in brackets. Leave out passwords, ID or card numbers and other people's private details ([privacy guide](09-privacy.md)).
 
 > I need to [task] for [audience]. The details are [facts]. Give me [format]. If anything important is missing, ask me before you start.
 
-Read the result before you send it. Check names, dates and numbers against your own notes. See [the privacy guide](09-privacy.md) before sharing personal information.
+Read the result before you send it. Check names, dates and numbers against your own notes. If Claude added something you didn't give it, such as a rule, a deadline or a fee, check that it's true.
 
 ---
 

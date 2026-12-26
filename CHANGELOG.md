@@ -3,6 +3,11 @@
 What changed in each release. Downloads and full notes: [Releases](https://github.com/Potatohh/everyday-claude/releases).
 The skill ZIP links in the README always point to the latest release. Pre-releases (versions with `-rc`) are never marked latest, so those links keep giving the last stable release.
 
+## Unreleased
+
+- **New guide 12:** [10 rules for asking Claude good questions](guides/12-asking-good-questions.md), thanks to @jeremyjpj0916 ([#77](https://github.com/Potatohh/everyday-claude/pull/77)), with a [Turkish version](translations/tr/rehberler/12-iyi-soru-sorma.md). The Turkish version and the new lines in the other translated READMEs were written with AI; no native speaker has checked them yet.
+- **Turkish guide 0:** a sentence no longer shows up as a fourth task in the list, thanks to @AKM-8byte ([#78](https://github.com/Potatohh/everyday-claude/pull/78)).
+
 ## 0.14.0 (25 December 2026)
 
 The first stable release since v0.13.0. It includes everything from the two release candidates below. No real user has reported on it and no lawyer has reviewed it.

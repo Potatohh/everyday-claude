@@ -47,6 +47,7 @@ La mayoría de los recursos de Claude Code están escritos por desarrolladores, 
 | 9 | [Privacidad: qué compartir y qué no](../../guides/09-privacy.md) | Qué no pegar nunca y los ajustes de privacidad importantes |
 | 10 | [Resumir un PDF o documento largo](../../guides/10-summarise-a-pdf.md) | Arrastra el archivo, pega una petición lista: funciona en el plan gratuito |
 | 11 | [Usar estas skills en otras herramientas de IA](../../guides/11-use-with-other-ai-tools.md) | Codex, OpenCode, ZCode, Gemini, Copilot…: instalar, actualizar y quitar (en inglés) |
+| 12 | [10 reglas para hacerle buenas preguntas a Claude](../../guides/12-asking-good-questions.md) | Diez formas de convertir una petición vaga en una útil (en inglés) |
 
 ## Skills listas para usar
 

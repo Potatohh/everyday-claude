@@ -84,6 +84,7 @@ Hepsine yeni misin? **[Buradan başla](rehberler/00-buradan-basla.md)** rehberiy
 | 9 | [Gizlilik: Claude'a neyi verirsin, neyi vermezsin](rehberler/09-gizlilik.md) | Asla yapıştırılmayacaklar, yer tutucular, önemli gizlilik ayarları |
 | 10 | [Uzun bir PDF'i ya da belgeyi özetletmek](rehberler/10-pdf-ozetleme.md) | Dosyayı sürükle, hazır isteği yapıştır: ücretsiz planda çalışır |
 | 11 | [Skill'leri başka yapay zekâ araçlarında kullanmak](../../guides/11-use-with-other-ai-tools.md) (İngilizce) | Codex, OpenCode, ZCode, Gemini, Copilot…: kurma, güncelleme, kaldırma |
+| 12 | [Claude'a iyi soru sormanın 10 kuralı](rehberler/12-iyi-soru-sorma.md) | Belirsiz bir isteği işe yarar bir isteğe çevirmenin on yolu |
 
 ## Hazır skill'ler
 

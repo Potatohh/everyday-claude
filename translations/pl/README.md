@@ -47,6 +47,7 @@ Większość zasobów dla Claude Code piszą programiści dla programistów. Ten
 | 9 | [Prywatność: co udostępniać, a czego nie](../../guides/09-privacy.md) | Czego nigdy nie wklejać oraz jakie ustawienia prywatności mają znaczenie |
 | 10 | [Podsumowywanie długiego pliku PDF lub dokumentu](../../guides/10-summarise-a-pdf.md) | Przeciągnij plik, wklej gotowe polecenie: działa w planie darmowym |
 | 11 | [Używanie tych skilli w innych narzędziach AI](../../guides/11-use-with-other-ai-tools.md) | Codex, OpenCode, ZCode, Gemini, Copilot…: instalacja, aktualizacja i usuwanie (po angielsku) |
+| 12 | [10 zasad zadawania Claude dobrych pytań](../../guides/12-asking-good-questions.md) | Dziesięć sposobów, by zamienić niejasną prośbę w użyteczną (po angielsku) |
 
 ## Gotowe skille
 
