@@ -246,4 +246,4 @@ The same safety advice applies in every tool: the skills give information, not l
 
 ---
 
-← Previous: [Summarise a long PDF or document](10-summarise-a-pdf.md) · [All guides](../README.md#new-to-claude-beginner-guides)
+← Previous: [Summarise a long PDF or document](10-summarise-a-pdf.md) · [All guides](../README.md#new-to-claude-beginner-guides) · Next: [10 rules for asking Claude good questions](12-asking-good-questions.md) →

@@ -184,6 +184,7 @@ Plain-English guides for people who don't code. Start with **[Start here](guides
 | 9 | [Privacy: what to share, and what not to](guides/09-privacy.md) | What never to paste, placeholders, and the privacy settings that matter |
 | 10 | [Summarise a long PDF or document](guides/10-summarise-a-pdf.md) | Drag in a file, paste a ready-made request: works on the free plan |
 | 11 | [Use these skills with other AI tools](guides/11-use-with-other-ai-tools.md) | Codex, OpenCode, ZCode, Gemini, Copilot…: install, update and remove |
+| 12 | [10 rules for asking Claude good questions](guides/12-asking-good-questions.md) | Ten ways to turn a vague request into a useful one |
 
 ## Contributing
 
