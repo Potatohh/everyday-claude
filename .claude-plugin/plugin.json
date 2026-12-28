@@ -33,6 +33,7 @@
     "./skills/us-debt-credit-letter",
     "./skills/us-health-insurance-appeal",
     "./skills/us-unemployment-appeal",
-    "./skills/us-billing-dispute"
+    "./skills/us-billing-dispute",
+    "./skills/bangladesh-cv-experience-certificate"
   ]
 }
