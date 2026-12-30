@@ -68,7 +68,7 @@ The chat remembers your file. You can keep asking, just like talking to a person
 
 ## Check before you trust it
 
-Claude is usually right, but it can make mistakes. For anything important (money, health, law, deadlines):
+Claude can produce incorrect or misleading responses, even when they look convincing. For anything important (money, health, law, deadlines):
 
 1. Ask: **"Show me the exact sentence where it says that."**
 2. Find that sentence in your own file and read it yourself.
