@@ -1,13 +1,13 @@
 # Saving tokens
 
-**In short:** Tokens are how Claude measures text. Very roughly, a word is 1–3 tokens. Your plan's usage limit fills up based on the tokens you use.
+**In short:** Tokens are how Claude measures text. Very roughly, a word is 1–3 tokens. The tokens you use count toward your plan's usage limit.
 
 ## What uses the most tokens?
 
 | What | Why | What to do |
 | --- | --- | --- |
 | Very long conversations | Claude re-reads the whole conversation with every message | Start a new session when you change topic |
-| Reading big files | The whole file becomes tokens | Say "only look at section 3" |
+| Reading big files | Reading a whole file uses tokens | Ask Claude to read only the section you need |
 | High effort level | Claude thinks longer before answering | Keep it low for simple tasks |
 | UltraCode mode | Splits work across many helper agents running at once | Turn it on only for big jobs |
 | Lots of plugins and MCP servers | Each introduces itself every session | Remove the ones you don't use |
