@@ -7,6 +7,7 @@ The skill ZIP links in the README always point to the latest release. Pre-releas
 
 - **New guide 12:** [10 rules for asking Claude good questions](guides/12-asking-good-questions.md), thanks to @jeremyjpj0916 ([#77](https://github.com/Potatohh/everyday-claude/pull/77)), with a [Turkish version](translations/tr/rehberler/12-iyi-soru-sorma.md). The Turkish version and the new lines in the other translated READMEs were written with AI; no native speaker has checked them yet.
 - **Turkish guide 0:** a sentence no longer shows up as a fourth task in the list, thanks to @AKM-8byte ([#78](https://github.com/Potatohh/everyday-claude/pull/78)).
+- **Guide 4, "Saving tokens":** clearer wording about usage limits and big files, thanks to @webuyibuy ([#83](https://github.com/Potatohh/everyday-claude/pull/83)). The big-files tip now also works in the Claude app: share only the pages you need. Updated in Turkish too.
 
 ## 0.14.0 (25 December 2026)
 

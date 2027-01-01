@@ -7,7 +7,7 @@
 | Ne | Neden | Ne yapmalı |
 | --- | --- | --- |
 | Çok uzun sohbetler | Claude her mesajda önceki konuşmanın tamamını tekrar okur | Konu değişince yeni oturum aç |
-| Büyük dosyaları okutmak | Dosyanın tamamı token'a dönüşür | "Sadece şu bölüme bak" de |
+| Büyük dosyaları okutmak | Dosya büyüdükçe harcadığı token artar | Sadece gereken sayfaları paylaş. Claude Code'da "sadece şu bölümü oku" da diyebilirsin |
 | Yüksek "effort" seviyesi | Claude cevap vermeden önce daha uzun düşünür | Basit işler için düşük tut |
 | UltraCode modu | İşi aynı anda çalışan birçok yardımcı ajana böler | Sadece büyük işlerde aç |
 | Çok sayıda eklenti ve MCP | Her biri her oturumda kendini tanıtır | Kullanmadıklarını kaldır |

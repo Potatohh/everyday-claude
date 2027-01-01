@@ -7,7 +7,7 @@
 | What | Why | What to do |
 | --- | --- | --- |
 | Very long conversations | Claude re-reads the whole conversation with every message | Start a new session when you change topic |
-| Reading big files | Reading a whole file uses tokens | Ask Claude to read only the section you need |
+| Reading big files | The bigger the file, the more tokens it uses | Share only the pages you need. In Claude Code, you can also ask Claude to read only the section you need |
 | High effort level | Claude thinks longer before answering | Keep it low for simple tasks |
 | UltraCode mode | Splits work across many helper agents running at once | Turn it on only for big jobs |
 | Lots of plugins and MCP servers | Each introduces itself every session | Remove the ones you don't use |
