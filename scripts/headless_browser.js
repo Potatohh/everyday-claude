@@ -16,9 +16,10 @@ function findBrowser() {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const START_LIMIT = 20000; // ms for the browser to start
+const START_LIMIT = 90000; // ms for the browser to start; the first start on a new GitHub runner image took more than 20 s
 const REPLY_LIMIT = 15000; // ms for the browser to answer one command
-const BROWSER_LIMIT = 55000; // ms the browser may run in total (the test itself is limited to 60 s)
+const BROWSER_LIMIT = 150000; // ms the browser may run in total; keep it below TEST_LIMIT
+const TEST_LIMIT = 160000; // ms for one browser test; the three of them must fit in the job's 10 minutes
 
 // A browser left running keeps Node alive, so a failed test would never end. That's why startup,
 // each command and the whole browser run have a limit, and the browser is stopped after a failure too.
@@ -101,4 +102,4 @@ async function openBrowser(exe) {
   return { send, evaluate, events, close };
 }
 
-module.exports = { findBrowser, openBrowser, sleep };
+module.exports = { findBrowser, openBrowser, sleep, TEST_LIMIT };

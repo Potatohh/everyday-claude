@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const core = require("./us_letter_form/letter.js");
-const { findBrowser, openBrowser, sleep } = require("./headless_browser.js");
+const { findBrowser, openBrowser, sleep, TEST_LIMIT } = require("./headless_browser.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const FORM = path.join(ROOT, "skills", "us-debt-credit-letter", "assets", "us-letter-form.html");
@@ -199,7 +199,7 @@ test("the help pages show the letter the form writes, open the right form and ar
 
 const exe = findBrowser();
 test("real browser: preview equals the program, approval, stop tick, switching letters, printing, no requests",
-  { skip: exe || process.env.CI ? false : "no Chrome or Edge found", timeout: 60000 }, async () => {
+  { skip: exe || process.env.CI ? false : "no Chrome or Edge found", timeout: TEST_LIMIT }, async () => {
     assert.ok(exe, "no Chrome or Edge found (set CHROME_PATH)");
     const b = await openBrowser(exe);
     try {

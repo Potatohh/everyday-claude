@@ -9,7 +9,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const { findBrowser, openBrowser, sleep } = require("./headless_browser.js");
+const { findBrowser, openBrowser, sleep, TEST_LIMIT } = require("./headless_browser.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const SKILL = path.join(ROOT, "skills", "turkey-official-petition");
@@ -397,7 +397,7 @@ const open = async (b, file) => {
 };
 
 test("real browser: both copies warn about the time limit for an itiraz, print without empty pages, and forget on Back",
-  { skip: browserExe || process.env.CI ? false : "no Chrome or Edge found", timeout: 60000 }, async () => {
+  { skip: browserExe || process.env.CI ? false : "no Chrome or Edge found", timeout: TEST_LIMIT }, async () => {
     assert.ok(browserExe, "no Chrome or Edge found (set CHROME_PATH)");
     const b = await openBrowser(browserExe);
     try {
@@ -433,7 +433,7 @@ test("real browser: both copies warn about the time limit for an itiraz, print w
 
 test("real browser: offline form, preview equals the CLI, approval resets on change, no HTML injection",
   // In CI a missing browser is a failure, not a silent skip.
-  { skip: browserExe || process.env.CI ? false : "no Chrome or Edge found", timeout: 60000 }, async () => {
+  { skip: browserExe || process.env.CI ? false : "no Chrome or Edge found", timeout: TEST_LIMIT }, async () => {
     assert.ok(browserExe, "no Chrome or Edge found (set CHROME_PATH)");
     const b = await openBrowser(browserExe);
     try {
