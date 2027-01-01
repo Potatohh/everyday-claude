@@ -211,6 +211,7 @@
 - [@mdabydeen](https://github.com/mdabydeen): `validate.py`-এ skill হেডারের আরও কড়া যাচাই ও টেস্ট
 - [@jeremyjpj0916](https://github.com/jeremyjpj0916): গাইড ১২, "10 rules for asking Claude good questions"
 - [@AKM-8byte](https://github.com/AKM-8byte): তুর্কি "Start here" গাইডে তালিকার একটি ত্রুটি সংশোধন
+- [@webuyibuy](https://github.com/webuyibuy): গাইড ৪, "Saving tokens"-এর ভাষা আরও স্পষ্ট করা
 
 *আপনার প্রথম পুল রিকোয়েস্ট মার্জ হলে এখানে আপনার নাম থাকবে।*
 

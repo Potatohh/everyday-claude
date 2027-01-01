@@ -212,6 +212,7 @@ Thank you to everyone who has improved this project:
 - [@mdabydeen](https://github.com/mdabydeen): stricter skill header check in `validate.py`, with tests
 - [@jeremyjpj0916](https://github.com/jeremyjpj0916): guide 12, "10 rules for asking Claude good questions"
 - [@AKM-8byte](https://github.com/AKM-8byte): list fix in the Turkish "Start here" guide
+- [@webuyibuy](https://github.com/webuyibuy): clearer wording in guide 4, "Saving tokens"
 
 *Your name goes here when your first pull request is merged.*
 

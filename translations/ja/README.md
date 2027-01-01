@@ -168,6 +168,7 @@
 - [@mdabydeen](https://github.com/mdabydeen): `validate.py` のスキルヘッダー検証の強化とテスト
 - [@jeremyjpj0916](https://github.com/jeremyjpj0916): ガイド 12「10 rules for asking Claude good questions」
 - [@AKM-8byte](https://github.com/AKM-8byte): トルコ語版「Start here」ガイドのリスト表示の修正
+- [@webuyibuy](https://github.com/webuyibuy): ガイド 4「Saving tokens」の表現をよりわかりやすく改善
 
 *最初のプルリクエストがマージされると、ここにあなたの名前が載ります。*
 
