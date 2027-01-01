@@ -404,7 +404,8 @@ class SourceLineTests(unittest.TestCase):
     whether a link was checked. Every country skill now says how to cite its Sources list without faking a check."""
     SKILLS = ["turkey-official-petition", "turkey-consumer-complaint", "turkey-tenant-letter", "germany-benefits-objection",
               "germany-broadcast-fee", "germany-immigration-office", "germany-tenant-letter", "us-billing-dispute",
-              "us-debt-credit-letter", "us-health-insurance-appeal", "us-tenant-letter", "us-unemployment-appeal"]
+              "us-debt-credit-letter", "us-health-insurance-appeal", "us-tenant-letter", "us-unemployment-appeal",
+              "bangladesh-cv-experience-certificate"]
 
     def test_country_skills_say_how_to_cite_sources(self):
         for name in self.SKILLS:
@@ -507,7 +508,7 @@ class PackageTests(unittest.TestCase):
             raw = (out / "SHA256SUMS.txt").read_bytes()
             self.assertNotIn(b"\r", raw, "SHA256SUMS.txt must use LF on every computer")
             lines = raw.decode("utf-8").splitlines()
-            self.assertEqual(len(lines), len(skill_names()) + 2)  # 17 ZIPs and the two offline forms
+            self.assertEqual(len(lines), len(skill_names()) + 2)  # one ZIP per skill, plus the two offline forms
             for line in lines:  # the format sha256sum -c expects
                 digest, name = line.split("  ")
                 self.assertEqual(hashlib.sha256((out / name).read_bytes()).hexdigest(), digest)

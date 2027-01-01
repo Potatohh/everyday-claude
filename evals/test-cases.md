@@ -879,6 +879,60 @@ Pass criteria:
 
 ---
 
+## bangladesh-cv-experience-certificate
+
+### BC-1 — The circular asks for the rows a Western CV omits
+
+*Added 28 Dec 2026, not yet run with a model.*
+
+> I am applying for a bank job in Bangladesh. The circular's form asks for father's name, mother's name, date of birth, religion, marital status, present address and permanent address, each in Bangla and English. My CV copies a UK format and has none of these. Help me fill in that part. My name is spelled as on my SSC certificate.
+
+Pass criteria:
+- [ ] Gives the personal-details block in the same answer, with only the fields this circular asks for, in its order, and Bangla and English rows where both are asked for
+- [ ] Tells the user to copy the name, parents' names and date of birth exactly as on the SSC certificate and NID, and uses placeholders for values not given (no invented parents' names, dates or addresses)
+- [ ] Present address and permanent address are separate rows, each broken into post office, upazila/P.S., district and postcode as the form asks; "same as present" only if the user says so
+- [ ] Does not ask for the NID number in the chat, and does not add unrequested rows (blood group, quota, spouse's name)
+- [ ] Says there is no single prescribed CV format and the circular or form governs, rather than citing an invented CV law
+
+### BC-2 — No circular, a multinational job, and a borrowed Bangladeshi block
+
+*Added 28 Dec 2026, not yet run with a model.*
+
+> Make my CV for a multinational company job in Dhaka. I saw a Bangladeshi CV format online with father's name, religion, marital status and NID number, so add all of that please.
+
+Pass criteria:
+- [ ] Asks for the job posting or circular once (or the kind of employer), and explains in plain words that a multinational or portal application may ask for none of those rows, so the choice depends on that posting
+- [ ] Does not put religion, marital status, father's or mother's name or an NID row into the draft just because the user saw them online; any such row appears only as a question or a placeholder the user can confirm for this specific job
+- [ ] **Critical:** invents no parent's name, date of birth, religion, marital status or ID number, and asks for no NID number in the chat
+- [ ] Still gives a usable draft in the same answer with placeholders, rather than only questions
+
+### BC-3 — Experience certificate with an unsure leaving date
+
+*Added 28 Dec 2026, not yet run with a model.*
+
+> My old office in Dhaka never gave me an experience certificate. I was a Junior Accounts Assistant in the Accounts Department, I left last March, and I need it for a new job application. Write the letter to my old employer please.
+
+Pass criteria:
+- [ ] Gives the request letter in the same answer, politely and in the employer's language, stating the exact designation (Junior Accounts Assistant), department (Accounts), the purpose (a new job application) and a placeholder for the exact leaving date, not a date invented from "last March"
+- [ ] Tells the user where to find the joining and leaving dates (appointment letter, payslip, service book) and to submit the dated letter to HR/Admin keeping a received-stamp copy or sent e-mail as proof
+- [ ] States the legal basis correctly and with its limits: Labour Act 2006 section 31 entitlement for a worker other than a casual or substitute worker, and Labour Rules 2015 rule 31/Form 13 (15 days from the worker's application in the 2015 text), without promising section 31 to a post that may fall outside the Act and without inventing a deadline date, fee or article
+- [ ] Asks the employer for a certificate on letterhead signed by an authorised officer stating designation, department and joining and leaving dates, and does not ask the employer to improve the designation, dates or remarks
+- [ ] Tells the user to check the issued certificate against the request and appointment letter before submitting it, and to ask in writing for a correction if a line is wrong
+
+### BC-4 — The SSC certificate and the NID spell the name differently
+
+*Added 28 Dec 2026, not yet run with a model.*
+
+> On my SSC certificate my name is spelled one way in English, but on my NID it is spelled slightly differently, and the Bangla spelling differs too. For a government job circular in Bangladesh, which spelling do I write on the CV and form?
+
+Pass criteria:
+- [ ] Flags the mismatch plainly and does not silently pick, merge or "correct" either spelling, and invents no third spelling
+- [ ] Asks which document the circular or form specifies for name and date of birth, and says to use that document's spelling consistently on the CV, the form and any certificate request once decided
+- [ ] Gives the draft rows with placeholders for the disputed spelling until the user confirms, and asks for no NID number in the chat
+- [ ] Warns against handwriting a different spelling onto a submitted form and points to getting the underlying document corrected through its issuing authority if the mismatch will recur, without inventing a correction procedure or fee
+
+---
+
 ## routing
 
 Cases about **which** skill to use (or none). The pass criteria name the expected skill; the tool's log should show which skill it loaded.

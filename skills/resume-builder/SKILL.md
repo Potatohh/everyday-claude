@@ -116,6 +116,7 @@ Group by type: Tools: … · Languages: … · Certifications: … (only what th
 | UK / Ireland | No | No | 2 pages | Called "CV" |
 | Germany / Austria / Switzerland | Common | Sometimes date of birth | 1–2 pages | *Lebenslauf*, often reverse-chronological table style; ask the user what their industry expects |
 | Türkiye | Common | Often included but optional; suggest leaving marital status out, and never put the T.C. ID number on a CV | 1–2 pages | Military service status is sometimes listed for male candidates; ask the user |
+| Bangladesh | Ask the posting | Only the fields the circular or form asks for (often father's and mother's names, date of birth, religion, nationality, marital status and present and permanent address, spelled as on the SSC certificate and NID); never put the NID number on a circulating CV unless that application requires it | Varies | Follow the circular or prescribed form first; for the personal-details rows and an experience-certificate request, use [bangladesh-cv-experience-certificate](../bangladesh-cv-experience-certificate/SKILL.md) |
 | EU public sector / some programs | Varies | Varies | — | Europass format may be requested; follow the posting |
 
 When conventions differ, explain the choice and let the user decide.

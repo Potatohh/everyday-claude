@@ -5,6 +5,7 @@ The skill ZIP links in the README always point to the latest release. Pre-releas
 
 ## Unreleased
 
+- **New Bangladesh skill:** [bangladesh-cv-experience-certificate](skills/bangladesh-cv-experience-certificate/SKILL.md) from issue [#79](https://github.com/Potatohh/everyday-claude/issues/79): which personal-details rows a Bangladeshi job circular actually asks for, keeping Bangla and English spellings consistent with the SSC certificate and NID, and a polite experience-certificate request stating designation, department, joining and leaving dates and purpose. Sources are the Labour Act 2006 section 31, the Labour Rules 2015 rule 31/Form 13 and a government application form as a fields example; no local expert has reviewed it yet, and its four test cases (BC-1 to BC-4) have not been run with a model yet.
 - **New guide 12:** [10 rules for asking Claude good questions](guides/12-asking-good-questions.md), thanks to @jeremyjpj0916 ([#77](https://github.com/Potatohh/everyday-claude/pull/77)), with a [Turkish version](translations/tr/rehberler/12-iyi-soru-sorma.md). The Turkish version and the new lines in the other translated READMEs were written with AI; no native speaker has checked them yet.
 - **Turkish guide 0:** a sentence no longer shows up as a fourth task in the list, thanks to @AKM-8byte ([#78](https://github.com/Potatohh/everyday-claude/pull/78)).
 
