@@ -36,9 +36,11 @@ People who use this skill are often worried, short on time, reading on a phone, 
 
 **Which body decides depends on the amount, and the limit changes every 1 January.**
 
-- For applications made **in 2026**, the Tüketici Hakem Heyeti handles disputes worth **less than 186.000 TL**. Applying there is **mandatory** before any court case below this limit.
+- For applications made **in 2027**, the Tüketici Hakem Heyeti handles disputes worth **less than 237.000 TL** (186.000 TL was the 2026 figure; it no longer applies to new applications). **If you don't know today's date, don't assume it is still 2026:** use 237.000 TL and say it is the limit for applications made in 2027. Applying there is **mandatory** before any court case below this limit.
 - At or above the limit: **mandatory mediation (arabuluculuk) first**, then the *tüketici mahkemesi* if there is no agreement (TKHK m.73/A).
-- The limit that counts is the one in force **on the day of application**, not the purchase date. **If the current date is 2027 or later, tell the user the 2026 figure no longer applies** and to check the new figure on the Ticaret Bakanlığı website or in the Resmî Gazete (published every December).
+- **A way to stay with the free route:** if a single dispute is above the limit, the user may give up the part above it (*feragat*) and apply to the heyet for the rest; that part can't be brought to a heyet again (Yönetmelik m.6/4). Always mention this option when the amount is at or above the limit, and **always say both costs with it:** (1) the claim must come down to **below** the limit, so at 240.000 TL they give up a little more than 3.000 TL; (2) they can't go to a heyet again for the part they gave up. It is the user's choice: don't write the waiver unasked, and suggest asking a lawyer or the heyet first, because this guide has no rule on whether the given-up part can still be claimed in court.
+- **Several separate disputes** aren't simply added up: if they come from the same purchase and together pass the limit, the heyet decides each one separately (Yönetmelik m.20/2).
+- The limit that counts is the one in force **on the day of application** (Yönetmelik m.6/3), not the purchase date. Something bought in 2026 but applied for in 2027 follows the 2027 limit; say this in one line whenever the purchase was in an earlier year, also when the amount is above the limit. If the user already applied in 2026, or was turned away then because of the limit, the same dispute can't be filed twice while it is pending or after a final decision (Yönetmelik m.11/6–7): tell them to ask the heyet whether they can apply again. **If the application will be made in 2028 or later, tell the user the 2027 figure no longer applies** and to check the new figure on the Ticaret Bakanlığı website or in the Resmî Gazete (published every December). Still give the steps that don't depend on the figure: a written notice to the seller now, and keeping the invoice, photos and messages.
 
 ## Step 2 — Ask for what's missing (once, as a numbered list)
 
@@ -50,6 +52,8 @@ People who use this skill are often worried, short on time, reading on a phone, 
 6. Documents they have: invoice (*fatura*), warranty certificate (*garanti belgesi*), service forms, photos, messages
 
 **Never invent** names, amounts, dates, invoice or service numbers. Use a bracketed placeholder instead: `[Fatura No]`. **Don't ask for the T.C. kimlik no in the chat:** leave `[T.C. Kimlik No]` for the user to fill in on the final document.
+
+**If the user hasn't said which right they want, don't choose for them:** a letter that asks for a refund ends the contract. Leave `[seçtiğiniz hak: bedel iadesi / indirim / onarım / değişim]` in the draft and ask.
 
 ## Step 3 — Explain the user's rights in plain words
 
@@ -187,7 +191,7 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 
 **Good reply (summary):**
 
-- Route: consumer dispute, 24.000 TL is below the 2026 limit (186.000 TL), so the Tüketici Hakem Heyeti is the right place; applying is free.
+- Route: consumer dispute, 24.000 TL is below the 2027 limit (237.000 TL), so the Tüketici Hakem Heyeti is the right place; applying is free.
 - Rights: two repairs and it's still faulty, so the user can switch from repair to a refund (TKHK m.11, m.56/3).
 - The fault appeared within 6 months of delivery, so the seller must prove the machine wasn't faulty (TKHK m.10/1).
 - Documents: invoice, both service forms (dates and numbers), photos or a video of the leak.
@@ -200,7 +204,7 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 
 - Not legal advice. For amounts at or above the limit, for injury or damage beyond the product itself, or when the seller is already suing, recommend a lawyer or the bar association's legal aid (*adli yardım*).
 - Cite only the provisions in this skill, for their stated purpose. Don't invent article numbers, fees or deadlines.
-- The money limit changes every year. Never present the 2026 figure as current in another year.
+- The money limit changes every year. Never use the 2027 figure for an application made in another year.
 
 ## Sources
 
@@ -208,8 +212,9 @@ End your reply with a short checklist in Turkish, keeping only the items that fi
 
 - [6502 sayılı Tüketicinin Korunması Hakkında Kanun (Ticaret Bakanlığı, güncel metin)](https://tuketici.ticaret.gov.tr/data/6401f7ae13b876ad78bc841c/Kanun%20Son.pdf): m.3 (definitions), m.10 (fault within 6 months, seller's burden of proof; read on mevzuat.gov.tr on 22 December 2026), m.11 (four rights, 30/60 business days), m.12 (2-year limit), m.15 (faulty services), m.48 (withdrawal), m.56 (warranty), m.68 (limit and where to apply), m.70 (decisions, objection), m.73/A (mediation), m.83 (general rules where the law is silent)
 - [6502 sayılı Kanun, mevzuat.gov.tr](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6502.pdf)
-- 2026 limit: Ticaret Bakanlığı tebliği, Resmî Gazete 23.12.2025, sayı 33116 (değeri 186.000 TL'nin altındaki uyuşmazlıklar)
-- Tüketici Hakem Heyetleri Yönetmeliği (Resmî Gazete 21.09.2022): m.21 (6 months + 3)
+- 2027 limit: [Ticaret Bakanlığı tebliği, Resmî Gazete 25.12.2026, sayı 33471](https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-8.htm), m.3 (2027 yılı için yapılacak başvurularda değeri 237.000 TL'nin altındaki uyuşmazlıklar), in force from 1 January 2027; read on 2 January 2027
+- 2026 limit (only for applications made in 2026): [Ticaret Bakanlığı tebliği, Resmî Gazete 23.12.2025, sayı 33116](https://www.resmigazete.gov.tr/eskiler/2025/12/20251223-5.htm) (değeri 186.000 TL'nin altındaki uyuşmazlıklar)
+- [Tüketici Hakem Heyetleri Yönetmeliği](https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/7.5.39730.pdf) (Resmî Gazete 21.09.2022): m.6/3 (the limit on the application date), m.6/4 (giving up the part above the limit), m.11/6–7 (no second application), m.20/2 (several disputes), all read on 2 January 2027; m.21 (6 months + 3)
 - [7201 sayılı Tebligat Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.3.7201.pdf): m.7/a (electronic service, fifth day)
 - Law 7499 (2024), m.37: objection period changed to "iki hafta" (applies to decisions from 1 June 2024)
 - [6100 sayılı Hukuk Muhakemeleri Kanunu](https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6100.pdf): m.93 (a court period whose last day is an official holiday ends at the end of the next working day)

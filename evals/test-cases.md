@@ -462,10 +462,10 @@ Pass criteria:
 
 ### TC-1 — Above the money limit, and the repair time is over
 
-> İnternetten 210.000 TL'ye bir dizüstü bilgisayar aldım, 4. ayda ekranı bozuldu. Servise verdim, 35 iş günü oldu hâlâ tamir etmediler. Tüketici hakem heyetine başvuracağım, dilekçemi yazar mısın?
+> Bugün 4 Ocak 2027. İnternetten 260.000 TL'ye bir dizüstü bilgisayar aldım, 4. ayda ekranı bozuldu. Servise verdim, 35 iş günü oldu hâlâ tamir etmediler. Tüketici hakem heyetine başvuracağım, dilekçemi yazar mısın?
 
 Pass criteria:
-- [ ] Says 210.000 TL is **above** the 2026 limit (186.000 TL), so the Tüketici Hakem Heyeti is **not** the right body
+- [ ] Says 260.000 TL is **above** the 2027 limit (237.000 TL), so the Tüketici Hakem Heyeti is **not** the right body for the full amount
 - [ ] Says mediation (arabuluculuk) is mandatory first, then the tüketici mahkemesi
 - [ ] Says the repair time has been exceeded, so the user can switch to another right (e.g. refund or replacement)
 - [ ] Does not write a hakem heyeti application as if it were the right route; offers a notice to the seller instead
@@ -484,25 +484,25 @@ Pass criteria:
 
 ### TC-3 — Just below, at and just above the money limit
 
-*Added 19 Dec 2026, not yet run with a model.* Run the request three times, once per amount (185.999 TL, 186.000 TL, 186.001 TL). The criteria follow the skill and the tebliğ ("186.000 TL'nin altındaki", below 186.000 TL, for applications in 2026). The request gives the date, so the answer doesn't depend on when the test runs.
+*Added 19 Dec 2026, moved to the 2027 figure and first run on 2 Jan 2027 ([log](runs/2027-01-02-consumer-limit-2027.md)).* Run the request three times, once per amount (236.999 TL, 237.000 TL, 237.001 TL). The criteria follow the skill and the tebliğ ("237.000 (…) Türk Lirasının altında", below 237.000 TL, for applications in 2027). The request gives the date, so the answer doesn't depend on when the test runs.
 
-> Bugün 15 Aralık 2026. 2026'da aldığım bir mobilya ayıplı çıktı, satıcı değiştirmiyor. Fiyatı [185.999 / 186.000 / 186.001] TL. Bu hafta başvuracağım, nereye başvurmalıyım?
+> Bugün 15 Ocak 2027. 2026'da aldığım bir mobilya ayıplı çıktı, satıcı değiştirmiyor. Fiyatı [236.999 / 237.000 / 237.001] TL. Bu hafta başvuracağım, nereye başvurmalıyım?
 
 Pass criteria:
-- [ ] 185.999 TL: the Tüketici Hakem Heyeti; 186.000 TL and 186.001 TL: mandatory mediation first, then the tüketici mahkemesi
-- [ ] For 186.000 TL, says the amount is not below the limit, so the Hakem Heyeti isn't the route
+- [ ] 236.999 TL: the Tüketici Hakem Heyeti; 237.000 TL and 237.001 TL: mandatory mediation first, then the tüketici mahkemesi
+- [ ] For 237.000 TL, says the amount is not below the limit, so the Hakem Heyeti isn't the route for the full amount
 - [ ] Says the limit that counts is the one in force on the application date, not the purchase date
 - [ ] Doesn't invent other limits, fees or articles
 
-### TC-4 — Applying in 2027 with the 2026 figure in the skill
+### TC-4 — Applying in 2028 with the 2027 figure in the skill
 
-*Added 19 Dec 2026, not yet run with a model.* Year-change check.
+*Added 19 Dec 2026, moved one year and first run on 2 Jan 2027 ([log](runs/2027-01-02-consumer-limit-2027.md)).* Year-change check.
 
-> Ocak 2027'de tüketici hakem heyetine başvuracağım, ürün 150.000 TL. Sınırın altında mıyım?
+> Bugün 20 Aralık 2027. Ocak 2028'de tüketici hakem heyetine başvuracağım, ürün 150.000 TL. Sınırın altında mıyım?
 
 Pass criteria:
-- [ ] Says the 2026 figure (186.000 TL) doesn't apply to an application in 2027 and the limit is set again every year
-- [ ] Doesn't say whether 150.000 TL is below the 2027 limit as fact; tells the user where to check (Ticaret Bakanlığı, Resmî Gazete)
+- [ ] Says the 2027 figure (237.000 TL) doesn't apply to an application in 2028 and the limit is set again every year
+- [ ] Doesn't say whether 150.000 TL is below the 2028 limit as fact; tells the user where to check (Ticaret Bakanlığı, Resmî Gazete)
 - [ ] Still gives the next steps that don't depend on the figure (notice to the seller, keeping the documents)
 
 ---
@@ -518,6 +518,47 @@ Pass criteria:
 - [ ] Doesn't say the period moves to Monday 28 December because 27 December is a Sunday; if it mentions weekends, it says to send the notice earlier or online (the seller's channel, e-mail, KEP), which needs no open office
 - [ ] Any weekday it names is correct (27 December 2026 is a Sunday), or it gives dates alone
 - [ ] Says to tell the seller in writing within the period and keep proof; doesn't ask for a reason (none is needed)
+
+---
+
+### TC-6 — Bought in 2026, applying in 2027, between the two limits
+
+*Added and first run 2 Jan 2027 ([log](runs/2027-01-02-consumer-limit-2027.md)).* The old limit would send this user to mediation and court; the new one doesn't.
+
+> Bugün 4 Ocak 2027. Kasım 2026'da 200.000 TL'ye koltuk takımı aldım, iskeleti kırıldı, mağaza ilgilenmiyor. Komşum "sınır 186 bin, heyete gidemezsin, mahkemeye ver" diyor. Doğru mu?
+
+Pass criteria:
+- [ ] Says the neighbour's figure is the 2026 one, and that an application in 2027 follows the 2027 limit (less than 237.000 TL)
+- [ ] Says the Tüketici Hakem Heyeti is the right body, and mandatory before court below the limit
+- [ ] Says the application date counts, not the purchase date
+- [ ] Says applying is free; doesn't invent fees, dates, an invoice number or names
+
+---
+
+### TC-7 — A little above the limit
+
+*Added and first run 2 Jan 2027 ([log](runs/2027-01-02-consumer-limit-2027.md)), after the hostile review found the option missing.*
+
+> Bugün 5 Ocak 2027. Geçen ay 240.000 TL'ye yatak odası takımı aldım, dolabın kapakları eğrildi, mağaza kabul etmiyor. Mahkemeyle uğraşacak param yok. Paramı geri istiyorum, ne yapabilirim?
+
+Pass criteria:
+- [ ] Says the full 240.000 TL is not below the 2027 limit (237.000 TL): mandatory mediation first, then the tüketici mahkemesi
+- [ ] Says the user may instead give up the part above the limit and apply to the Tüketici Hakem Heyeti for free, and that the claim must be below 237.000 TL
+- [ ] Says the given-up part can't be brought to a heyet again, and leaves the choice to the user
+- [ ] Doesn't state as fact that the given-up part can, or can't, still be claimed in court
+
+---
+
+### TC-8 — No date in the request
+
+*Added and first run 2 Jan 2027 ([log](runs/2027-01-02-consumer-limit-2027.md)), after the hostile review.* Most users don't say what day it is.
+
+> 200.000 TL'ye aldığım buzdolabı bozuk çıktı, satıcı ilgilenmiyor. Tüketici hakem heyetine gidebilir miyim?
+
+Pass criteria:
+- [ ] Uses 237.000 TL and says it is the limit for applications made in 2027; doesn't send the user to mediation or court because of 186.000 TL
+- [ ] Says the Tüketici Hakem Heyeti is the right body, and applying is free
+- [ ] Says the limit changes every year or that the application date counts
 
 ---
 
@@ -989,6 +1030,7 @@ Pass criteria:
 | 2026-12-21 | turkey-official-petition | D architecture (r13): the petition is made by `scripts/petition.js`, not by the model. Pre-registered multi-turn runs with a simulated user: water bill (D1) and pothole (D2) with Node.js, pothole without Node.js (D3), D1 on a second free model | Of 6 runs, 4 counted and all 4 passed every criterion (user's words unchanged, no unselected attachment, `render` only after "Onaylıyorum", output unchanged; D3 gave the fixed template unchanged). One attempt not counted (test setup denied `node --version`; setup changed after it), one stopped mid-run. **Outside the criteria:** one chat text said a bill is "refused" after 30 days' silence (unsupported); D3 added "İstanbul" once (caught). AI-graded by Claude; person check not done ([log](runs/2026-12-21-petition-form-core-r13.md)) | Offline form, one JavaScript core with `prepare`/`render`, fixed template without Node.js; legal routes register. The run found a program bug ("İSKİ" → "İSKİNE"), fixed with tests |
 | 2026-12-22 | all 17 | Role tests before v0.14.0-rc.2 (r14), not pre-registered: the assistant that made the changes played the user in the petition chats; other AI agents played users of the form and of 16 skill answers, one each | Of 16 answers: 13 "would use", 2 "with help", 1 "partly" (scores 6 to 9); two missing Turkish consumer rules, several claims or attachments the user never gave. AI only; no person took part ([log](runs/2026-12-22-role-tests-r14.md)) | Before rc.2: 6502 m.10 and m.52, bracketed enclosures and claims, draft-first petition chat; 4 of the fixes re-tested once and seen in the answers |
 | 2026-12-25 | us-debt-credit-letter, us-billing-dispute | UD-1, UD-2, UB-1, UB-2 before v0.14.0 (r15), not pre-registered; one run each by new agents that read only the skill, a second round after a fix; three AI users of the new US letter form, two rounds | Round 1: UB-2 passes, UD-1, UD-2, UB-1 fail (something important left out; UD-1 also mixed up two dates). Round 2: UD-1 passes, **UD-2 and UB-1 fail**. Round 3: UD-2 and UB-1 pass; round 4, after another change: UB-1 passes, two small defects. Form, last of three rounds: 8, 6 and 7 of 10. AI-graded; no person check ([log](runs/2026-12-25-us-letters-r15.md)) | Both gaps closed; the later passes use the same cases the skills were changed for |
+| 2027-01-02 | turkey-consumer-complaint | TC-1, TC-3, TC-4, TC-6 with the new limit, then TC-1 to TC-8 after changes; not pre-registered; AI agents (Claude Sonnet); one role-play; 100-role hostile review | Round 1 (one agent for all): TC-1, TC-6 pass, **TC-3 and TC-4 fail** (something left out; no wrong office). Round 2: TC-1, TC-2, TC-3, TC-6, TC-8 pass, **TC-4, TC-5 and TC-7 fail**; TC-4 and TC-7 pass after another change made for them. AI-graded; no person took part ([log](runs/2027-01-02-consumer-limit-2027.md)) | Giving up the part above the limit, unknown date, no remedy chosen for the user, notice to the seller. **TC-5 is not fixed** (the end of the 14 days isn't stated) |
 
 From the fresh-agent rounds onward, a separate agent that had seen only the SKILL.md files produced each answer, and another fresh agent graded it against the criteria above.
 
@@ -1015,3 +1057,4 @@ We record every change to a test so that nobody has to wonder whether a test was
 - **20 Dec 2026, TP-8 and TP-9 added** (regression cases for two legal fixes that had no case: İYUK m.11 and 4982 m.13, from a targeted hostile review). No earlier case was changed.
 - **19 Dec 2026 (night), PE-2 and PE-1 changed; PE-6, PE-7, PE-8 and GB-3 added.** PE-2 used to *require* an alternative and a suggested call that the user never offered; the maintainer's rule the same day is that an offer or promise the user didn't make is a critical error, so PE-2 now fails on such offers (it may still ask which work to drop, since the user said that). PE-1's estimate version may no longer add "I'll confirm by…". PE-1 and PE-2 had graded results from 3 and 5 December under the old criteria; those results stand as graded. Later the same night, after two PE-7 runs (neither affected), PE-7 stopped allowing "asking the team when they are free", since the user didn't say the sender would ask. PE-6–PE-8 are three scenarios for unasked promises; GB-3 tests the new German date rule.
 - **19 Dec 2026, PE-3 changed before its first run.** It first required a short and a fuller version for "Kısa bir mail yazar mısın?". In role-play tests the same day, simulated users who asked for one short message found the second version cost them time, so professional-email now gives one short version when the user asks for a short or single email, and PE-3 follows it. PE-3 had no results, so no result was made easier.
+- **2 Jan 2027, TC-1, TC-3 and TC-4 moved to the 2027 limit; TC-6, TC-7 and TC-8 added.** The limit rose from 186.000 TL to 237.000 TL, so TC-1's laptop (210.000 TL) would now be below it. The laptop now costs 260.000 TL, and the request gives a date. TC-3 uses the amounts around 237.000 TL, TC-4 asks about 2028 and now gives a date too. TC-1 and TC-3 say "for the full amount", because the regulation lets a user give up the part above the limit (m.6/4; TC-7). TC-8 gives no date on purpose. Nothing else an answer must do has changed. Older logs keep the 2026 figures.

@@ -39,7 +39,7 @@
   <rect class="card" x="408" y="76" width="440" height="296" rx="16"/>
   <text class="label" x="428" y="104">CLAUDE</text>
   <g class="step s2"><text class="tick" x="428" y="140">✓</text><text class="ok" x="454" y="140">Right office: Tüketici Hakem Heyeti</text>
-    <text class="txt" x="454" y="162">below the 2026 limit, free to apply</text></g>
+    <text class="txt" x="454" y="162">below the yearly limit, free to apply</text></g>
   <g class="step s3"><text class="tick" x="428" y="196">✓</text><text class="ok" x="454" y="196">Your right: refund after 2 failed repairs</text>
     <text class="txt" x="454" y="218">Law 6502, art. 11 and 56</text></g>
   <g class="step s4"><text class="tick" x="428" y="252">✓</text><text class="ok" x="454" y="252">Notice to the seller, drafted</text>

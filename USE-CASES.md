@@ -31,11 +31,11 @@ Every line ends with where it comes from: *(my own use)* for something you did y
 
 ## What we know about real use
 
-Three kinds of evidence, kept apart on purpose. Last updated 19 December 2026.
+Three kinds of evidence, kept apart on purpose. Last updated 2 January 2027.
 
 | Kind | What there is | What it can't tell us |
 | --- | --- | --- |
-| 🤖 **Made-up tests, graded by AI** | All results so far: [75 written cases](evals/test-cases.md) (24 not yet run), AI agents playing users, and tests in [Claude and 11 other AI tools](COMPATIBILITY.md) (verified in 9 of them) | Whether real people get a draft they can use |
+| 🤖 **Made-up tests, graded by AI** | All results so far: [78 written cases](evals/test-cases.md) (22 not yet run), AI agents playing users, and tests in [Claude and 11 other AI tools](COMPATIBILITY.md) (verified in 9 of them) | Whether real people get a draft they can use |
 | 👥 **Reports from real users** | None confirmed yet | — |
 | ⚖️ **Checks by local experts** | None yet ([help](REVIEWING.md)) | — |
 

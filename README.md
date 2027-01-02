@@ -30,7 +30,7 @@ No account, no AI while you type, and nothing you type is sent or saved. For eve
 
 **Claude, with the turkey-consumer-complaint skill:**
 
-- **Right office:** Tüketici Hakem Heyeti, below the 2026 limit, free to apply.
+- **Right office:** Tüketici Hakem Heyeti, below the yearly limit, free to apply.
 - **Your right:** a refund after 2 failed repairs (Law 6502, art. 11 and 56).
 - **Notice to the seller,** drafted, then the text for the online application.
 - **Nothing invented:** it asks for the invoice and service numbers.
@@ -160,7 +160,7 @@ I'm not a programmer; I run this project together with Claude Code. I don't trus
 ## How we test the skills
 
 1. **Automatic checks** on every change: files, links, counts and both letter forms, opened in a real browser. They don't judge the answers.
-2. **Test requests graded by AI:** **75 written test cases covering all 17 skills** (24 of them have not been run with a model yet). Some runs fail, and the failures stay in the log. In one small test, "make my CV impressive" got 24 invented items in 3 answers without a skill and none in 3 with the fixed one (one of two re-check graders disputed one of those 3). One model and one request: a direction, not a success rate.
+2. **Test requests graded by AI:** **78 written test cases covering all 17 skills** (22 of them have not been run with a model yet). Some runs fail, and the failures stay in the log. In one small test, "make my CV impressive" got 24 invented items in 3 answers without a skill and none in 3 with the fixed one (one of two re-check graders disputed one of those 3). One model and one request: a direction, not a success rate.
 3. **AI role-play:** an AI agent plays the person who needs the letter and says whether they would send it.
 4. **People:** no confirmed user report and no lawyer's review yet. [You can change that](REVIEWING.md).
 
